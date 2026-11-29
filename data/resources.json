@@ -1,0 +1,1304 @@
+[
+  {
+    "id": "res-anthropic-academy",
+    "labId": "anthropic",
+    "type": "academy",
+    "title": {
+      "zh": "Claude Academy（Anthropic 官方学习学院）",
+      "en": "Claude Academy (Anthropic Learning Hub)"
+    },
+    "desc": {
+      "zh": "免费系统化课程与教程，含 AI Fluency 基础、Claude Code 入门与进阶、人机协作团队等。",
+      "en": "Free structured courses and tutorials covering AI Fluency, Claude Code Foundations/Advanced, and human-agent teams."
+    },
+    "url": "https://academy.claude.com/"
+  },
+  {
+    "id": "res-anthropic-build-collection",
+    "labId": "anthropic",
+    "type": "academy",
+    "title": {
+      "zh": "Build with Claude 官方合集",
+      "en": "Build with Claude Collection"
+    },
+    "desc": {
+      "zh": "按课程、教程、场景用例与网络研讨会分类的官方构建资源库。",
+      "en": "Curated courses, tutorials, use cases, and webinars across Claude, Claude Code, and Platform."
+    },
+    "url": "https://academy.claude.com/collections/build-with-claude"
+  },
+  {
+    "id": "res-anthropic-usecases",
+    "labId": "anthropic",
+    "type": "usecase",
+    "title": {
+      "zh": "Claude Academy 实战场景用例库",
+      "en": "Claude Academy Use Cases"
+    },
+    "desc": {
+      "zh": "覆盖调研、写作、编程、分析与日常协作的实用场景示例。",
+      "en": "Practical examples across research, writing, coding, analysis, and everyday solo or team tasks."
+    },
+    "url": "https://academy.claude.com/use-cases"
+  },
+  {
+    "id": "res-anthropic-prod-usecases",
+    "labId": "anthropic",
+    "type": "usecase",
+    "title": {
+      "zh": "Claude 生产级常见场景指南",
+      "en": "Claude Production Use-Case Guides"
+    },
+    "desc": {
+      "zh": "工单路由、客服智能体、内容审核、法律文档摘要等落地指南。",
+      "en": "Production guides for ticket routing, customer support agents, content moderation, and legal summarization."
+    },
+    "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview"
+  },
+  {
+    "id": "res-anthropic-prompt-lib",
+    "labId": "anthropic",
+    "type": "prompts",
+    "title": {
+      "zh": "Claude Code 官方提示词库",
+      "en": "Claude Code Prompt Library"
+    },
+    "desc": {
+      "zh": "按任务与角色分类的可直接复制提示词模板集。",
+      "en": "Copy-paste official prompts tagged by task and role, collected from Anthropic guides."
+    },
+    "url": "https://code.claude.com/docs/en/prompt-library"
+  },
+  {
+    "id": "res-anthropic-engineering",
+    "labId": "anthropic",
+    "type": "blog",
+    "title": {
+      "zh": "Anthropic Engineering 工程博客",
+      "en": "Anthropic Engineering Blog"
+    },
+    "desc": {
+      "zh": "构建高效智能体、上下文工程、多智能体研究系统与工具设计深度长文。",
+      "en": "Deep engineering articles on building effective agents, context engineering, and multi-agent systems."
+    },
+    "url": "https://www.anthropic.com/engineering"
+  },
+  {
+    "id": "res-anthropic-mcp",
+    "labId": "anthropic",
+    "type": "tutorial",
+    "title": {
+      "zh": "MCP（模型上下文协议）官方文档",
+      "en": "Model Context Protocol (MCP) Docs"
+    },
+    "desc": {
+      "zh": "AI 应用连接本地文件、数据库与外部工具的开放标准教程。",
+      "en": "Official guide to connecting AI apps to data sources and external tools via MCP."
+    },
+    "url": "https://platform.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "res-openai-academy",
+    "labId": "openai",
+    "type": "academy",
+    "title": {
+      "zh": "OpenAI Academy（官方学习学院）",
+      "en": "OpenAI Academy"
+    },
+    "desc": {
+      "zh": "面向大众与职场人的免费课程、实用 ChatGPT 指南、工作流自动化与活动。",
+      "en": "Official learning hub with practical guides, courses, events, and communities for the AI era."
+    },
+    "url": "https://academy.openai.com/"
+  },
+  {
+    "id": "res-openai-foundations",
+    "labId": "openai",
+    "type": "academy",
+    "title": {
+      "zh": "OpenAI Academy：AI Foundations 基础课",
+      "en": "OpenAI Academy: AI Foundations Course"
+    },
+    "desc": {
+      "zh": "面向零基础人群的官方入门课程，覆盖工作、教育与日常应用。",
+      "en": "Official foundational AI course covering work, education, and practical everyday literacy."
+    },
+    "url": "https://academy.openai.com/public/courses/ai-foundations-juzjs"
+  },
+  {
+    "id": "res-openai-academy-content",
+    "labId": "openai",
+    "type": "tutorial",
+    "title": {
+      "zh": "OpenAI Academy 公开资源库",
+      "en": "OpenAI Academy Public Content Library"
+    },
+    "desc": {
+      "zh": "官方公开视频、讲座与主题学习资料汇总。",
+      "en": "Public library of talks, tutorials, and learning resources on OpenAI Academy."
+    },
+    "url": "https://academy.openai.com/public/content"
+  },
+  {
+    "id": "res-openai-codex-academy",
+    "labId": "openai",
+    "type": "academy",
+    "title": {
+      "zh": "OpenAI Academy：Codex 专题",
+      "en": "OpenAI Academy: Codex"
+    },
+    "desc": {
+      "zh": "官方编程智能体 Codex 的使用教程与工作流指南。",
+      "en": "Official tutorials and workflows for building with Codex."
+    },
+    "url": "https://openai.com/academy/codex/"
+  },
+  {
+    "id": "res-openai-cookbook",
+    "labId": "openai",
+    "type": "cookbook",
+    "title": {
+      "zh": "OpenAI Cookbook（官方实战代码库）",
+      "en": "OpenAI Cookbook"
+    },
+    "desc": {
+      "zh": "官方维护的高质量实战范例、端到端指南与技术教程。",
+      "en": "Official collection of practical code recipes, guides, and examples for OpenAI models."
+    },
+    "url": "https://developers.openai.com/cookbook"
+  },
+  {
+    "id": "res-openai-usecases",
+    "labId": "openai",
+    "type": "usecase",
+    "title": {
+      "zh": "OpenAI：识别与规模化落地 AI 用例指南",
+      "en": "Identifying & Scaling AI Use Cases"
+    },
+    "desc": {
+      "zh": "官方团队实践指南，拆解核心 AI 原语与高价值业务场景识别方法。",
+      "en": "Practical OpenAI guide on core AI primitives and scaling high-impact workplace use cases."
+    },
+    "url": "https://openai.com/business/learn/identifying-and-scaling-ai-use-cases/"
+  },
+  {
+    "id": "res-openai-prompting",
+    "labId": "openai",
+    "type": "tutorial",
+    "title": {
+      "zh": "OpenAI API 官方指南总览",
+      "en": "OpenAI API Platform Docs"
+    },
+    "desc": {
+      "zh": "覆盖提示词工程、结构化输出、函数调用、视觉音频、评估与微调。",
+      "en": "Comprehensive developer guides for prompting, structured outputs, tools, vision, evals, and fine-tuning."
+    },
+    "url": "https://developers.openai.com/api/docs"
+  },
+  {
+    "id": "res-google-learn-ai",
+    "labId": "google",
+    "type": "academy",
+    "title": {
+      "zh": "Google AI：学习 AI 技能中心",
+      "en": "Google AI: Learn AI Skills"
+    },
+    "desc": {
+      "zh": "面向大众、小微企业、学生与教育者的免费 AI 科普与技能入口。",
+      "en": "Official Google AI hub for everyday AI literacy, tools, and free training resources."
+    },
+    "url": "https://ai.google/learn-ai-skills/"
+  },
+  {
+    "id": "res-google-grow-ai",
+    "labId": "google",
+    "type": "academy",
+    "title": {
+      "zh": "Grow with Google：AI 职业培训课程",
+      "en": "Grow with Google: AI Training"
+    },
+    "desc": {
+      "zh": "含 AI Essentials（5 小时）、教育者 AI 课（4 小时）与专业证书。",
+      "en": "Structured courses including AI Essentials (5h), AI for Educators (4h), and AI Professional Certificate."
+    },
+    "url": "https://grow.google/ai"
+  },
+  {
+    "id": "res-google-pro-cert",
+    "labId": "google",
+    "type": "academy",
+    "title": {
+      "zh": "Google AI Professional Certificate",
+      "en": "Google AI Professional Certificate"
+    },
+    "desc": {
+      "zh": "面向真实职场任务的 10 小时实操型官方认证课程。",
+      "en": "10-hour hands-on program focused on real workplace AI fluency and tasks."
+    },
+    "url": "https://grow.google/ai-professional/"
+  },
+  {
+    "id": "res-google-tutorials",
+    "labId": "google",
+    "type": "tutorial",
+    "title": {
+      "zh": "Google AI 实用短教程",
+      "en": "Google AI Helpful Tutorials"
+    },
+    "desc": {
+      "zh": "由 Google AI 专家主讲的简短实用工具教程。",
+      "en": "Short, practical tutorials taught by Google AI experts for everyday productivity."
+    },
+    "url": "https://ai.google/helpful-tools/"
+  },
+  {
+    "id": "res-google-skills-boost",
+    "labId": "google",
+    "type": "academy",
+    "title": {
+      "zh": "Google Cloud Skills Boost（生成式 AI 学习路径）",
+      "en": "Google Cloud Skills Boost (GenAI Paths)"
+    },
+    "desc": {
+      "zh": "免费生成式 AI 入门路径与动手实验徽章课程。",
+      "en": "Hands-on generative AI learning paths, labs, and skill badges from Google Cloud."
+    },
+    "url": "https://www.cloudskillsboost.google/"
+  },
+  {
+    "id": "res-google-gemini-cookbook",
+    "labId": "google",
+    "type": "cookbook",
+    "title": {
+      "zh": "Google Gemini Cookbook（GitHub）",
+      "en": "Google Gemini Cookbook (GitHub)"
+    },
+    "desc": {
+      "zh": "官方维护的 Gemini 代码示例、Jupyter 教程与 Starter Applets。",
+      "en": "Official GitHub repository of Gemini API notebooks, guides, and starter applets."
+    },
+    "url": "https://github.com/google-gemini/cookbook"
+  },
+  {
+    "id": "res-google-aistudio-docs",
+    "labId": "google",
+    "type": "tutorial",
+    "title": {
+      "zh": "Google AI Studio 官方开发文档",
+      "en": "Google AI Studio Docs"
+    },
+    "desc": {
+      "zh": "提示词设计、超长上下文、函数调用、结构化输出与安全事实性指导。",
+      "en": "Official Gemini API guides for prompting, long context, function calling, structured outputs, and safety."
+    },
+    "url": "https://aistudio.google.com/docs"
+  },
+  {
+    "id": "res-meta-cookbook-portal",
+    "labId": "meta",
+    "type": "cookbook",
+    "title": {
+      "zh": "Meta Llama 官方 Cookbooks 与视频中心",
+      "en": "Meta Llama Cookbooks & Guides"
+    },
+    "desc": {
+      "zh": "Llama 4 实战教程、技术演讲、演示视频与最佳实践。",
+      "en": "Official Llama 4 cookbooks, walkthroughs, talks, demos, and best practices."
+    },
+    "url": "https://dev.meta.ai/llama/resources/cookbook"
+  },
+  {
+    "id": "res-meta-cookbook-gh",
+    "labId": "meta",
+    "type": "cookbook",
+    "title": {
+      "zh": "meta-llama/llama-cookbook（GitHub）",
+      "en": "meta-llama/llama-cookbook (GitHub)"
+    },
+    "desc": {
+      "zh": "包含端到端项目（如 NotebookLlama）与微调/推理教程的官方仓库。",
+      "en": "Official open-source cookbook with end-to-end apps, notebooks, and fine-tuning recipes."
+    },
+    "url": "https://github.com/meta-llama/llama-cookbook"
+  },
+  {
+    "id": "res-meta-notebook-llama",
+    "labId": "meta",
+    "type": "usecase",
+    "title": {
+      "zh": "NotebookLlama：PDF 转播客端到端教程",
+      "en": "Building NotebookLlama (Step-by-Step)"
+    },
+    "desc": {
+      "zh": "Meta 官方分步实战案例，手把手用开源模型搭建文档转播客工作流。",
+      "en": "Guided tutorial series showing how to build a PDF-to-Podcast workflow with Llama."
+    },
+    "url": "https://dev.meta.ai/llama/resources/cookbook/how-to-build-notebook-llama"
+  },
+  {
+    "id": "res-meta-how-to",
+    "labId": "meta",
+    "type": "tutorial",
+    "title": {
+      "zh": "Meta Llama How-to Guides 教程集",
+      "en": "Meta Llama How-to Guides"
+    },
+    "desc": {
+      "zh": "涵盖提示词工程、视觉能力与开源部署的官方实战文档。",
+      "en": "Hands-on official guides covering prompting, vision capabilities, and model usage."
+    },
+    "url": "https://dev.meta.ai/llama/docs/how-to-guides"
+  },
+  {
+    "id": "res-meta-resources",
+    "labId": "meta",
+    "type": "academy",
+    "title": {
+      "zh": "Meta & Community Llama 资源总目录",
+      "en": "Meta & Community Llama Resources"
+    },
+    "desc": {
+      "zh": "聚合官方 Recipes、Llama Stack Cookbook、视频与社区资源。",
+      "en": "Central directory of Llama recipes, Llama Stack Cookbook, videos, and community guides."
+    },
+    "url": "https://dev.meta.ai/llama/docs/resources"
+  },
+  {
+    "id": "res-meta-prompt-ops",
+    "labId": "meta",
+    "type": "prompts",
+    "title": {
+      "zh": "Meta Prompt-Ops（开源提示词优化工具）",
+      "en": "Meta Prompt-Ops (GitHub)"
+    },
+    "desc": {
+      "zh": "Meta 开源的自动化提示词评估与优化工具库。",
+      "en": "Open-source Meta tool for systematically optimizing and benchmarking LLM prompts."
+    },
+    "url": "https://github.com/meta-llama/prompt-ops"
+  },
+  {
+    "id": "res-deepseek-docs-zh",
+    "labId": "deepseek",
+    "type": "tutorial",
+    "title": {
+      "zh": "DeepSeek API 官方中文文档",
+      "en": "DeepSeek API Docs (Chinese)"
+    },
+    "desc": {
+      "zh": "首次调用、思考模式、硬盘级上下文缓存、工具调用、JSON 与 FIM 补全全套指南。",
+      "en": "Complete Chinese official documentation for thinking mode, KV cache, tool calls, JSON, and FIM."
+    },
+    "url": "https://api-docs.deepseek.com/zh-cn/"
+  },
+  {
+    "id": "res-deepseek-docs-en",
+    "labId": "deepseek",
+    "type": "tutorial",
+    "title": {
+      "zh": "DeepSeek API Official Docs (EN)",
+      "en": "DeepSeek API Official Docs (EN)"
+    },
+    "desc": {
+      "zh": "DeepSeek 全套英文官方开发指南与模型定价参考。",
+      "en": "Complete English official developer guides, API references, and pricing."
+    },
+    "url": "https://api-docs.deepseek.com/"
+  },
+  {
+    "id": "res-deepseek-recipe",
+    "labId": "deepseek",
+    "type": "cookbook",
+    "title": {
+      "zh": "DeepSeek Recipe（官方示例库）",
+      "en": "DeepSeek Recipe (GitHub)"
+    },
+    "desc": {
+      "zh": "官方维护的提示词转换与接口调用范例仓库。",
+      "en": "Official GitHub repository with prompt conversion and API usage recipes."
+    },
+    "url": "https://github.com/deepseek-ai/deepseek-recipe"
+  },
+  {
+    "id": "res-deepseek-integrations",
+    "labId": "deepseek",
+    "type": "usecase",
+    "title": {
+      "zh": "Awesome DeepSeek Integrations（官方生态集成）",
+      "en": "Awesome DeepSeek Integrations"
+    },
+    "desc": {
+      "zh": "官方整理的将 DeepSeek 接入各类常用软件与工作流的集成清单。",
+      "en": "Official curated directory for integrating DeepSeek into popular apps and workflows."
+    },
+    "url": "https://github.com/deepseek-ai/awesome-deepseek-integration"
+  },
+  {
+    "id": "res-deepseek-r1",
+    "labId": "deepseek",
+    "type": "blog",
+    "title": {
+      "zh": "DeepSeek-R1 开源仓库与官方使用建议",
+      "en": "DeepSeek-R1 Repo & Official Usage Tips"
+    },
+    "desc": {
+      "zh": "包含 R1 推理模型技术资料与官方提示词使用注意事项。",
+      "en": "Official DeepSeek-R1 repository with usage notes and technical paper references."
+    },
+    "url": "https://github.com/deepseek-ai/deepseek-r1"
+  },
+  {
+    "id": "res-deepseek-org",
+    "labId": "deepseek",
+    "type": "cookbook",
+    "title": {
+      "zh": "DeepSeek GitHub 官方开源主页",
+      "en": "DeepSeek Official GitHub Organization"
+    },
+    "desc": {
+      "zh": "汇总 DeepSeek-V3、R1、Coder 与底层推理/存储开源项目。",
+      "en": "Home of DeepSeek-V3, R1, Coder, and open-source AI infrastructure projects."
+    },
+    "url": "https://github.com/deepseek-ai"
+  },
+  {
+    "id": "res-ali-studio-zh",
+    "labId": "alibaba",
+    "type": "tutorial",
+    "title": {
+      "zh": "阿里云百炼（Model Studio）官方中文文档",
+      "en": "Alibaba Cloud Model Studio Docs (ZH)"
+    },
+    "desc": {
+      "zh": "通义千问文本、视觉、语音、全模态与知识库全套中文入门与实战指南。",
+      "en": "Comprehensive Chinese guides for Qwen text, vision, audio, omni, and RAG services."
+    },
+    "url": "https://help.aliyun.com/zh/model-studio/what-is-model-studio"
+  },
+  {
+    "id": "res-ali-prompt-guide",
+    "labId": "alibaba",
+    "type": "prompts",
+    "title": {
+      "zh": "阿里云百炼：文本提示词工程指南",
+      "en": "Alibaba Model Studio: Prompt Guide"
+    },
+    "desc": {
+      "zh": "系统讲解大语言模型提示词设计与优化实用技巧。",
+      "en": "Practical tutorial on designing and optimizing effective LLM prompts."
+    },
+    "url": "https://www.alibabacloud.com/help/en/model-studio/prompt-engineering-guide"
+  },
+  {
+    "id": "res-ali-text-zh",
+    "labId": "alibaba",
+    "type": "tutorial",
+    "title": {
+      "zh": "通义千问文本生成官方教程",
+      "en": "Qwen Text Generation Guide (ZH)"
+    },
+    "desc": {
+      "zh": "百炼平台千问系列文本生成调用与参数配置指南。",
+      "en": "Official Chinese tutorial for calling Qwen text generation models."
+    },
+    "url": "https://help.aliyun.com/zh/model-studio/text-generation"
+  },
+  {
+    "id": "res-ali-vision-zh",
+    "labId": "alibaba",
+    "type": "tutorial",
+    "title": {
+      "zh": "通义图像与视频理解教程",
+      "en": "Qwen Image & Video Understanding"
+    },
+    "desc": {
+      "zh": "单图、多图对比与视频问答的官方完整使用指南。",
+      "en": "Official guide for single-image, multi-image, and video understanding with Qwen-VL."
+    },
+    "url": "https://help.aliyun.com/zh/model-studio/vision"
+  },
+  {
+    "id": "res-ali-rag",
+    "labId": "alibaba",
+    "type": "usecase",
+    "title": {
+      "zh": "阿里云百炼：RAG 知识库与图文解析",
+      "en": "Model Studio: RAG Knowledge Base"
+    },
+    "desc": {
+      "zh": "包含复杂图表 PDF 视觉深度解析与私有文档问答实践。",
+      "en": "Build private knowledge bases with Qwen-VL deep parsing for chart-heavy documents."
+    },
+    "url": "https://www.alibabacloud.com/help/en/model-studio/rag-knowledge-base"
+  },
+  {
+    "id": "res-ali-finetuning",
+    "labId": "alibaba",
+    "type": "tutorial",
+    "title": {
+      "zh": "阿里云百炼：模型微调（SFT/CPT/DPO）教程",
+      "en": "Model Studio: Model Fine-Tuning"
+    },
+    "desc": {
+      "zh": "讲解监督微调、继续预训练与偏好优化的适用场景与流程。",
+      "en": "Official overview of SFT, CPT, and DPO fine-tuning strategies on Model Studio."
+    },
+    "url": "https://www.alibabacloud.com/help/en/model-studio/model-training-overview"
+  },
+  {
+    "id": "res-ali-mt",
+    "labId": "alibaba",
+    "type": "usecase",
+    "title": {
+      "zh": "通义机器翻译（Qwen-MT）应用指南",
+      "en": "Qwen-MT Machine Translation Guide"
+    },
+    "desc": {
+      "zh": "面向多语言专业翻译与 Dify 等第三方生态集成的官方指南。",
+      "en": "Official guide for multilingual translation with Qwen-MT and workflow integrations."
+    },
+    "url": "https://help.aliyun.com/zh/model-studio/machine-translation"
+  },
+  {
+    "id": "res-byte-ark-product",
+    "labId": "bytedance",
+    "type": "academy",
+    "title": {
+      "zh": "火山方舟（豆包大模型一站式平台）",
+      "en": "Volcengine ModelArk Platform"
+    },
+    "desc": {
+      "zh": "涵盖模型体验、推理、评测、精调与智能体开发的一站式官方入口。",
+      "en": "All-in-one platform for Doubao model exploration, inference, evaluation, and fine-tuning."
+    },
+    "url": "https://www.volcengine.com/product/ark"
+  },
+  {
+    "id": "res-byte-ark-docs",
+    "labId": "bytedance",
+    "type": "tutorial",
+    "title": {
+      "zh": "火山方舟官方帮助文档中心",
+      "en": "Volcengine ModelArk Documentation"
+    },
+    "desc": {
+      "zh": "快速入门、新手指南、Seedream/Seedance 提示词与强化学习最佳实践。",
+      "en": "Official quickstarts, user guides, visual/video prompting guides, and best practices."
+    },
+    "url": "https://www.volcengine.com/docs/82379/1099455"
+  },
+  {
+    "id": "res-byte-promptpilot",
+    "labId": "bytedance",
+    "type": "prompts",
+    "title": {
+      "zh": "火山引擎：PromptPilot 智能提示词引擎解析",
+      "en": "Volcengine PromptPilot Guide"
+    },
+    "desc": {
+      "zh": "介绍如何借助 PromptPilot 与豆包大模型协同完成提示词自动调优。",
+      "en": "Guide to automated prompt optimization with ByteDance's PromptPilot and Doubao models."
+    },
+    "url": "https://developer.volcengine.com/articles/7534932465266196516"
+  },
+  {
+    "id": "res-byte-security",
+    "labId": "bytedance",
+    "type": "tutorial",
+    "title": {
+      "zh": "火山方舟：安全管理与安全白皮书指南",
+      "en": "ModelArk Security & Guardrails Docs"
+    },
+    "desc": {
+      "zh": "内容安全护栏、互信计算加密、隐式水印与算法备案全链路规范。",
+      "en": "Enterprise guide to content guardrails, confidential computing, watermarking, and compliance."
+    },
+    "url": "https://www.volcengine.com/docs/82379/1099321"
+  },
+  {
+    "id": "res-byte-eval",
+    "labId": "bytedance",
+    "type": "usecase",
+    "title": {
+      "zh": "火山方舟：标注评测与多响应排序指南",
+      "en": "ModelArk Evaluation & Annotation Guide"
+    },
+    "desc": {
+      "zh": "官方数据标注作业、多回答排序评测与打分改写模板教程。",
+      "en": "Official guide to multi-response ranking, prompt/response scoring, and dataset export."
+    },
+    "url": "https://www.volcengine.com/docs/82379/1139406"
+  },
+  {
+    "id": "res-byte-agents-api",
+    "labId": "bytedance",
+    "type": "tutorial",
+    "title": {
+      "zh": "火山方舟：Responses 与 Managed Agents API",
+      "en": "ModelArk Responses & Managed Agents"
+    },
+    "desc": {
+      "zh": "覆盖对话、Responses、托管智能体、会话事件、批量推理与 3D/视频 API。",
+      "en": "Full reference for Chat, Responses, Managed Agents, Batch jobs, and multimodal APIs."
+    },
+    "url": "https://www.volcengine.com/docs/82379/1298461"
+  },
+  {
+    "id": "res-tx-product",
+    "labId": "tencent",
+    "type": "academy",
+    "title": {
+      "zh": "腾讯混元大模型官方主页",
+      "en": "Tencent Hunyuan Official Hub"
+    },
+    "desc": {
+      "zh": "腾讯自研通用与多模态大模型家族能力总览与体验入口。",
+      "en": "Overview of Tencent's proprietary general-purpose and multimodal Hunyuan model family."
+    },
+    "url": "https://cloud.tencent.com/product/tclm"
+  },
+  {
+    "id": "res-tx-overview",
+    "labId": "tencent",
+    "type": "tutorial",
+    "title": {
+      "zh": "腾讯混元大模型产品概述与模型矩阵",
+      "en": "Tencent Hunyuan Model Overview"
+    },
+    "desc": {
+      "zh": "详细列出混元语言、视觉（图生文）等模型能力与输入输出规范。",
+      "en": "Official model lineup covering Hunyuan language and vision models."
+    },
+    "url": "https://cloud.tencent.com/document/product/1729/104753"
+  },
+  {
+    "id": "res-tx-tokenhub",
+    "labId": "tencent",
+    "type": "tutorial",
+    "title": {
+      "zh": "腾讯云 TokenHub 混元调用指南",
+      "en": "Tencent TokenHub Hunyuan Guide"
+    },
+    "desc": {
+      "zh": "涵盖新一代混元语言、翻译与角色扮演模型的最新调用文档。",
+      "en": "Updated guide for calling latest Hunyuan language, translation, and roleplay models on TokenHub."
+    },
+    "url": "https://cloud.tencent.com/document/product/1823/132252"
+  },
+  {
+    "id": "res-tx-3d-guide",
+    "labId": "tencent",
+    "type": "tutorial",
+    "title": {
+      "zh": "腾讯混元 3D 官方新手完全指南",
+      "en": "Beginner's Guide to Tencent Hunyuan 3D"
+    },
+    "desc": {
+      "zh": "面向初学者的 3D 几何与纹理一体化生成入门教程。",
+      "en": "Complete beginner-friendly guide to unified 3D geometry and texture generation."
+    },
+    "url": "https://www.tencentcloud.com/techpedia/148307?lang=en"
+  },
+  {
+    "id": "res-tx-image-prompt",
+    "labId": "tencent",
+    "type": "prompts",
+    "title": {
+      "zh": "腾讯混元生图 Prompt 指南",
+      "en": "Tencent Hunyuan Image Prompt Guide"
+    },
+    "desc": {
+      "zh": "官方文生图提示词写作技巧与风格控制说明。",
+      "en": "Official prompting guide for Tencent Hunyuan image generation."
+    },
+    "url": "https://cloud.tencent.com/document/product/1729/106530"
+  },
+  {
+    "id": "res-tx-integrations",
+    "labId": "tencent",
+    "type": "usecase",
+    "title": {
+      "zh": "第三方软件集成混元指南",
+      "en": "Integrating Hunyuan into 3rd-Party Apps"
+    },
+    "desc": {
+      "zh": "利用 OpenAI 兼容接口将混元快速接入常见客户端与工作流工具。",
+      "en": "Step-by-step guide to connecting Hunyuan to popular apps via OpenAI-compatible endpoints."
+    },
+    "url": "https://cloud.tencent.com/document/product/1729/116755"
+  },
+  {
+    "id": "res-tx-opensource",
+    "labId": "tencent",
+    "type": "cookbook",
+    "title": {
+      "zh": "Tencent-Hunyuan-Large 开源项目（GitHub）",
+      "en": "Tencent-Hunyuan-Large (GitHub)"
+    },
+    "desc": {
+      "zh": "腾讯混元开源大模型说明、交互式 Demo 与部署教程。",
+      "en": "Open-source Hunyuan model repository with README, demos, and deployment docs."
+    },
+    "url": "https://github.com/Tencent/Tencent-Hunyuan-Large/blob/main/README_CN.md"
+  },
+  {
+    "id": "res-kimi-quickstart",
+    "labId": "kimi",
+    "type": "tutorial",
+    "title": {
+      "zh": "Kimi API 开放平台快速开始",
+      "en": "Kimi API Platform Quickstart"
+    },
+    "desc": {
+      "zh": "一站式上手 Kimi K3.1 Pro（1M 上下文）、Chat / Responses / Messages 多协议接入。",
+      "en": "Get started with Kimi K3.1 Pro (1M context) across Chat, Responses, and Messages APIs."
+    },
+    "url": "https://platform.kimi.com/docs/get-api-key"
+  },
+  {
+    "id": "res-kimi-prompt",
+    "labId": "kimi",
+    "type": "prompts",
+    "title": {
+      "zh": "Kimi 官方 Prompt 最佳实践",
+      "en": "Kimi Prompt Best Practices"
+    },
+    "desc": {
+      "zh": "清晰说明、角色设定、分隔符、参考文本与长文档分块递归摘要指南。",
+      "en": "Official prompting guide covering roles, delimiters, reference text, and recursive summarization."
+    },
+    "url": "https://platform.kimi.com/docs/guide/prompt-best-practice"
+  },
+  {
+    "id": "res-kimi-k3-quickstart",
+    "labId": "kimi",
+    "type": "usecase",
+    "title": {
+      "zh": "Kimi K3.1 Pro 端到端工作流指南",
+      "en": "Kimi K3.1 Pro Workflow Quickstart"
+    },
+    "desc": {
+      "zh": "展示高难度推理、金融与办公表格端到端工作流实践。",
+      "en": "Official guide highlighting reasoning, tool calling, and end-to-end office/finance workflows."
+    },
+    "url": "https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart"
+  },
+  {
+    "id": "res-kimi-caching",
+    "labId": "kimi",
+    "type": "tutorial",
+    "title": {
+      "zh": "Kimi 上下文缓存降本最佳实践",
+      "en": "Kimi Context Caching Best Practices"
+    },
+    "desc": {
+      "zh": "详述前缀排版原则、5m/1h 两档 TTL 选型与缓存摊销测算。",
+      "en": "Deep guide on prefix layout, 5m vs 1h TTL selection, and 1/10th cache-hit pricing."
+    },
+    "url": "https://platform.kimi.com/docs/guide/context-caching"
+  },
+  {
+    "id": "res-kimi-official-tools",
+    "labId": "kimi",
+    "type": "tutorial",
+    "title": {
+      "zh": "Kimi 官方工具与动态加载工具指南",
+      "en": "Kimi Official & Dynamic Tools Guides"
+    },
+    "desc": {
+      "zh": "覆盖官方内置工具、自定义 tool_calls 与动态按需加载工具模式。",
+      "en": "Official guides for built-in tools, custom tool_calls, and lazy-loaded tool orchestration."
+    },
+    "url": "https://platform.kimi.com/docs/guide/use-official-tools"
+  },
+  {
+    "id": "res-kimi-moonpalace",
+    "labId": "kimi",
+    "type": "cookbook",
+    "title": {
+      "zh": "MoonPalace（月宫）官方调试工具指南",
+      "en": "MoonPalace Official Debugging Tool"
+    },
+    "desc": {
+      "zh": "月之暗面官方开源的 API 调试与排查命令行工具。",
+      "en": "Official Moonshot AI CLI tool for debugging and testing Kimi API workflows."
+    },
+    "url": "https://platform.kimi.com/docs/guide/use-moonpalace"
+  },
+  {
+    "id": "res-zhipu-intro",
+    "labId": "zhipu",
+    "type": "academy",
+    "title": {
+      "zh": "智谱 AI 开放文档与模型概览",
+      "en": "Zhipu BigModel Docs & Model Overview"
+    },
+    "desc": {
+      "zh": "GLM 全系列语言、视觉、音视频与多模态模型一站式官方文档入口。",
+      "en": "Official BigModel documentation covering GLM language, vision, audio, and video models."
+    },
+    "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview"
+  },
+  {
+    "id": "res-zhipu-prompt",
+    "labId": "zhipu",
+    "type": "prompts",
+    "title": {
+      "zh": "智谱 GLM & CogView 提示词工程指南",
+      "en": "Zhipu GLM & CogView Prompt Guide"
+    },
+    "desc": {
+      "zh": "覆盖语言模型与图像生成模型的官方提示词编写策略。",
+      "en": "Official prompting strategies for GLM language models and CogView image generation."
+    },
+    "url": "https://docs.bigmodel.cn/cn/guide/platform/prompt"
+  },
+  {
+    "id": "res-zhipu-best-practice",
+    "labId": "zhipu",
+    "type": "blog",
+    "title": {
+      "zh": "智谱学习资源：智能体与 Skill 最佳实践",
+      "en": "Zhipu Learning: Agent & Skill Best Practices"
+    },
+    "desc": {
+      "zh": "系统讲解 Skill 沉淀、项目级配置、多 Agent 协作与开发循环。",
+      "en": "Practical guide to Agent Skills, project configs, multi-agent coordination, and dev loops."
+    },
+    "url": "https://docs.bigmodel.cn/cn/coding-plan/learning-resources/best-practice"
+  },
+  {
+    "id": "res-zhipu-model-pairing",
+    "labId": "zhipu",
+    "type": "usecase",
+    "title": {
+      "zh": "智谱学习资源：快慢模型搭配使用指南",
+      "en": "Zhipu Learning: Fast/Strong Model Pairing"
+    },
+    "desc": {
+      "zh": "讲解如何将轻量快速模型用于日常任务、旗舰模型用于关键设计与审查。",
+      "en": "Guide to pairing fast Flash models for daily tasks with flagship GLM models for architecture review."
+    },
+    "url": "https://docs.bigmodel.cn/cn/coding-plan/learning-resources/flash-and-glm-5-4"
+  },
+  {
+    "id": "res-zhipu-kb-guide",
+    "labId": "zhipu",
+    "type": "tutorial",
+    "title": {
+      "zh": "智谱全模态知识库帮助手册",
+      "en": "Zhipu Multimodal Knowledge Base Guide"
+    },
+    "desc": {
+      "zh": "从建库、飞书文档同步、图文音视频解析切片到检索调优的完整教程。",
+      "en": "End-to-end guide from uploading docs/Feishu files to multimodal retrieval and rerank tuning."
+    },
+    "url": "https://docs.bigmodel.cn/cn/guide/tools/knowledge/guide"
+  },
+  {
+    "id": "res-zhipu-coding-plan",
+    "labId": "zhipu",
+    "type": "tutorial",
+    "title": {
+      "zh": "GLM Coding Plan 快速开始与工具接入",
+      "en": "GLM Coding Plan Quickstart"
+    },
+    "desc": {
+      "zh": "面向日常编码与办公自动化场景的一站式接入与 CLI 配置指南。",
+      "en": "Official quickstart for integrating GLM models into coding and workflow CLI tools."
+    },
+    "url": "https://docs.bigmodel.cn/cn/coding-plan/quick-start"
+  },
+  {
+    "id": "res-anthropic-resources-hub",
+    "labId": "anthropic",
+    "type": "blog",
+    "title": {
+      "zh": "Claude Resources（官方文章、研讨会与案例总库）",
+      "en": "Claude Resources Hub"
+    },
+    "desc": {
+      "zh": "汇总官方深度文章、产品更新、Webinars 网络研讨会与企业客户案例。",
+      "en": "Official hub of articles, best practices, on-demand webinars, and customer stories."
+    },
+    "url": "https://claude.com/resources"
+  },
+  {
+    "id": "res-anthropic-always-on-agents",
+    "labId": "anthropic",
+    "type": "blog",
+    "title": {
+      "zh": "Building Always-On Agents（长驻智能体指南）",
+      "en": "Building Always-On Agents"
+    },
+    "desc": {
+      "zh": "拆解跨会话持续运行的自主智能体核心原语与组合方式。",
+      "en": "Guide to core primitives for always-on agents operating across multiple sessions."
+    },
+    "url": "https://claude.com/resources/articles/building-always-on-agents"
+  },
+  {
+    "id": "res-anthropic-skills-guide",
+    "labId": "anthropic",
+    "type": "tutorial",
+    "title": {
+      "zh": "A Complete Guide to Building Skills for Claude",
+      "en": "Complete Guide to Building Skills for Claude"
+    },
+    "desc": {
+      "zh": "官方系统讲解如何为 Claude 设计、编写与验证可复用 Skills。",
+      "en": "Comprehensive official guide on authoring, testing, and shipping Claude Skills."
+    },
+    "url": "https://claude.com/resources/articles/complete-guide-to-building-skills-for-claude"
+  },
+  {
+    "id": "res-anthropic-cookbooks-gh",
+    "labId": "anthropic",
+    "type": "cookbook",
+    "title": {
+      "zh": "anthropics/claude-cookbooks（官方开源实战库）",
+      "en": "anthropics/claude-cookbooks (GitHub)"
+    },
+    "desc": {
+      "zh": "覆盖编程、降本优化、Evals、扩展思考、多模态、Agent 模式与 Skills 的官方 Notebook。",
+      "en": "Official notebooks for coding, cost optimization, evals, extended thinking, multimodal, and agents."
+    },
+    "url": "https://github.com/anthropics/claude-cookbooks"
+  },
+  {
+    "id": "res-openai-chatgpt-work",
+    "labId": "openai",
+    "type": "usecase",
+    "title": {
+      "zh": "OpenAI Academy：ChatGPT for Work（职场角色指南）",
+      "en": "OpenAI Academy: ChatGPT for Work"
+    },
+    "desc": {
+      "zh": "面向不同岗位与行业的官方 ChatGPT 职场提效指南与提示词包。",
+      "en": "Practical workplace guides and prompt packs for teams across roles and industries."
+    },
+    "url": "https://openai.com/academy/chatgpt-for-work/"
+  },
+  {
+    "id": "res-openai-using-chatgpt",
+    "labId": "openai",
+    "type": "academy",
+    "title": {
+      "zh": "OpenAI Academy：Using ChatGPT & AI 基础",
+      "en": "OpenAI Academy: Using ChatGPT"
+    },
+    "desc": {
+      "zh": "面向普通大众的 AI 工作原理、日常上手与负责任使用入门。",
+      "en": "Beginner-friendly introduction to how AI works and everyday ChatGPT skills."
+    },
+    "url": "https://openai.com/academy/using-chatgpt/"
+  },
+  {
+    "id": "res-openai-events",
+    "labId": "openai",
+    "type": "academy",
+    "title": {
+      "zh": "OpenAI Academy 公开活动与工作坊",
+      "en": "OpenAI Academy Events & Workshops"
+    },
+    "desc": {
+      "zh": "官方直播课、行业交流与线上实操工作坊日程。",
+      "en": "Live workshops, learning events, and community sessions hosted by OpenAI Academy."
+    },
+    "url": "https://academy.openai.com/public/events"
+  },
+  {
+    "id": "res-google-ml-courses",
+    "labId": "google",
+    "type": "academy",
+    "title": {
+      "zh": "Google 机器学习基础课程（含 ML Crash Course）",
+      "en": "Google ML Foundational Courses (MLCC)"
+    },
+    "desc": {
+      "zh": "经典免费 15 小时互动速成课，涵盖神经网络、Transformer、LLM 与负责任 AI。",
+      "en": "Free self-paced Machine Learning Crash Course with animated videos, visualizations, and LLM modules."
+    },
+    "url": "https://developers.google.com/machine-learning/foundational-courses"
+  },
+  {
+    "id": "res-google-intro-ml",
+    "labId": "google",
+    "type": "academy",
+    "title": {
+      "zh": "Google 机器学习 20 分钟零基础导论",
+      "en": "Google Introduction to Machine Learning (20 min)"
+    },
+    "desc": {
+      "zh": "无代码要求，20 分钟快速建立机器学习核心直觉。",
+      "en": "Zero-code 20-minute introduction to core machine learning concepts."
+    },
+    "url": "https://developers.google.com/machine-learning/intro-to-ml"
+  },
+  {
+    "id": "res-google-deepmind-blog",
+    "labId": "google",
+    "type": "blog",
+    "title": {
+      "zh": "Google DeepMind 官方博客",
+      "en": "Google DeepMind Blog"
+    },
+    "desc": {
+      "zh": "前沿模型（Gemini / Genie）、AI 科学研究与安全进展官方解读。",
+      "en": "Official announcements and explainers on Gemini, AI for science, and frontier research."
+    },
+    "url": "https://deepmind.google/blog/"
+  },
+  {
+    "id": "res-google-research-blog",
+    "labId": "google",
+    "type": "blog",
+    "title": {
+      "zh": "Google Research 官方研究博客",
+      "en": "Google Research Blog"
+    },
+    "desc": {
+      "zh": "Google 研究团队发布的最新 AI 算法、评测与多模态技术文章。",
+      "en": "Latest research articles and technical deep dives from Google Research."
+    },
+    "url": "https://research.google/blog/"
+  },
+  {
+    "id": "res-meta-purple-llama",
+    "labId": "meta",
+    "type": "cookbook",
+    "title": {
+      "zh": "Meta Purple Llama & Llama Guard（安全工具集）",
+      "en": "Meta Purple Llama & Llama Guard (GitHub)"
+    },
+    "desc": {
+      "zh": "开源输入/输出安全分类器（Llama Guard 3/4）与网络安全评估工具。",
+      "en": "Open-source trust & safety toolkit including Llama Guard multimodal safeguards and evals."
+    },
+    "url": "https://github.com/meta-llama/purplellama"
+  },
+  {
+    "id": "res-meta-llama-models",
+    "labId": "meta",
+    "type": "cookbook",
+    "title": {
+      "zh": "meta-llama/llama-models（官方模型工具库）",
+      "en": "meta-llama/llama-models (GitHub)"
+    },
+    "desc": {
+      "zh": "Llama 全系列模型规格对照、下载指南与配套工具源码。",
+      "en": "Official Llama model specifications, download instructions, and utilities."
+    },
+    "url": "https://github.com/meta-llama/llama-models"
+  },
+  {
+    "id": "res-ali-qwen-code-docs",
+    "labId": "alibaba",
+    "type": "tutorial",
+    "title": {
+      "zh": "Qwen Code 官方中文文档（终端智能体）",
+      "en": "Qwen Code Official Docs"
+    },
+    "desc": {
+      "zh": "开源终端编码智能体安装指南、多智能体协同、飞书/钉钉集成与工作流教程。",
+      "en": "Official documentation for Qwen Code terminal agent, workflows, and IDE integration."
+    },
+    "url": "https://qwenlm.github.io/qwen-code-docs/zh/users/overview/"
+  },
+  {
+    "id": "res-ali-models-list",
+    "labId": "alibaba",
+    "type": "tutorial",
+    "title": {
+      "zh": "阿里云百炼推荐模型与全模态目录",
+      "en": "Model Studio Recommended Models"
+    },
+    "desc": {
+      "zh": "一站式查看通义文本、图像、音频与视频生成/理解模型选型参考。",
+      "en": "Complete catalog of Qwen and partner models across text, image, audio, and video."
+    },
+    "url": "https://www.alibabacloud.com/help/en/model-studio/models"
+  },
+  {
+    "id": "res-byte-coze-docs",
+    "labId": "bytedance",
+    "type": "academy",
+    "title": {
+      "zh": "扣子（Coze）官方文档中心",
+      "en": "Coze Official Documentation (ByteDance)"
+    },
+    "desc": {
+      "zh": "字节跳动面向大众与团队的 AI Agent 协作与低代码开发平台文档。",
+      "en": "Official documentation for ByteDance's Coze AI Agent collaboration and low-code platform."
+    },
+    "url": "https://docs.coze.cn/"
+  },
+  {
+    "id": "res-byte-coze-quickstart",
+    "labId": "bytedance",
+    "type": "tutorial",
+    "title": {
+      "zh": "扣子快速入门：零代码搭建 AI 助手智能体",
+      "en": "Coze Quickstart: Build Your First AI Agent"
+    },
+    "desc": {
+      "zh": "无编程基础也能上手：创建智能体、编写提示词与添加技能完整教程。",
+      "en": "No-code step-by-step guide to creating an agent, writing prompts, and adding skills."
+    },
+    "url": "https://docs.coze.cn/guides_quickstart"
+  },
+  {
+    "id": "res-byte-coze-web",
+    "labId": "bytedance",
+    "type": "usecase",
+    "title": {
+      "zh": "快速上手扣子网页端（AI 办公协作）",
+      "en": "Getting Started with Coze Web"
+    },
+    "desc": {
+      "zh": "面向日常办公与多人协作的扣子网页端入门实操指南。",
+      "en": "Quickstart guide for everyday productivity and team collaboration in Coze Web."
+    },
+    "url": "https://docs.coze.cn/quick-start-coze-web"
+  },
+  {
+    "id": "res-tx-hunyuan-gh",
+    "labId": "tencent",
+    "type": "cookbook",
+    "title": {
+      "zh": "Tencent-Hunyuan 官方开源主页（GitHub）",
+      "en": "Tencent-Hunyuan Official GitHub"
+    },
+    "desc": {
+      "zh": "集中发布混元视频、3D 生成与多模态开源项目的官方代码主页。",
+      "en": "Official GitHub home for Tencent Hunyuan open-source video, 3D, and multimodal projects."
+    },
+    "url": "https://github.com/Tencent-Hunyuan"
+  },
+  {
+    "id": "res-tx-hunyuan-video",
+    "labId": "tencent",
+    "type": "cookbook",
+    "title": {
+      "zh": "HunyuanVideo（腾讯混元开源视频生成）",
+      "en": "HunyuanVideo (GitHub)"
+    },
+    "desc": {
+      "zh": "大规模开源视频生成框架与图生视频（I2V）官方实现文档。",
+      "en": "Open-source large video generation framework and documentation from Tencent Hunyuan."
+    },
+    "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo"
+  },
+  {
+    "id": "res-tx-hunyuan-3d2",
+    "labId": "tencent",
+    "type": "cookbook",
+    "title": {
+      "zh": "Hunyuan3D 2.0（高分辨率 3D 资产生成）",
+      "en": "Hunyuan3D 2.0 (GitHub)"
+    },
+    "desc": {
+      "zh": "从图像/文本生成高保真带纹理 3D 资产的开源系统与使用说明。",
+      "en": "Open-source high-resolution textured 3D asset synthesis system from Tencent."
+    },
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+  },
+  {
+    "id": "res-kimi-k2-gh",
+    "labId": "kimi",
+    "type": "cookbook",
+    "title": {
+      "zh": "MoonshotAI/Kimi-K2（开源 Agentic 大模型）",
+      "en": "MoonshotAI/Kimi-K2 (GitHub)"
+    },
+    "desc": {
+      "zh": "专为工具调用、推理与自主问题解决设计的 Kimi K2 开源仓库与文档。",
+      "en": "Official GitHub repo for Kimi-K2 open-source agentic intelligence models."
+    },
+    "url": "https://github.com/moonshotai/kimi-k2"
+  },
+  {
+    "id": "res-kimi-code-cli",
+    "labId": "kimi",
+    "type": "cookbook",
+    "title": {
+      "zh": "Kimi Code CLI（官方终端编程智能体）",
+      "en": "Kimi Code CLI (GitHub)"
+    },
+    "desc": {
+      "zh": "月之暗面开源的终端 AI 编程助手，支持读写代码、执行命令与检索网页。",
+      "en": "Open-source terminal coding agent from Moonshot AI."
+    },
+    "url": "https://github.com/MoonshotAI/kimi-code"
+  },
+  {
+    "id": "res-kimi-agent-sdk",
+    "labId": "kimi",
+    "type": "cookbook",
+    "title": {
+      "zh": "Kimi Agent SDK（官方智能体开发套件）",
+      "en": "Kimi Agent SDK (GitHub)"
+    },
+    "desc": {
+      "zh": "以编程方式接入和编排 Kimi CLI 智能体的官方 SDK。",
+      "en": "Programmatic SDK for building and orchestrating Kimi CLI agents."
+    },
+    "url": "https://github.com/MoonshotAI/kimi-agent-sdk"
+  },
+  {
+    "id": "res-zhipu-zai-gh",
+    "labId": "zhipu",
+    "type": "cookbook",
+    "title": {
+      "zh": "Z.ai / 智谱开源官方主页（GitHub）",
+      "en": "Z.ai / Zhipu Official GitHub"
+    },
+    "desc": {
+      "zh": "聚合 GLM 系列语言/视觉开源模型、ZCode 工作台与插件生态。",
+      "en": "Official GitHub organization hosting GLM models, GLM-V, and ZCode agent tools."
+    },
+    "url": "https://github.com/zai-org"
+  },
+  {
+    "id": "res-zhipu-glm45-readme",
+    "labId": "zhipu",
+    "type": "blog",
+    "title": {
+      "zh": "GLM-4.5 / 4.6 / 4.7 混合推理与智能体说明",
+      "en": "GLM-4.5 / 4.6 / 4.7 Architecture & Guide"
+    },
+    "desc": {
+      "zh": "详述交错思考、保留思考、轮次级思考与 MIT 开源商用指南。",
+      "en": "Detailed Chinese guide on hybrid reasoning, interleaved thinking, and agentic coding."
+    },
+    "url": "https://github.com/zai-org/GLM-4.5/blob/main/README_zh.md"
+  },
+  {
+    "id": "res-zhipu-glmv",
+    "labId": "zhipu",
+    "type": "cookbook",
+    "title": {
+      "zh": "GLM-V 全场景视觉推理与 GUI Agent 文档",
+      "en": "GLM-V Multimodal & GUI Agent Docs"
+    },
+    "desc": {
+      "zh": "覆盖长视频分镜分析、研报图表解析与屏幕 GUI 操作辅助的开源指南。",
+      "en": "Open-source guide to GLM-V visual reasoning, video analysis, and GUI agents."
+    },
+    "url": "https://github.com/zai-org/GLM-V/blob/main/README_zh.md"
+  },
+  {
+    "id": "res-zhipu-zcode",
+    "labId": "zhipu",
+    "type": "cookbook",
+    "title": {
+      "zh": "ZCode（智谱开源 AI 编程工作台）",
+      "en": "ZCode AI Coding Harness (GitHub)"
+    },
+    "desc": {
+      "zh": "包含桌面端、Web 界面与终端 Agent 运行时的开源编程工作台。",
+      "en": "Open-source coding agent workbench with desktop, web UI, and CLI runtime."
+    },
+    "url": "https://github.com/zai-org/ZCode"
+  }
+]

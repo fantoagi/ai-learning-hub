@@ -8,13 +8,19 @@
   const state = {
     lang: 'zh',
     theme: 'light',
-    view: 'path',
+    view: 'resources', // 'resources' | 'path' | 'labs' | 'compare' | 'glossary' | 'article'
     activeArticleId: null,
     activeTrackId: null,
     activeCompareId: 'prompting',
     labRegionFilter: 'all',
     glossaryQuery: '',
     activeGlossaryIdx: null,
+    resFilters: {
+      type: 'all',
+      region: 'all',
+      lab: 'all',
+      query: ''
+    },
     filters: {
       region: 'all',
       module: 'all',
@@ -24,6 +30,7 @@
     completedIds: [],
     i18n: { zh: null, en: null },
     catalog: null,
+    resources: [],
     comparisons: [],
     glossary: [],
     articleCache: {}
@@ -33,27 +40,17 @@
     try {
       const val = window.localStorage.getItem(key);
       return val !== null ? JSON.parse(val) : fallback;
-    } catch (_) {
-      return fallback;
-    }
+    } catch (_) { return fallback; }
   }
 
   function safeSetStorage(key, value) {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-    } catch (_) {}
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
   }
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        showToast(t('article.copied'));
-      }).catch(function () {
-        fallbackCopy(text);
-      });
-    } else {
-      fallbackCopy(text);
-    }
+      navigator.clipboard.writeText(text).then(function () { showToast(t('article.copied')); }).catch(function () { fallbackCopy(text); });
+    } else { fallbackCopy(text); }
   }
 
   function fallbackCopy(text) {
@@ -71,12 +68,7 @@
   }
 
   function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function t(path, vars) {
@@ -84,17 +76,12 @@
     const parts = path.split('.');
     let cur = dict;
     for (let i = 0; i < parts.length; i++) {
-      if (cur && typeof cur === 'object' && parts[i] in cur) {
-        cur = cur[parts[i]];
-      } else {
-        return path;
-      }
+      if (cur && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return path;
     }
     let out = String(cur);
     if (vars) {
-      Object.keys(vars).forEach(function (k) {
-        out = out.replace('{' + k + '}', String(vars[k]));
-      });
+      Object.keys(vars).forEach(function (k) { out = out.replace('{' + k + '}', String(vars[k])); });
     }
     return out;
   }
@@ -110,12 +97,9 @@
     if (!box) return;
     box.innerHTML =
       '<div class="toast-enter bg-slate-900 text-white text-xs px-3.5 py-2 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">' +
-      '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' +
-      '<span>' + escapeHtml(msg) + '</span></div>';
+      '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>' + escapeHtml(msg) + '</span></div>';
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(function () {
-      box.innerHTML = '';
-    }, 1800);
+    showToast._timer = setTimeout(function () { box.innerHTML = ''; }, 1800);
   }
 
   function applyTheme() {
@@ -145,10 +129,7 @@
           if (!kw) continue;
           const idx = txt.indexOf(kw);
           if (idx !== -1) {
-            txt = txt.slice(0, idx) +
-              '<button type="button" class="glossary-chip" data-glossary-idx="' + gIdx + '">' +
-              txt.slice(idx, idx + kw.length) + '</button>' +
-              txt.slice(idx + kw.length);
+            txt = txt.slice(0, idx) + '<button type="button" class="glossary-chip" data-glossary-idx="' + gIdx + '">' + txt.slice(idx, idx + kw.length) + '</button>' + txt.slice(idx + kw.length);
             usedIdxSet.add(gIdx);
             break;
           }
@@ -173,13 +154,7 @@
     const html = [];
     const toc = [];
     const usedGlossary = new Set();
-    let inUl = false;
-    let inOl = false;
-    let inCode = false;
-    let codeLang = '';
-    let codeLines = [];
-    let codeIdx = 0;
-    let h2Count = 0;
+    let inUl = false, inOl = false, inCode = false, codeLang = '', codeLines = [], codeIdx = 0, h2Count = 0;
 
     function closeLists() {
       if (inUl) { html.push('</ul>'); inUl = false; }
@@ -189,34 +164,21 @@
     for (let i = 0; i < lines.length; i++) {
       const raw = lines[i];
       const trimmed = raw.trim();
-
       if (trimmed.startsWith('```')) {
         closeLists();
-        if (!inCode) {
-          inCode = true;
-          codeLang = trimmed.slice(3).trim();
-          codeLines = [];
-        } else {
-          const rawCode = codeLines.join('\n');
+        if (!inCode) { inCode = true; codeLang = trimmed.slice(3).trim(); codeLines = []; }
+        else {
           const cid = 'code-block-' + (codeIdx++);
           html.push(
             '<div class="my-4 rounded-xl overflow-hidden border border-slate-200 bg-slate-900 text-slate-100">' +
-              '<div class="flex items-center justify-between px-3.5 py-2 bg-slate-800 text-xs text-slate-300">' +
-                '<span>' + escapeHtml(codeLang || 'text') + '</span>' +
-                '<button type="button" data-copy-code="' + cid + '" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-blue-600 text-white transition">' +
-                  escapeHtml(t('article.copyCode')) +
-                '</button>' +
-              '</div>' +
-              '<pre class="p-3.5 overflow-x-auto text-xs leading-relaxed"><code id="' + cid + '" style="background:transparent;color:inherit;padding:0">' + escapeHtml(rawCode) + '</code></pre>' +
-            '</div>'
+              '<div class="flex items-center justify-between px-3.5 py-2 bg-slate-800 text-xs text-slate-300"><span>' + escapeHtml(codeLang || 'text') + '</span>' +
+              '<button type="button" data-copy-code="' + cid + '" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-blue-600 text-white transition">' + escapeHtml(t('article.copyCode')) + '</button></div>' +
+              '<pre class="p-3.5 overflow-x-auto text-xs leading-relaxed"><code id="' + cid + '" style="background:transparent;color:inherit;padding:0">' + escapeHtml(codeLines.join('\n')) + '</code></pre></div>'
           );
-          inCode = false;
-          codeLang = '';
-          codeLines = [];
+          inCode = false; codeLang = ''; codeLines = [];
         }
         continue;
       }
-
       if (inCode) { codeLines.push(raw); continue; }
 
       if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:-]+\|$/.test(lines[i + 1].trim().replace(/[^|:\-\s]/g, ''))) {
@@ -229,15 +191,11 @@
           i++;
         }
         i--;
-        html.push(
-          '<div class="md-table-wrap"><table><thead><tr>' +
-            headers.map(function (h) { return '<th>' + renderInlineMd(h, null) + '</th>'; }).join('') +
+        html.push('<div class="md-table-wrap"><table><thead><tr>' +
+          headers.map(function (h) { return '<th>' + renderInlineMd(h, null) + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
-            rows.map(function (r) {
-              return '<tr>' + r.map(function (c) { return '<td>' + renderInlineMd(c, usedGlossary) + '</td>'; }).join('') + '</tr>';
-            }).join('') +
-          '</tbody></table></div>'
-        );
+          rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + renderInlineMd(c, usedGlossary) + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table></div>');
         continue;
       }
 
@@ -272,9 +230,7 @@
   }
 
   async function loadJson(path, inlineKey) {
-    if (window.__INLINE_DATA__ && window.__INLINE_DATA__[inlineKey]) {
-      return window.__INLINE_DATA__[inlineKey];
-    }
+    if (window.__INLINE_DATA__ && window.__INLINE_DATA__[inlineKey]) return window.__INLINE_DATA__[inlineKey];
     const res = await fetch(path);
     if (!res.ok) throw new Error('Failed to load ' + path);
     return res.json();
@@ -283,12 +239,7 @@
   async function loadArticleMarkdown(lang, id) {
     const cacheKey = lang + ':' + id;
     if (state.articleCache[cacheKey]) return state.articleCache[cacheKey];
-    if (
-      window.__INLINE_DATA__ &&
-      window.__INLINE_DATA__.articles &&
-      window.__INLINE_DATA__.articles[lang] &&
-      window.__INLINE_DATA__.articles[lang][id]
-    ) {
+    if (window.__INLINE_DATA__ && window.__INLINE_DATA__.articles && window.__INLINE_DATA__.articles[lang] && window.__INLINE_DATA__.articles[lang][id]) {
       const content = window.__INLINE_DATA__.articles[lang][id];
       state.articleCache[cacheKey] = content;
       return content;
@@ -300,31 +251,16 @@
     return text;
   }
 
-  function getLabById(id) {
-    return (state.catalog.labs || []).find(function (l) { return l.id === id; }) || null;
-  }
-  function getModuleById(id) {
-    return (state.catalog.modules || []).find(function (m) { return m.id === id; }) || null;
-  }
-  function getGuideById(id) {
-    return (state.catalog.guides || []).find(function (g) { return g.id === id; }) || null;
-  }
-  function getTrackById(id) {
-    return (state.catalog.quickPaths || []).find(function (p) { return p.id === id; }) || null;
-  }
-  function isCompleted(id) {
-    return state.completedIds.indexOf(id) !== -1;
-  }
+  function getLabById(id) { return (state.catalog.labs || []).find(function (l) { return l.id === id; }) || null; }
+  function getModuleById(id) { return (state.catalog.modules || []).find(function (m) { return m.id === id; }) || null; }
+  function getGuideById(id) { return (state.catalog.guides || []).find(function (g) { return g.id === id; }) || null; }
+  function getTrackById(id) { return (state.catalog.quickPaths || []).find(function (p) { return p.id === id; }) || null; }
+  function isCompleted(id) { return state.completedIds.indexOf(id) !== -1; }
 
   function toggleCompleted(id) {
     const idx = state.completedIds.indexOf(id);
-    if (idx === -1) {
-      state.completedIds.push(id);
-      showToast(t('toast.progressSaved'));
-    } else {
-      state.completedIds.splice(idx, 1);
-      showToast(t('toast.progressRemoved'));
-    }
+    if (idx === -1) { state.completedIds.push(id); showToast(t('toast.progressSaved')); }
+    else { state.completedIds.splice(idx, 1); showToast(t('toast.progressRemoved')); }
     safeSetStorage(STORAGE_DONE, state.completedIds);
     render();
   }
@@ -339,12 +275,8 @@
   function syncHash() {
     try {
       let target = '#/' + state.lang + '/' + state.view;
-      if (state.view === 'article' && state.activeArticleId) {
-        target = '#/' + state.lang + '/article/' + state.activeArticleId;
-      }
-      if (window.location.hash !== target) {
-        window.history.replaceState(null, '', target);
-      }
+      if (state.view === 'article' && state.activeArticleId) target = '#/' + state.lang + '/article/' + state.activeArticleId;
+      if (window.location.hash !== target) window.history.replaceState(null, '', target);
     } catch (_) {}
   }
 
@@ -354,11 +286,9 @@
     const parts = hash.split('/');
     if (parts[0] === 'zh' || parts[0] === 'en') state.lang = parts[0];
     if (parts[1] === 'article' && parts[2] && getGuideById(parts[2])) {
-      state.view = 'article';
-      state.activeArticleId = parts[2];
-    } else if (['path', 'labs', 'compare', 'glossary'].indexOf(parts[1]) !== -1) {
-      state.view = parts[1];
-      state.activeArticleId = null;
+      state.view = 'article'; state.activeArticleId = parts[2];
+    } else if (['resources', 'path', 'labs', 'compare', 'glossary'].indexOf(parts[1]) !== -1) {
+      state.view = parts[1]; state.activeArticleId = null;
     }
   }
 
@@ -384,6 +314,21 @@
     if (scrollTop !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function getFilteredResources() {
+    const q = (state.resFilters.query || '').trim().toLowerCase();
+    return (state.resources || []).filter(function (r) {
+      const lab = getLabById(r.labId);
+      if (state.resFilters.type !== 'all' && r.type !== state.resFilters.type) return false;
+      if (state.resFilters.region !== 'all' && lab && lab.region !== state.resFilters.region) return false;
+      if (state.resFilters.lab !== 'all' && r.labId !== state.resFilters.lab) return false;
+      if (q) {
+        const hay = [r.title.zh, r.title.en, r.desc.zh, r.desc.en, lab ? lab.name.zh + ' ' + lab.name.en : '', t('resTypes.' + r.type)].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
   function getFilteredGuides() {
     const q = (state.filters.query || '').trim().toLowerCase();
     const activeTrack = state.activeTrackId ? getTrackById(state.activeTrackId) : null;
@@ -394,16 +339,23 @@
       if (state.filters.module !== 'all' && g.moduleId !== state.filters.module) return false;
       if (state.filters.level !== 'all' && g.level !== state.filters.level) return false;
       if (q) {
-        const hay = [
-          g.title.zh, g.title.en,
-          g.summary.zh, g.summary.en,
-          (g.tags.zh || []).join(' '), (g.tags.en || []).join(' '),
-          lab ? lab.name.zh + ' ' + lab.name.en : ''
-        ].join(' ').toLowerCase();
+        const hay = [g.title.zh, g.title.en, g.summary.zh, g.summary.en, (g.tags.zh || []).join(' '), (g.tags.en || []).join(' '), lab ? lab.name.zh + ' ' + lab.name.en : ''].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
     });
+  }
+
+  function resTypeBadge(type) {
+    const styles = {
+      academy: 'bg-purple-50 text-purple-700 border-purple-200',
+      tutorial: 'bg-blue-50 text-blue-700 border-blue-200',
+      cookbook: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      usecase: 'bg-amber-50 text-amber-800 border-amber-200',
+      prompts: 'bg-rose-50 text-rose-700 border-rose-200',
+      blog: 'bg-slate-100 text-slate-700 border-slate-200'
+    };
+    return '<span class="text-xs font-medium px-2 py-0.5 rounded-full border ' + (styles[type] || styles.tutorial) + '">' + escapeHtml(t('resTypes.' + type)) + '</span>';
   }
 
   function levelBadge(level) {
@@ -416,11 +368,9 @@
   }
 
   function renderNavbar() {
-    const total = (state.catalog.guides || []).length;
-    const done = state.completedIds.length;
-
     const tabs = [
-      { id: 'path', label: t('nav.path') },
+      { id: 'resources', label: t('nav.resources') + ' (' + (state.resources || []).length + ')' },
+      { id: 'path', label: t('nav.path') + ' (' + (state.catalog.guides || []).length + ')' },
       { id: 'labs', label: t('nav.labs') },
       { id: 'compare', label: t('nav.compare') },
       { id: 'glossary', label: t('nav.glossary') }
@@ -438,7 +388,7 @@
     return (
       '<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">' +
         '<div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">' +
-          '<button type="button" data-nav="path" class="flex items-center gap-2 text-left group">' +
+          '<button type="button" data-nav="resources" class="flex items-center gap-2 text-left group">' +
             '<span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition">AI</span>' +
             '<span class="text-base font-bold text-slate-900 tracking-tight">' + escapeHtml(t('siteName')) + '</span>' +
           '</button>' +
@@ -446,9 +396,6 @@
           '<nav class="flex items-center gap-1 overflow-x-auto" aria-label="Primary">' + navHtml + '</nav>' +
 
           '<div class="flex items-center gap-2">' +
-            '<span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600">' +
-              done + '/' + total +
-            '</span>' +
             '<button type="button" id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 transition">' +
               (state.theme === 'dark' ? '☀️ ' + escapeHtml(t('theme.light')) : '🌙 ' + escapeHtml(t('theme.dark'))) +
             '</button>' +
@@ -461,6 +408,80 @@
           '</div>' +
         '</div>' +
       '</header>'
+    );
+  }
+
+  function renderResourcesView() {
+    const items = getFilteredResources();
+    const typeKeys = ['all', 'academy', 'tutorial', 'cookbook', 'usecase', 'prompts', 'blog'];
+    const typePills = typeKeys.map(function (tk) {
+      const count = tk === 'all'
+        ? (state.resources || []).length
+        : (state.resources || []).filter(function (r) { return r.type === tk; }).length;
+      const active = state.resFilters.type === tk;
+      return (
+        '<button type="button" data-res-type="' + tk + '" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ' +
+        (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') +
+        '">' + escapeHtml(t('resTypes.' + tk)) + ' (' + count + ')</button>'
+      );
+    }).join('');
+
+    const labOptions = '<option value="all">' + escapeHtml(t('filters.allLabs')) + '</option>' +
+      (state.catalog.labs || []).map(function (l) {
+        return '<option value="' + l.id + '"' + (state.resFilters.lab === l.id ? ' selected' : '') + '>' + escapeHtml(loc(l.name)) + '</option>';
+      }).join('');
+
+    const cards = items.map(function (r) {
+      const lab = getLabById(r.labId);
+      return (
+        '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer" class="guide-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-3.5 block">' +
+          '<div>' +
+            '<div class="flex items-center justify-between gap-2 mb-3">' +
+              '<span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' +
+                escapeHtml(lab ? loc(lab.name) : r.labId) +
+              '</span>' +
+              resTypeBadge(r.type) +
+            '</div>' +
+            '<h3 class="text-base font-bold text-slate-900 leading-snug mb-1.5">' + escapeHtml(loc(r.title)) + '</h3>' +
+            '<p class="text-sm text-slate-600 leading-relaxed">' + escapeHtml(loc(r.desc)) + '</p>' +
+          '</div>' +
+          '<div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">' +
+            '<span class="text-slate-400 truncate max-w-[72%]">' + escapeHtml(r.url.replace(/^https?:\/\//, '')) + '</span>' +
+            '<span class="font-semibold text-blue-600 shrink-0">' + escapeHtml(t('card.openResource')) + ' ↗</span>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join('');
+
+    return (
+      '<section class="mb-4 flex flex-wrap items-center gap-2">' + typePills + '</section>' +
+
+      '<section class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-6 shadow-sm">' +
+        '<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">' +
+          '<div class="md:col-span-6">' +
+            '<input id="res-search" type="search" value="' + escapeHtml(state.resFilters.query) + '" placeholder="' + escapeHtml(t('searchPlaceholder')) + '" ' +
+              'class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />' +
+          '</div>' +
+          '<div class="md:col-span-3">' +
+            '<select id="res-filter-region" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500">' +
+              '<option value="all"' + (state.resFilters.region === 'all' ? ' selected' : '') + '>' + escapeHtml(t('filters.allRegions')) + '</option>' +
+              '<option value="intl"' + (state.resFilters.region === 'intl' ? ' selected' : '') + '>' + escapeHtml(t('filters.intl')) + '</option>' +
+              '<option value="cn"' + (state.resFilters.region === 'cn' ? ' selected' : '') + '>' + escapeHtml(t('filters.cn')) + '</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="md:col-span-3">' +
+            '<select id="res-filter-lab" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500">' + labOptions + '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100 text-xs text-slate-500">' +
+          '<span>' + escapeHtml(t('filters.resultCount', { n: items.length })) + '</span>' +
+          '<button type="button" id="reset-res-filters" class="text-blue-600 hover:underline font-medium">' + escapeHtml(t('filters.reset')) + '</button>' +
+        '</div>' +
+      '</section>' +
+
+      (items.length > 0
+        ? '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' + cards + '</div>'
+        : '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">' + escapeHtml(t('filters.noResults')) + '</div>')
     );
   }
 
@@ -494,9 +515,7 @@
         '</div>' +
         '<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">' +
           '<button type="button" data-toggle-done="' + g.id + '" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border transition ' +
-            (completed
-              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">' +
+            (completed ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">' +
             (completed ? '✓ ' + escapeHtml(t('card.completed')) : escapeHtml(t('card.markComplete'))) +
           '</button>' +
           '<button type="button" data-open-article="' + g.id + '" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-blue-600 transition">' +
@@ -535,9 +554,7 @@
 
     let bodyHtml = '';
     if (activeTrack) {
-      const ordered = activeTrack.guideIds
-        .map(function (id) { return guides.find(function (g) { return g.id === id; }); })
-        .filter(Boolean);
+      const ordered = activeTrack.guideIds.map(function (id) { return guides.find(function (g) { return g.id === id; }); }).filter(Boolean);
       bodyHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">' + ordered.map(renderGuideCard).join('') + '</div>';
     } else {
       bodyHtml = (state.catalog.modules || []).map(function (mod) {
@@ -556,8 +573,7 @@
     }
 
     return (
-      '<section class="mb-5 flex flex-wrap items-center gap-2">' + trackPills + '</section>' +
-
+      '<section class="mb-4 flex flex-wrap items-center gap-2">' + trackPills + '</section>' +
       '<section class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-7 shadow-sm">' +
         '<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">' +
           '<div class="md:col-span-5">' +
@@ -574,7 +590,7 @@
           '<div class="md:col-span-3">' +
             '<select id="filter-module" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500">' + moduleOptions + '</select>' +
           '</div>' +
-          '<div class="md:col-span-2 flex items-center gap-2">' +
+          '<div class="md:col-span-2">' +
             '<select id="filter-level" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500">' +
               '<option value="all"' + (state.filters.level === 'all' ? ' selected' : '') + '>' + escapeHtml(t('filters.allLevels')) + '</option>' +
               '<option value="beginner"' + (state.filters.level === 'beginner' ? ' selected' : '') + '>' + escapeHtml(t('filters.beginner')) + '</option>' +
@@ -588,10 +604,7 @@
           '<button type="button" id="reset-filters" class="text-blue-600 hover:underline font-medium">' + escapeHtml(t('filters.reset')) + '</button>' +
         '</div>' +
       '</section>' +
-
-      (guides.length > 0
-        ? bodyHtml
-        : '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">' + escapeHtml(t('filters.noResults')) + '</div>')
+      (guides.length > 0 ? bodyHtml : '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">' + escapeHtml(t('filters.noResults')) + '</div>')
     );
   }
 
@@ -606,22 +619,16 @@
       { id: 'cn', label: t('filters.cn') }
     ].map(function (b) {
       const active = state.labRegionFilter === b.id;
-      return (
-        '<button type="button" data-lab-region="' + b.id + '" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' +
-        (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') +
-        '">' + escapeHtml(b.label) + '</button>'
-      );
+      return '<button type="button" data-lab-region="' + b.id + '" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' +
+        (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">' + escapeHtml(b.label) + '</button>';
     }).join('');
 
     const cards = labs.map(function (lab) {
+      const labRes = (state.resources || []).filter(function (r) { return r.labId === lab.id; });
       const labGuides = (state.catalog.guides || []).filter(function (g) { return g.labId === lab.id; });
-      const guideButtons = labGuides.map(function (g) {
-        return (
-          '<button type="button" data-open-article="' + g.id + '" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-700 flex items-center justify-between gap-2 transition">' +
-            '<span>' + escapeHtml(loc(g.title)) + '</span>' +
-            '<span class="shrink-0 text-slate-400">→</span>' +
-          '</button>'
-        );
+      const resLinks = labRes.map(function (r) {
+        return '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-700 flex items-center justify-between gap-2 transition">' +
+          '<span class="truncate">' + escapeHtml(loc(r.title)) + '</span><span class="shrink-0 text-slate-400">↗</span></a>';
       }).join('');
 
       return (
@@ -636,14 +643,13 @@
                 escapeHtml(lab.region === 'intl' ? t('labs.regionIntl') : t('labs.regionCn')) +
               '</span>' +
             '</div>' +
-            '<p class="text-xs text-slate-500 leading-relaxed mb-3.5">' + escapeHtml(loc(lab.focus)) + '</p>' +
-            '<div class="space-y-1.5">' + guideButtons + '</div>' +
+            '<div class="space-y-1.5">' + resLinks + '</div>' +
           '</div>' +
           '<div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">' +
-            '<span class="text-slate-500">' + escapeHtml(t('labs.guidesCount', { n: labGuides.length })) + '</span>' +
-            '<a href="' + escapeHtml(lab.portalUrl) + '" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">' +
-              escapeHtml(t('labs.officialPortal')) + ' ↗' +
-            '</a>' +
+            '<span class="text-slate-500">' + escapeHtml(t('labs.resourcesCount', { n: labRes.length })) + ' · ' + escapeHtml(t('labs.guidesCount', { n: labGuides.length })) + '</span>' +
+            '<button type="button" data-filter-lab-res="' + lab.id + '" class="text-blue-600 hover:underline font-semibold">' +
+              escapeHtml(t('nav.resources')) + ' →' +
+            '</button>' +
           '</div>' +
         '</div>'
       );
@@ -662,11 +668,8 @@
     const active = state.comparisons.find(function (c) { return c.id === state.activeCompareId; }) || state.comparisons[0];
     const tabs = state.comparisons.map(function (c) {
       const isCur = active && c.id === active.id;
-      return (
-        '<button type="button" data-compare-tab="' + c.id + '" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition text-left ' +
-        (isCur ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') +
-        '">' + escapeHtml(loc(c.title)) + '</button>'
-      );
+      return '<button type="button" data-compare-tab="' + c.id + '" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition text-left ' +
+        (isCur ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') + '">' + escapeHtml(loc(c.title)) + '</button>';
     }).join('');
 
     const cards = active ? active.items.map(function (item) {
@@ -681,9 +684,7 @@
             '<p class="text-sm text-slate-700 leading-relaxed">' + escapeHtml(loc(item.point)) + '</p>' +
           '</div>' +
           '<div class="pt-3 border-t border-slate-100">' +
-            '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 hover:underline">' +
-              escapeHtml(t('compare.sourceLink')) + ' ↗' +
-            '</a>' +
+            '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 hover:underline">' + escapeHtml(t('compare.sourceLink')) + ' ↗</a>' +
           '</div>' +
         '</div>'
       );
@@ -692,13 +693,7 @@
     return (
       '<h1 class="text-xl font-bold text-slate-900 mb-4">' + escapeHtml(t('compare.title')) + '</h1>' +
       '<div class="flex flex-wrap gap-2 mb-5">' + tabs + '</div>' +
-      (active
-        ? '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-5 text-sm text-blue-950 leading-relaxed">' +
-            '<strong class="font-bold">' + escapeHtml(t('compare.consensus')) + '</strong>' +
-            escapeHtml(loc(active.consensus)) +
-          '</div>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cards + '</div>'
-        : '')
+      (active ? '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-5 text-sm text-blue-950 leading-relaxed"><strong class="font-bold">' + escapeHtml(t('compare.consensus')) + '</strong>' + escapeHtml(loc(active.consensus)) + '</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cards + '</div>' : '')
     );
   }
 
@@ -706,8 +701,7 @@
     const q = (state.glossaryQuery || '').trim().toLowerCase();
     const list = (state.glossary || []).filter(function (item) {
       if (!q) return true;
-      const hay = [item.term.zh, item.term.en, item.def.zh, item.def.en, item.analogy.zh, item.analogy.en].join(' ').toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return [item.term.zh, item.term.en, item.def.zh, item.def.en, item.analogy.zh, item.analogy.en].join(' ').toLowerCase().indexOf(q) !== -1;
     });
 
     const cards = list.map(function (item) {
@@ -759,14 +753,10 @@
 
     const sourceLinks = (guide.sources || []).map(function (s, i) {
       return (
-        '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer" ' +
-          'class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 transition">' +
-          '<div>' +
-            '<div class="text-xs text-slate-500">' + escapeHtml(i === 0 ? t('article.primaryDoc') : t('article.relatedDoc')) + '</div>' +
-            '<div class="text-sm font-semibold text-slate-900 mt-0.5">' + escapeHtml(loc(s.label)) + '</div>' +
-          '</div>' +
-          '<span class="text-blue-600 text-sm font-bold shrink-0">↗</span>' +
-        '</a>'
+        '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 transition">' +
+          '<div><div class="text-xs text-slate-500">' + escapeHtml(i === 0 ? t('article.primaryDoc') : t('article.relatedDoc')) + '</div>' +
+          '<div class="text-sm font-semibold text-slate-900 mt-0.5">' + escapeHtml(loc(s.label)) + '</div></div>' +
+          '<span class="text-blue-600 text-sm font-bold shrink-0">↗</span></a>'
       );
     }).join('');
 
@@ -774,16 +764,11 @@
       '<div class="max-w-3xl mx-auto">' +
         '<div class="flex items-center justify-between gap-2 mb-4">' +
           '<button type="button" data-nav="path" class="text-sm font-medium text-slate-600 hover:text-slate-900">← ' + escapeHtml(t('article.backToList')) + '</button>' +
-          '<button type="button" data-lang="' + (state.lang === 'zh' ? 'en' : 'zh') + '" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">' +
-            escapeHtml(t('article.switchLangTip')) +
-          '</button>' +
+          '<button type="button" data-lang="' + (state.lang === 'zh' ? 'en' : 'zh') + '" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">' + escapeHtml(t('article.switchLangTip')) + '</button>' +
         '</div>' +
-
         '<article class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-6">' +
           '<div class="flex flex-wrap items-center gap-2 mb-4">' +
-            '<span class="text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' +
-              escapeHtml(lab ? loc(lab.name) : guide.labId) +
-            '</span>' +
+            '<span class="text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' + escapeHtml(lab ? loc(lab.name) : guide.labId) + '</span>' +
             (mod ? '<span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">' + escapeHtml(loc(mod.title)) + '</span>' : '') +
             levelBadge(guide.level) +
             '<span class="text-xs text-slate-400">' + escapeHtml(t('card.minRead', { n: guide.readMinutes })) + '</span>' +
@@ -791,20 +776,15 @@
           '</div>' +
           '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">' + escapeHtml(loc(guide.title)) + '</h1>' +
           '<p class="text-base text-slate-600 leading-relaxed pb-5 mb-5 border-b border-slate-200">' + escapeHtml(loc(guide.summary)) + '</p>' +
-
           tocHtml +
           '<div class="prose-body">' + parsed.html + '</div>' +
-
           '<div class="mt-8 pt-6 border-t border-slate-200">' +
             '<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">' + escapeHtml(t('article.officialLinks')) + '</h3>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + sourceLinks + '</div>' +
           '</div>' +
-
           '<div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">' +
             '<button type="button" data-toggle-done="' + guide.id + '" class="px-4 py-2 rounded-xl text-sm font-semibold border transition ' +
-              (completed
-                ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
-                : 'bg-slate-900 text-white border-slate-900 hover:bg-blue-600') + '">' +
+              (completed ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-slate-900 text-white border-slate-900 hover:bg-blue-600') + '">' +
               (completed ? '✓ ' + escapeHtml(t('article.markedDone')) : escapeHtml(t('article.markDone'))) +
             '</button>' +
             '<div class="flex items-center gap-2">' +
@@ -820,10 +800,7 @@
   function renderModal() {
     const root = document.getElementById('modal-root');
     if (!root) return;
-    if (state.activeGlossaryIdx === null || !state.glossary[state.activeGlossaryIdx]) {
-      root.innerHTML = '';
-      return;
-    }
+    if (state.activeGlossaryIdx === null || !state.glossary[state.activeGlossaryIdx]) { root.innerHTML = ''; return; }
     const item = state.glossary[state.activeGlossaryIdx];
     root.innerHTML =
       '<div id="glossary-backdrop" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">' +
@@ -840,21 +817,9 @@
       '</div>';
 
     const closeBtn = document.getElementById('close-glossary-modal');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
-        state.activeGlossaryIdx = null;
-        renderModal();
-      });
-    }
+    if (closeBtn) closeBtn.addEventListener('click', function () { state.activeGlossaryIdx = null; renderModal(); });
     const backdrop = document.getElementById('glossary-backdrop');
-    if (backdrop) {
-      backdrop.addEventListener('click', function (e) {
-        if (e.target === backdrop) {
-          state.activeGlossaryIdx = null;
-          renderModal();
-        }
-      });
-    }
+    if (backdrop) backdrop.addEventListener('click', function (e) { if (e.target === backdrop) { state.activeGlossaryIdx = null; renderModal(); } });
   }
 
   function renderFooter() {
@@ -862,9 +827,7 @@
       '<footer class="mt-auto border-t border-slate-200 bg-white/80">' +
         '<div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between text-xs text-slate-400">' +
           '<span>' + escapeHtml(t('siteName')) + '</span>' +
-          '<button type="button" id="footer-reset-progress" class="hover:text-rose-600">' +
-            escapeHtml(t('footer.resetProgress')) +
-          '</button>' +
+          '<button type="button" id="footer-reset-progress" class="hover:text-rose-600">' + escapeHtml(t('footer.resetProgress')) + '</button>' +
         '</div>' +
       '</footer>'
     );
@@ -885,24 +848,54 @@
     });
 
     app.querySelectorAll('[data-lang]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setLang(btn.getAttribute('data-lang'));
-      });
+      btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
     });
 
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
-    app.querySelectorAll('[data-open-article]').forEach(function (btn) {
+    app.querySelectorAll('[data-res-type]').forEach(function (btn) {
+      btn.addEventListener('click', function () { state.resFilters.type = btn.getAttribute('data-res-type'); render(); });
+    });
+
+    app.querySelectorAll('[data-filter-lab-res]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        openArticle(btn.getAttribute('data-open-article'), true);
+        state.resFilters.lab = btn.getAttribute('data-filter-lab-res');
+        state.resFilters.type = 'all';
+        state.resFilters.region = 'all';
+        state.view = 'resources';
+        syncHash();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    app.querySelectorAll('[data-toggle-done]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        toggleCompleted(btn.getAttribute('data-toggle-done'));
+    const resSearch = document.getElementById('res-search');
+    if (resSearch) {
+      resSearch.addEventListener('input', function (e) {
+        const pos = e.target.selectionStart;
+        state.resFilters.query = e.target.value;
+        render();
+        const el = document.getElementById('res-search');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
       });
+    }
+
+    const resReg = document.getElementById('res-filter-region');
+    if (resReg) resReg.addEventListener('change', function (e) { state.resFilters.region = e.target.value; render(); });
+
+    const resLab = document.getElementById('res-filter-lab');
+    if (resLab) resLab.addEventListener('change', function (e) { state.resFilters.lab = e.target.value; render(); });
+
+    const resetRes = document.getElementById('reset-res-filters');
+    if (resetRes) resetRes.addEventListener('click', function () { state.resFilters = { type: 'all', region: 'all', lab: 'all', query: '' }; render(); });
+
+    app.querySelectorAll('[data-open-article]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openArticle(btn.getAttribute('data-open-article'), true); });
+    });
+
+    app.querySelectorAll('[data-toggle-done]').forEach(function (btn) {
+      btn.addEventListener('click', function () { toggleCompleted(btn.getAttribute('data-toggle-done')); });
     });
 
     app.querySelectorAll('[data-select-track]').forEach(function (btn) {
@@ -914,17 +907,11 @@
     });
 
     app.querySelectorAll('[data-lab-region]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.labRegionFilter = btn.getAttribute('data-lab-region');
-        render();
-      });
+      btn.addEventListener('click', function () { state.labRegionFilter = btn.getAttribute('data-lab-region'); render(); });
     });
 
     app.querySelectorAll('[data-compare-tab]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.activeCompareId = btn.getAttribute('data-compare-tab');
-        render();
-      });
+      btn.addEventListener('click', function () { state.activeCompareId = btn.getAttribute('data-compare-tab'); render(); });
     });
 
     app.querySelectorAll('[data-scroll-to]').forEach(function (btn) {
@@ -935,10 +922,7 @@
     });
 
     app.querySelectorAll('[data-glossary-idx]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.activeGlossaryIdx = parseInt(btn.getAttribute('data-glossary-idx'), 10);
-        renderModal();
-      });
+      btn.addEventListener('click', function () { state.activeGlossaryIdx = parseInt(btn.getAttribute('data-glossary-idx'), 10); renderModal(); });
     });
 
     app.querySelectorAll('[data-copy-code]').forEach(function (btn) {
@@ -971,37 +955,16 @@
     }
 
     const regionSel = document.getElementById('filter-region');
-    if (regionSel) {
-      regionSel.addEventListener('change', function (e) {
-        state.filters.region = e.target.value;
-        render();
-      });
-    }
+    if (regionSel) regionSel.addEventListener('change', function (e) { state.filters.region = e.target.value; render(); });
 
     const modSel = document.getElementById('filter-module');
-    if (modSel) {
-      modSel.addEventListener('change', function (e) {
-        state.filters.module = e.target.value;
-        render();
-      });
-    }
+    if (modSel) modSel.addEventListener('change', function (e) { state.filters.module = e.target.value; render(); });
 
     const levelSel = document.getElementById('filter-level');
-    if (levelSel) {
-      levelSel.addEventListener('change', function (e) {
-        state.filters.level = e.target.value;
-        render();
-      });
-    }
+    if (levelSel) levelSel.addEventListener('change', function (e) { state.filters.level = e.target.value; render(); });
 
     const resetBtn = document.getElementById('reset-filters');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        state.activeTrackId = null;
-        state.filters = { region: 'all', module: 'all', level: 'all', query: '' };
-        render();
-      });
-    }
+    if (resetBtn) resetBtn.addEventListener('click', function () { state.activeTrackId = null; state.filters = { region: 'all', module: 'all', level: 'all', query: '' }; render(); });
 
     const resetProgBtn = document.getElementById('footer-reset-progress');
     if (resetProgBtn) resetProgBtn.addEventListener('click', resetProgress);
@@ -1012,7 +975,8 @@
     if (!app || !state.catalog) return;
 
     let mainHtml = '';
-    if (state.view === 'path') mainHtml = renderPathView();
+    if (state.view === 'resources') mainHtml = renderResourcesView();
+    else if (state.view === 'path') mainHtml = renderPathView();
     else if (state.view === 'labs') mainHtml = renderLabsView();
     else if (state.view === 'compare') mainHtml = renderCompareView();
     else if (state.view === 'glossary') mainHtml = renderGlossaryView();
@@ -1037,6 +1001,7 @@
       loadJson('i18n/zh.json', 'i18n_zh'),
       loadJson('i18n/en.json', 'i18n_en'),
       loadJson('data/catalog.json', 'catalog'),
+      loadJson('data/resources.json', 'resources'),
       loadJson('data/comparisons.json', 'comparisons'),
       loadJson('data/glossary.json', 'glossary')
     ]);
@@ -1044,37 +1009,27 @@
     state.i18n.zh = results[0];
     state.i18n.en = results[1];
     state.catalog = results[2];
-    state.comparisons = results[3];
-    state.glossary = results[4];
+    state.resources = results[3];
+    state.comparisons = results[4];
+    state.glossary = results[5];
 
     parseHash();
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
 
-    if (state.view === 'article' && state.activeArticleId) {
-      await openArticle(state.activeArticleId, false);
-    } else {
-      render();
-    }
+    if (state.view === 'article' && state.activeArticleId) await openArticle(state.activeArticleId, false);
+    else render();
 
     window.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && state.activeGlossaryIdx !== null) {
-        state.activeGlossaryIdx = null;
-        renderModal();
-      }
+      if (e.key === 'Escape' && state.activeGlossaryIdx !== null) { state.activeGlossaryIdx = null; renderModal(); }
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        const input = document.getElementById('global-search') || document.getElementById('glossary-search');
-        if (input) {
-          e.preventDefault();
-          input.focus();
-        }
+        const input = document.getElementById('res-search') || document.getElementById('global-search') || document.getElementById('glossary-search');
+        if (input) { e.preventDefault(); input.focus(); }
       }
     });
   }
 
   init().catch(function (err) {
     const app = document.getElementById('app');
-    if (app) {
-      app.innerHTML = '<div class="p-8 text-center text-rose-600">Failed to initialize: ' + escapeHtml(err.message) + '</div>';
-    }
+    if (app) app.innerHTML = '<div class="p-8 text-center text-rose-600">Failed to initialize: ' + escapeHtml(err.message) + '</div>';
   });
 })();

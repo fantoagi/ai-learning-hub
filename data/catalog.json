@@ -83,6 +83,20 @@
         "zh": "学习如何编排可靠的 AI 智能体、设计分层记忆体系，并守住安全护栏与合规底线。",
         "en": "Design reliable AI agents, layered memory systems, and production-grade safety guardrails."
       }
+    },
+    {
+      "id": "evals-finetuning",
+      "order": 7,
+      "icon": "sliders",
+      "color": "#4F46E5",
+      "title": {
+        "zh": "模块 7：模型评估、微调与数据优化",
+        "en": "Module 7: Evals, Fine-Tuning & Optimization"
+      },
+      "desc": {
+        "zh": "当提示词达到上限时，通过系统评估（Evals）、人工标注与微调定制稳定可靠的专业模型。",
+        "en": "Go beyond prompting with systematic evals, preference labeling, and fine-tuning."
+      }
     }
   ],
   "labs": [
@@ -836,6 +850,902 @@
             "en": "Volcengine: ModelArk Platform Overview"
           },
           "url": "https://www.volcengine.com/product/ark"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "openai-structured-outputs",
+      "moduleId": "prompting",
+      "labId": "openai",
+      "level": "intermediate",
+      "readMinutes": 6,
+      "title": {
+        "zh": "OpenAI 结构化输出（Structured Outputs）指南",
+        "en": "OpenAI Structured Model Outputs Guide"
+      },
+      "summary": {
+        "zh": "强制模型严格按照预定义的 JSON Schema 返回数据，彻底消除自由文本解析报错。",
+        "en": "Constrain model outputs to adhere strictly to a JSON Schema for predictable downstream parsing."
+      },
+      "tags": {
+        "zh": [
+          "结构化输出",
+          "JSON Schema",
+          "数据提取"
+        ],
+        "en": [
+          "Structured Outputs",
+          "JSON Schema",
+          "Extraction"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Structured model outputs",
+            "en": "OpenAI Docs: Structured model outputs"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+        },
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Decisions",
+            "en": "OpenAI Docs: Decisions"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/decisions"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "openai-function-calling",
+      "moduleId": "tools-rag",
+      "labId": "openai",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "OpenAI 函数调用与内置工具指南",
+        "en": "OpenAI Function Calling & Using Tools Guide"
+      },
+      "summary": {
+        "zh": "学习如何通过自定义函数、内置工具和程序化工具调用（Programmatic Tool Calling）扩展模型行动边界。",
+        "en": "Extend LLM capabilities with built-in tools, custom function calling, and programmatic tool orchestration."
+      },
+      "tags": {
+        "zh": [
+          "函数调用",
+          "工具扩展",
+          "Agent"
+        ],
+        "en": [
+          "Function Calling",
+          "Tools",
+          "Agents"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Function calling",
+            "en": "OpenAI Docs: Function calling"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/function-calling"
+        },
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Using tools",
+            "en": "OpenAI Docs: Using tools"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/tools"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "openai-evals-finetuning",
+      "moduleId": "evals-finetuning",
+      "labId": "openai",
+      "level": "practical",
+      "readMinutes": 8,
+      "title": {
+        "zh": "OpenAI 模型优化：评估（Evals）与微调循环",
+        "en": "OpenAI Model Optimization: Evals & Fine-Tuning"
+      },
+      "summary": {
+        "zh": "大模型输出具有非确定性：了解如何用 Evals 量化效果，再按需结合监督微调与偏好优化（DPO）持续迭代。",
+        "en": "Manage non-deterministic LLM behavior with systematic Evals, prompt optimizers, SFT, and DPO fine-tuning."
+      },
+      "tags": {
+        "zh": [
+          "Evals评估",
+          "模型微调",
+          "DPO"
+        ],
+        "en": [
+          "Evals",
+          "Fine-Tuning",
+          "DPO"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Model optimization",
+            "en": "OpenAI Docs: Model optimization"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/model-optimization"
+        },
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Images and vision",
+            "en": "OpenAI Docs: Images and vision"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/images-vision"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "anthropic-prompting",
+      "moduleId": "prompting",
+      "labId": "anthropic",
+      "level": "beginner",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Anthropic Claude 提示词工程官方最佳实践",
+        "en": "Anthropic Claude Prompt Engineering Best Practices"
+      },
+      "summary": {
+        "zh": "梳理 Claude 平台官方文档中的提示词核心策略、适用边界与复杂图表视觉输入处理要点。",
+        "en": "Core prompting techniques from Claude Platform Docs, including when to prompt-engineer and handling dense visuals."
+      },
+      "tags": {
+        "zh": [
+          "Claude",
+          "提示词工程",
+          "最佳实践"
+        ],
+        "en": [
+          "Claude",
+          "Prompting",
+          "Best Practices"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Claude 官方文档：Prompting best practices",
+            "en": "Claude Docs: Prompting best practices"
+          },
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "label": {
+            "zh": "Claude 官方文档：Prompt engineering overview",
+            "en": "Claude Docs: Prompt engineering overview"
+          },
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "anthropic-mcp",
+      "moduleId": "tools-rag",
+      "labId": "anthropic",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Anthropic MCP（模型上下文协议）与工具设计指南",
+        "en": "Anthropic MCP & Writing Effective Tools Guide"
+      },
+      "summary": {
+        "zh": "看懂开放标准 MCP 如何统一连接本地文件、数据库与外部工具，以及如何像打磨提示词一样打磨工具描述。",
+        "en": "Understand how Model Context Protocol (MCP) connects AI apps to data and tools, plus tool-spec best practices."
+      },
+      "tags": {
+        "zh": [
+          "MCP协议",
+          "工具设计",
+          "开放标准"
+        ],
+        "en": [
+          "MCP",
+          "Tool Design",
+          "Open Standard"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Claude 官方文档：MCP",
+            "en": "Claude Docs: MCP"
+          },
+          "url": "https://platform.claude.com/docs/en/mcp"
+        },
+        {
+          "label": {
+            "zh": "Anthropic 研究：Writing effective tools for AI agents",
+            "en": "Anthropic Research: Writing effective tools"
+          },
+          "url": "https://www.anthropic.com/research/writing-tools-for-agents"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "anthropic-agent-skills",
+      "moduleId": "agents-safety",
+      "labId": "anthropic",
+      "level": "practical",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Anthropic Agent Skills 与托管智能体概览",
+        "en": "Anthropic Agent Skills & Managed Agents Overview"
+      },
+      "summary": {
+        "zh": "了解如何将指令、脚本与资源封装为可复用的 Agent Skills，并在托管环境中跨会话安全运行智能体。",
+        "en": "Package instructions and scripts into reusable Agent Skills and run persistent agents in managed environments."
+      },
+      "tags": {
+        "zh": [
+          "Agent Skills",
+          "托管智能体",
+          "安全边界"
+        ],
+        "en": [
+          "Agent Skills",
+          "Managed Agents",
+          "Security"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Claude 官方文档：Agent Skills",
+            "en": "Claude Docs: Agent Skills"
+          },
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+        },
+        {
+          "label": {
+            "zh": "Claude 官方文档：Managed Agents overview",
+            "en": "Claude Docs: Managed Agents overview"
+          },
+          "url": "https://platform.claude.com/docs/en/managed-agents/overview"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "google-long-context",
+      "moduleId": "reasoning",
+      "labId": "google",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Google Gemini 超长上下文、多样本学习与缓存",
+        "en": "Google Gemini Long Context, Many-Shot & Caching"
+      },
+      "summary": {
+        "zh": "理解超长上下文如何解锁 Many-Shot（百/千例学习）并与上下文缓存结合，大幅降低多文档问答成本。",
+        "en": "See how long context unlocks many-shot in-context learning and pairs with context caching to slash query costs."
+      },
+      "tags": {
+        "zh": [
+          "超长上下文",
+          "Many-Shot",
+          "上下文缓存"
+        ],
+        "en": [
+          "Long Context",
+          "Many-Shot",
+          "Caching"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Google AI Studio：Long context",
+            "en": "Google AI Studio: Long context"
+          },
+          "url": "https://aistudio.google.com/docs/long-context"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "google-function-calling",
+      "moduleId": "tools-rag",
+      "labId": "google",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Google Gemini 函数调用、远程 MCP 与地图溯源",
+        "en": "Google Gemini Function Calling, MCP & Maps Grounding"
+      },
+      "summary": {
+        "zh": "完整梳理函数声明、并行/组合调用、远程 MCP 接入，以及基于 Google Maps 的地理位置事实溯源。",
+        "en": "Master function declarations, parallel/compositional calls, remote MCP, and real-world Google Maps grounding."
+      },
+      "tags": {
+        "zh": [
+          "函数调用",
+          "远程MCP",
+          "地理溯源"
+        ],
+        "en": [
+          "Function Calling",
+          "Remote MCP",
+          "Maps Grounding"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Google AI Studio：Function calling",
+            "en": "Google AI Studio: Function calling"
+          },
+          "url": "https://aistudio.google.com/docs/function-calling"
+        },
+        {
+          "label": {
+            "zh": "Google AI Studio：Grounding with Google Maps",
+            "en": "Google AI Studio: Grounding with Google Maps"
+          },
+          "url": "https://aistudio.google.com/docs/maps-grounding"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "google-structured-output",
+      "moduleId": "prompting",
+      "labId": "google",
+      "level": "beginner",
+      "readMinutes": 5,
+      "title": {
+        "zh": "Google Gemini 结构化输出与内置工具协同",
+        "en": "Google Gemini Structured Outputs & Built-in Tools"
+      },
+      "summary": {
+        "zh": "用 JSON Schema 约束 Gemini 返回类型安全的数据，并结合 Google 搜索、URL 上下文与文件检索使用。",
+        "en": "Enforce type-safe JSON Schema responses and combine them with Search Grounding, URL Context, and File Search."
+      },
+      "tags": {
+        "zh": [
+          "JSON Schema",
+          "数据提取",
+          "工具协同"
+        ],
+        "en": [
+          "JSON Schema",
+          "Data Extraction",
+          "Tools"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Google AI Studio：Structured outputs",
+            "en": "Google AI Studio: Structured outputs"
+          },
+          "url": "https://aistudio.google.com/docs/structured-output"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "meta-llama-vision",
+      "moduleId": "multimodal",
+      "labId": "meta",
+      "level": "beginner",
+      "readMinutes": 5,
+      "title": {
+        "zh": "Meta Llama 视觉理解能力实战指南",
+        "en": "Meta Llama Vision Capabilities Guide"
+      },
+      "summary": {
+        "zh": "通过官方示例了解开源视觉模型如何完成营养成分估算、设备监控截图解读与图文推理任务。",
+        "en": "Explore official Llama vision examples covering label analysis, dashboard reading, and practical image reasoning."
+      },
+      "tags": {
+        "zh": [
+          "Llama视觉",
+          "开源多模态",
+          "图像推理"
+        ],
+        "en": [
+          "Llama Vision",
+          "Open Multimodal",
+          "Image Reasoning"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta AI 官方指南：Vision Capabilities",
+            "en": "Meta AI Guide: Vision Capabilities"
+          },
+          "url": "https://dev.meta.ai/llama/docs/how-to-guides/vision-capabilities"
+        },
+        {
+          "label": {
+            "zh": "Meta AI：How-to Guides 总览",
+            "en": "Meta AI: How-to Guides"
+          },
+          "url": "https://dev.meta.ai/llama/docs/how-to-guides"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "deepseek-tool-calls",
+      "moduleId": "tools-rag",
+      "labId": "deepseek",
+      "level": "intermediate",
+      "readMinutes": 6,
+      "title": {
+        "zh": "DeepSeek 工具调用（Tool Calls）与 JSON 输出",
+        "en": "DeepSeek Tool Calls & JSON Output Guide"
+      },
+      "summary": {
+        "zh": "了解 DeepSeek 兼容 OpenAI 格式的并行工具调用，以及如何通过提示词与参数稳定输出合法 JSON。",
+        "en": "Use OpenAI-compatible parallel tool calling and reliable JSON output formatting in DeepSeek API."
+      },
+      "tags": {
+        "zh": [
+          "工具调用",
+          "JSON输出",
+          "兼容生态"
+        ],
+        "en": [
+          "Tool Calls",
+          "JSON Output",
+          "OpenAI Compatible"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "DeepSeek 官方文档：Tool Calls",
+            "en": "DeepSeek Docs: Tool Calls"
+          },
+          "url": "https://api-docs.deepseek.com/guides/tool_calls/"
+        },
+        {
+          "label": {
+            "zh": "DeepSeek 官方文档：JSON Output",
+            "en": "DeepSeek Docs: JSON Output"
+          },
+          "url": "https://api-docs.deepseek.com/guides/json_mode/"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "deepseek-fim",
+      "moduleId": "llm-basics",
+      "labId": "deepseek",
+      "level": "beginner",
+      "readMinutes": 5,
+      "title": {
+        "zh": "DeepSeek FIM（中间填充）内容与代码补全",
+        "en": "DeepSeek FIM (Fill In the Middle) Completion"
+      },
+      "summary": {
+        "zh": "除了从头往后续写，FIM 允许同时提供“前文和后文”，让模型自然补全中间缺失的段落或代码。",
+        "en": "Provide both prefix and suffix context so the model naturally fills in missing prose or code in the middle."
+      },
+      "tags": {
+        "zh": [
+          "FIM补全",
+          "代码辅助",
+          "内容续写"
+        ],
+        "en": [
+          "FIM",
+          "Code Completion",
+          "Writing"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "DeepSeek 官方文档：FIM Completion",
+            "en": "DeepSeek Docs: FIM Completion"
+          },
+          "url": "https://api-docs.deepseek.com/guides/fim_completion/"
+        },
+        {
+          "label": {
+            "zh": "DeepSeek 中文文档：FIM 补全",
+            "en": "DeepSeek CN Docs: FIM Completion"
+          },
+          "url": "https://api-docs.deepseek.com/zh-cn/guides/fim_completion/"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "alibaba-context-cache",
+      "moduleId": "reasoning",
+      "labId": "alibaba",
+      "level": "intermediate",
+      "readMinutes": 6,
+      "title": {
+        "zh": "阿里云通义千问：显式与隐式上下文缓存指南",
+        "en": "Alibaba Qwen: Explicit & Implicit Context Cache"
+      },
+      "summary": {
+        "zh": "对比百炼平台“显式缓存（确定命中、低至 10% 计费）”与“隐式缓存（零配置自动生效、约 20% 计费）”的选型策略。",
+        "en": "Compare Qwen's explicit caching (deterministic hits at ~10% cost) vs zero-config implicit caching (~20% cost)."
+      },
+      "tags": {
+        "zh": [
+          "上下文缓存",
+          "显式缓存",
+          "成本优化"
+        ],
+        "en": [
+          "Context Cache",
+          "Explicit Cache",
+          "Cost"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "阿里云百炼：Qwen Context Cache",
+            "en": "Alibaba Model Studio: Context Cache"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/context-cache"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "alibaba-structured-output",
+      "moduleId": "prompting",
+      "labId": "alibaba",
+      "level": "intermediate",
+      "readMinutes": 6,
+      "title": {
+        "zh": "阿里云通义千问：文本与多模态结构化输出",
+        "en": "Alibaba Qwen: Text & Multimodal Structured Output"
+      },
+      "summary": {
+        "zh": "区分 JSON Object 与 JSON Schema 两种模式，并了解如何直接从票据图片和视频中提取结构化字段。",
+        "en": "Distinguish JSON Object vs JSON Schema modes and extract structured fields directly from receipts, images, and video."
+      },
+      "tags": {
+        "zh": [
+          "结构化输出",
+          "多模态提取",
+          "JSON Schema"
+        ],
+        "en": [
+          "Structured Output",
+          "Visual Extraction",
+          "JSON"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "阿里云百炼：Structured output",
+            "en": "Alibaba Model Studio: Structured output"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-structured-output"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "alibaba-finetuning-audio",
+      "moduleId": "evals-finetuning",
+      "labId": "alibaba",
+      "level": "practical",
+      "readMinutes": 7,
+      "title": {
+        "zh": "阿里云百炼：模型微调（SFT/CPT/DPO）与实时语音",
+        "en": "Alibaba Model Studio: Fine-Tuning & Realtime Audio"
+      },
+      "summary": {
+        "zh": "理清何时从提示词升级到 SFT/CPT/DPO 微调，并了解 Qwen-Audio 实时语音对话与工具调用能力。",
+        "en": "Know when to adopt SFT/CPT/DPO fine-tuning and how Qwen-Audio-Realtime combines speech with tool calling."
+      },
+      "tags": {
+        "zh": [
+          "模型微调",
+          "SFT/DPO",
+          "实时语音"
+        ],
+        "en": [
+          "Fine-Tuning",
+          "SFT/DPO",
+          "Realtime Audio"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "阿里云百炼：Introduction to model fine-tuning",
+            "en": "Alibaba Model Studio: Model fine-tuning"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-training-overview"
+        },
+        {
+          "label": {
+            "zh": "阿里云百炼：Qwen-Audio-Realtime 指南",
+            "en": "Alibaba Model Studio: Qwen-Audio-Realtime"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-realtime-user-guides"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "bytedance-ark-eval-data",
+      "moduleId": "evals-finetuning",
+      "labId": "bytedance",
+      "level": "practical",
+      "readMinutes": 7,
+      "title": {
+        "zh": "字节火山方舟：标注评测与 Managed Agents API 体系",
+        "en": "ByteDance ModelArk: Evaluation Labeling & Agent APIs"
+      },
+      "summary": {
+        "zh": "梳理多响应排序标注、打分改写评测模板，以及 Responses API、托管智能体与 RTC 实时对话实践。",
+        "en": "Explore multi-response ranking/scoring annotation workflows alongside Responses API and Managed Agents."
+      },
+      "tags": {
+        "zh": [
+          "标注评测",
+          "托管智能体",
+          "Responses API"
+        ],
+        "en": [
+          "Eval Labeling",
+          "Managed Agents",
+          "Responses API"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "火山引擎官方文档：火山方舟标注任务",
+            "en": "Volcengine Docs: ModelArk Annotation Tasks"
+          },
+          "url": "https://www.volcengine.com/docs/82379/1139406"
+        },
+        {
+          "label": {
+            "zh": "火山引擎官方文档：应用与托管 API",
+            "en": "Volcengine Docs: ModelArk APIs"
+          },
+          "url": "https://www.volcengine.com/docs/82379/1298461"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "tencent-hunyuan-api",
+      "moduleId": "llm-basics",
+      "labId": "tencent",
+      "level": "beginner",
+      "readMinutes": 6,
+      "title": {
+        "zh": "腾讯混元 OpenAI 兼容接口、图生文与文生图指南",
+        "en": "Tencent Hunyuan OpenAI-Compatible API & Vision Guide"
+      },
+      "summary": {
+        "zh": "了解如何用标准 OpenAI 协议无缝切换混元对话、多轮上下文、图生文、Function Calling 与生图任务。",
+        "en": "Connect seamlessly to Hunyuan chat, vision, function calling, and image generation via OpenAI-compatible APIs."
+      },
+      "tags": {
+        "zh": [
+          "OpenAI兼容",
+          "图生文",
+          "文生图"
+        ],
+        "en": [
+          "OpenAI Compatible",
+          "Vision",
+          "Image Gen"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "腾讯云：混元 OpenAI 兼容接口调用示例",
+            "en": "Tencent Cloud: Hunyuan OpenAI-Compatible Examples"
+          },
+          "url": "https://cloud.tencent.com/document/product/1729/111007"
+        },
+        {
+          "label": {
+            "zh": "腾讯云：腾讯混元大模型产品概述",
+            "en": "Tencent Cloud: Hunyuan Product Overview"
+          },
+          "url": "https://cloud.tencent.com/document/product/1729/104753"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "kimi-thinking-streaming",
+      "moduleId": "reasoning",
+      "labId": "kimi",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Kimi 思考模型、保留式思考与流式工具调用",
+        "en": "Kimi Thinking Models & Streaming Tool Calls"
+      },
+      "summary": {
+        "zh": "掌握 Kimi 思考模型的推理强度配置、多轮工具调用中的“保留式思考”回传，以及流式输出参数拼接。",
+        "en": "Configure reasoning effort, preserve reasoning_content across tool loops, and handle streamed tool arguments."
+      },
+      "tags": {
+        "zh": [
+          "思考模型",
+          "流式输出",
+          "保留式思考"
+        ],
+        "en": [
+          "Thinking Model",
+          "Streaming",
+          "Preserved Thinking"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Kimi 开放平台：思考模型",
+            "en": "Kimi Platform: Thinking Models"
+          },
+          "url": "https://platform.kimi.com/docs/guide/use-thinking-models"
+        },
+        {
+          "label": {
+            "zh": "Kimi 开放平台：流式输出功能",
+            "en": "Kimi Platform: Streaming Output"
+          },
+          "url": "https://platform.kimi.com/docs/guide/utilize-the-streaming-output-feature-of-kimi-api"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "kimi-structured-output",
+      "moduleId": "prompting",
+      "labId": "kimi",
+      "level": "intermediate",
+      "readMinutes": 6,
+      "title": {
+        "zh": "Kimi Structured Output 与 JSON Mode 指南",
+        "en": "Kimi Structured Output & JSON Mode Guide"
+      },
+      "summary": {
+        "zh": "对比 JSON Mode 与严格 Schema 约束的 Structured Output，并学习排查输出截断（finish_reason=length）的方法。",
+        "en": "Compare JSON Mode vs strict JSON Schema Structured Output and troubleshoot truncated JSON responses."
+      },
+      "tags": {
+        "zh": [
+          "结构化输出",
+          "JSON Mode",
+          "防截断"
+        ],
+        "en": [
+          "Structured Output",
+          "JSON Mode",
+          "Schema"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Kimi 开放平台：使用 response_format 控制输出格式",
+            "en": "Kimi Platform: response_format Guide"
+          },
+          "url": "https://platform.kimi.com/docs/guide/response_format"
+        },
+        {
+          "label": {
+            "zh": "Kimi 开放平台：使用 JSON Mode",
+            "en": "Kimi Platform: JSON Mode Guide"
+          },
+          "url": "https://platform.kimi.com/docs/guide/use-json-mode-feature-of-kimi-api"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "zhipu-multimodal-rag",
+      "moduleId": "tools-rag",
+      "labId": "zhipu",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "智谱 GLM 全模态知识库：图文音视频检索与问答",
+        "en": "Zhipu GLM Multimodal Knowledge Base & Retrieval"
+      },
+      "summary": {
+        "zh": "了解如何用自然语言或图片跨模态检索文档、音频与视频时间片段，并结合问题改写、Rerank 与图文并茂输出。",
+        "en": "Search text, images, audio, and timestamped video clips in one knowledge base with query rewriting and reranking."
+      },
+      "tags": {
+        "zh": [
+          "全模态RAG",
+          "视频检索",
+          "混合召回"
+        ],
+        "en": [
+          "Multimodal RAG",
+          "Video Search",
+          "Rerank"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "智谱开放文档：知识处理及检索",
+            "en": "Zhipu Docs: Multimodal Retrieval"
+          },
+          "url": "https://docs.bigmodel.cn/cn/guide/tools/knowledge/multimodal-retrieval"
+        },
+        {
+          "label": {
+            "zh": "智谱开放文档：知识问答",
+            "en": "Zhipu Docs: Knowledge Q&A"
+          },
+          "url": "https://docs.bigmodel.cn/cn/guide/tools/knowledge/q&a"
+        }
+      ],
+      "verifiedAt": "2026-11-29"
+    },
+    {
+      "id": "zhipu-finetuning-search",
+      "moduleId": "evals-finetuning",
+      "labId": "zhipu",
+      "level": "practical",
+      "readMinutes": 6,
+      "title": {
+        "zh": "智谱模型微调与大模型专属联网搜索 API",
+        "en": "Zhipu Model Fine-Tuning & LLM Web Search API"
+      },
+      "summary": {
+        "zh": "梳理如何用业务数据低成本微调基础模型，以及专为大模型优化的意图识别联网搜索接口能力。",
+        "en": "Customize foundation models cost-effectively with fine-tuning and connect LLMs to intent-aware web search."
+      },
+      "tags": {
+        "zh": [
+          "模型微调",
+          "联网搜索",
+          "行业定制"
+        ],
+        "en": [
+          "Fine-Tuning",
+          "Web Search",
+          "Customization"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "智谱开放文档：模型微调",
+            "en": "Zhipu Docs: Model Fine-Tuning"
+          },
+          "url": "https://docs.bigmodel.cn/cn/guide/tools/fine-tuning"
+        },
+        {
+          "label": {
+            "zh": "智谱开放文档：联网搜索 API",
+            "en": "Zhipu Docs: Web Search API"
+          },
+          "url": "https://docs.bigmodel.cn/cn/guide/tools/web-search"
         }
       ],
       "verifiedAt": "2026-11-29"

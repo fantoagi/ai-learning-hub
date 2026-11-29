@@ -1,37 +1,50 @@
 {
   "siteName": "AI学习站",
   "nav": {
-    "path": "学习路径",
+    "resources": "公开资源库",
+    "path": "双语精读",
     "labs": "Lab 矩阵",
     "compare": "横向对比",
     "glossary": "术语词典"
   },
-  "searchPlaceholder": "搜索主题、厂商、关键词...",
+  "searchPlaceholder": "搜索课程、教程、厂商、关键词...",
   "quickTracks": {
     "all": "全部"
+  },
+  "resTypes": {
+    "all": "全部类型",
+    "academy": "学院 / 课程",
+    "tutorial": "官方教程",
+    "cookbook": "Cookbook / 开源",
+    "usecase": "场景用例",
+    "prompts": "提示词库",
+    "blog": "工程博客"
   },
   "filters": {
     "allRegions": "全部地区",
     "intl": "海外 (4)",
     "cn": "中国 (6)",
+    "allLabs": "全部 Lab",
     "allModules": "全部模块",
     "allLevels": "全部难度",
     "beginner": "入门",
     "intermediate": "进阶",
     "practical": "实战",
     "reset": "重置",
-    "resultCount": "{n} 篇",
+    "resultCount": "{n} 项",
     "noResults": "无匹配内容"
   },
   "card": {
-    "readGuide": "阅读",
+    "readGuide": "精读",
+    "openResource": "直达官网",
     "completed": "已读",
     "markComplete": "标记已读",
     "minRead": "{n} min"
   },
   "labs": {
     "title": "Lab 矩阵",
-    "guidesCount": "{n} 篇",
+    "resourcesCount": "{n} 个公开资源",
+    "guidesCount": "{n} 篇精读",
     "officialPortal": "官方文档",
     "regionIntl": "海外",
     "regionCn": "中国"
@@ -47,7 +60,7 @@
     "analogyLabel": "类比"
   },
   "article": {
-    "backToList": "返回列表",
+    "backToList": "返回精读",
     "tocTitle": "目录",
     "officialLinks": "官方原典",
     "primaryDoc": "主文档",

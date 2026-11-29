@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Bundles the modular AI学习站 repo into a single self-contained HTML file."""
-import json
-import sys
+"""Bundles modular AI学习站 into a single self-contained HTML file."""
+import json, sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -11,6 +10,7 @@ inline_data = {
     "i18n_zh": json.loads((BASE / "i18n/zh.json").read_text(encoding="utf-8")),
     "i18n_en": json.loads((BASE / "i18n/en.json").read_text(encoding="utf-8")),
     "catalog": json.loads((BASE / "data/catalog.json").read_text(encoding="utf-8")),
+    "resources": json.loads((BASE / "data/resources.json").read_text(encoding="utf-8")),
     "comparisons": json.loads((BASE / "data/comparisons.json").read_text(encoding="utf-8")),
     "glossary": json.loads((BASE / "data/glossary.json").read_text(encoding="utf-8")),
     "articles": {"zh": {}, "en": {}}

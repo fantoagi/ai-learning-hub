@@ -1,38 +1,51 @@
 {
   "siteName": "AI Learning Hub",
   "nav": {
-    "path": "Topics",
+    "resources": "Resources",
+    "path": "Guides",
     "labs": "Labs",
     "compare": "Compare",
     "glossary": "Glossary"
   },
-  "searchPlaceholder": "Search topics, labs, keywords...",
+  "searchPlaceholder": "Search courses, tutorials, labs, keywords...",
   "quickTracks": {
     "all": "All"
+  },
+  "resTypes": {
+    "all": "All Types",
+    "academy": "Academy & Courses",
+    "tutorial": "Tutorials & Docs",
+    "cookbook": "Cookbooks & Repos",
+    "usecase": "Use Cases",
+    "prompts": "Prompt Libraries",
+    "blog": "Engineering Blogs"
   },
   "filters": {
     "allRegions": "All Regions",
     "intl": "Global (4)",
     "cn": "China (6)",
+    "allLabs": "All Labs",
     "allModules": "All Modules",
     "allLevels": "All Levels",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "practical": "Practical",
     "reset": "Reset",
-    "resultCount": "{n} guides",
+    "resultCount": "{n} items",
     "noResults": "No matching items"
   },
   "card": {
     "readGuide": "Read",
+    "openResource": "Open",
     "completed": "Read",
     "markComplete": "Mark Read",
     "minRead": "{n} min"
   },
   "labs": {
     "title": "AI Labs",
+    "resourcesCount": "{n} resources",
     "guidesCount": "{n} guides",
-    "officialPortal": "Official Docs",
+    "officialPortal": "Official Portal",
     "regionIntl": "Global",
     "regionCn": "China"
   },
