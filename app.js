@@ -3,14 +3,19 @@
 
   const STORAGE_LANG = 'ai_hub_lang_v1';
   const STORAGE_DONE = 'ai_hub_completed_v1';
+  const STORAGE_THEME = 'ai_hub_theme_v1';
 
   const state = {
     lang: 'zh',
+    theme: 'light',
     view: 'path', // 'path' | 'labs' | 'compare' | 'glossary' | 'article'
     activeArticleId: null,
+    activeTrackId: null,
     activeCompareId: 'prompting',
     labRegionFilter: 'all',
     glossaryQuery: '',
+    activeGlossaryIdx: null,
+    quizAnswers: {}, // { "guideId:qIdx": selectedOptionIndex }
     filters: {
       region: 'all',
       module: 'all',
@@ -37,6 +42,32 @@
   function safeSetStorage(key, value) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {}
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(t('article.copied'));
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(t('article.copied'));
     } catch (_) {}
   }
 
@@ -79,7 +110,7 @@
     const box = document.getElementById('toast-container');
     if (!box) return;
     box.innerHTML =
-      '<div class="toast-enter bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">' +
+      '<div class="toast-enter bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">' +
       '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
       '<span>' + escapeHtml(msg) + '</span></div>';
     clearTimeout(showToast._timer);
@@ -88,19 +119,74 @@
     }, 2200);
   }
 
-  function renderInlineMd(text) {
+  function applyTheme() {
+    if (state.theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    safeSetStorage(STORAGE_THEME, state.theme);
+    applyTheme();
+    render();
+  }
+
+  function highlightGlossaryTerms(htmlChunk, usedIdxSet) {
+    const glossary = state.glossary || [];
+    if (!glossary.length) return htmlChunk;
+    // Split by HTML tags so we only replace in plain text nodes
+    const parts = htmlChunk.split(/(<[^>]+>)/g);
+    for (let p = 0; p < parts.length; p++) {
+      if (parts[p].startsWith('<')) continue;
+      let txt = parts[p];
+      for (let gIdx = 0; gIdx < glossary.length; gIdx++) {
+        if (usedIdxSet.has(gIdx)) continue;
+        const kws = (glossary[gIdx].keywords && glossary[gIdx].keywords[state.lang]) || [];
+        for (let k = 0; k < kws.length; k++) {
+          const kw = kws[k];
+          if (!kw) continue;
+          const idx = txt.indexOf(kw);
+          if (idx !== -1) {
+            const before = txt.slice(0, idx);
+            const match = txt.slice(idx, idx + kw.length);
+            const after = txt.slice(idx + kw.length);
+            txt = before + '<button type="button" class="glossary-chip" data-glossary-idx="' + gIdx + '">' + match + '</button>' + after;
+            usedIdxSet.add(gIdx);
+            break;
+          }
+        }
+      }
+      parts[p] = txt;
+    }
+    return parts.join('');
+  }
+
+  function renderInlineMd(text, usedGlossary) {
     let s = escapeHtml(text);
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    if (usedGlossary) {
+      s = highlightGlossaryTerms(s, usedGlossary);
+    }
     return s;
   }
 
-  function renderMarkdown(md) {
+  function renderMarkdownWithToc(md) {
     const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
     const html = [];
+    const toc = [];
+    const usedGlossary = new Set();
     let inUl = false;
     let inOl = false;
+    let inCode = false;
+    let codeLang = '';
+    let codeLines = [];
+    let codeIdx = 0;
+    let h2Count = 0;
 
     function closeLists() {
       if (inUl) { html.push('</ul>'); inUl = false; }
@@ -110,31 +196,93 @@
     for (let i = 0; i < lines.length; i++) {
       const raw = lines[i];
       const trimmed = raw.trim();
+
+      if (trimmed.startsWith('```')) {
+        closeLists();
+        if (!inCode) {
+          inCode = true;
+          codeLang = trimmed.slice(3).trim();
+          codeLines = [];
+        } else {
+          const rawCode = codeLines.join('\n');
+          const cid = 'code-block-' + (codeIdx++);
+          html.push(
+            '<div class="my-4 rounded-xl overflow-hidden border border-slate-200 bg-slate-900 text-slate-100">' +
+              '<div class="flex items-center justify-between px-3.5 py-2 bg-slate-800 text-xs text-slate-300">' +
+                '<span>' + escapeHtml(codeLang || 'text') + '</span>' +
+                '<button type="button" data-copy-code="' + cid + '" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-blue-600 text-white transition">' +
+                  escapeHtml(t('article.copyCode')) +
+                '</button>' +
+              '</div>' +
+              '<pre class="p-3.5 overflow-x-auto text-xs leading-relaxed"><code id="' + cid + '" style="background:transparent;color:inherit;padding:0">' + escapeHtml(rawCode) + '</code></pre>' +
+            '</div>'
+          );
+          inCode = false;
+          codeLang = '';
+          codeLines = [];
+        }
+        continue;
+      }
+
+      if (inCode) {
+        codeLines.push(raw);
+        continue;
+      }
+
+      // Markdown table block
+      if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:-]+\|$/.test(lines[i + 1].trim().replace(/[^|:\-\s]/g, ''))) {
+        closeLists();
+        const headers = trimmed.slice(1, -1).split('|').map(function (c) { return c.trim(); });
+        i += 2; // skip separator
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+          rows.push(lines[i].trim().slice(1, -1).split('|').map(function (c) { return c.trim(); }));
+          i++;
+        }
+        i--; // compensate loop increment
+        html.push(
+          '<div class="md-table-wrap"><table><thead><tr>' +
+            headers.map(function (h) { return '<th>' + renderInlineMd(h, null) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' +
+            rows.map(function (r) {
+              return '<tr>' + r.map(function (c) { return '<td>' + renderInlineMd(c, usedGlossary) + '</td>'; }).join('') + '</tr>';
+            }).join('') +
+          '</tbody></table></div>'
+        );
+        continue;
+      }
+
       if (!trimmed) {
         closeLists();
         continue;
       }
       if (trimmed.startsWith('## ')) {
         closeLists();
-        html.push('<h2>' + renderInlineMd(trimmed.slice(3)) + '</h2>');
+        const headingText = trimmed.slice(3).trim();
+        const hid = 'sec-' + (++h2Count);
+        toc.push({ id: hid, text: headingText });
+        html.push('<h2 id="' + hid + '">' + renderInlineMd(headingText, null) + '</h2>');
       } else if (trimmed.startsWith('### ')) {
         closeLists();
-        html.push('<h3 class="text-base font-semibold text-slate-900 mt-5 mb-2">' + renderInlineMd(trimmed.slice(4)) + '</h3>');
+        html.push('<h3 class="text-base font-semibold text-slate-900 mt-5 mb-2">' + renderInlineMd(trimmed.slice(4), null) + '</h3>');
+      } else if (trimmed.startsWith('> ')) {
+        closeLists();
+        html.push('<blockquote>' + renderInlineMd(trimmed.slice(2), usedGlossary) + '</blockquote>');
       } else if (/^[-*]\s+/.test(trimmed)) {
         if (inOl) { html.push('</ol>'); inOl = false; }
         if (!inUl) { html.push('<ul>'); inUl = true; }
-        html.push('<li>' + renderInlineMd(trimmed.replace(/^[-*]\s+/, '')) + '</li>');
+        html.push('<li>' + renderInlineMd(trimmed.replace(/^[-*]\s+/, ''), usedGlossary) + '</li>');
       } else if (/^\d+\.\s+/.test(trimmed)) {
         if (inUl) { html.push('</ul>'); inUl = false; }
         if (!inOl) { html.push('<ol>'); inOl = true; }
-        html.push('<li>' + renderInlineMd(trimmed.replace(/^\d+\.\s+/, '')) + '</li>');
+        html.push('<li>' + renderInlineMd(trimmed.replace(/^\d+\.\s+/, ''), usedGlossary) + '</li>');
       } else {
         closeLists();
-        html.push('<p>' + renderInlineMd(trimmed) + '</p>');
+        html.push('<p>' + renderInlineMd(trimmed, usedGlossary) + '</p>');
       }
     }
     closeLists();
-    return html.join('\n');
+    return { html: html.join('\n'), toc: toc };
   }
 
   async function loadJson(path, inlineKey) {
@@ -176,6 +324,10 @@
 
   function getGuideById(id) {
     return (state.catalog.guides || []).find(function (g) { return g.id === id; }) || null;
+  }
+
+  function getTrackById(id) {
+    return (state.catalog.quickPaths || []).find(function (p) { return p.id === id; }) || null;
   }
 
   function isCompleted(id) {
@@ -261,7 +413,9 @@
 
   function getFilteredGuides() {
     const q = (state.filters.query || '').trim().toLowerCase();
+    const activeTrack = state.activeTrackId ? getTrackById(state.activeTrackId) : null;
     return (state.catalog.guides || []).filter(function (g) {
+      if (activeTrack && activeTrack.guideIds.indexOf(g.id) === -1) return false;
       const lab = getLabById(g.labId);
       if (state.filters.region !== 'all' && lab && lab.region !== state.filters.region) return false;
       if (state.filters.module !== 'all' && g.moduleId !== state.filters.module) return false;
@@ -325,12 +479,15 @@
 
           '<nav class="flex items-center gap-1 overflow-x-auto" aria-label="Primary">' + navHtml + '</nav>' +
 
-          '<div class="flex items-center gap-2.5">' +
-            '<div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">' +
+          '<div class="flex items-center gap-2">' +
+            '<div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">' +
               '<span>' + escapeHtml(t('progressLabel')) + '</span>' +
               '<span class="font-semibold text-slate-900">' + done + '/' + total + '</span>' +
               '<span class="text-emerald-600 font-semibold">(' + pct + '%)</span>' +
             '</div>' +
+            '<button type="button" id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 transition" title="Toggle Dark Mode">' +
+              (state.theme === 'dark' ? '☀️ ' + escapeHtml(t('theme.light')) : '🌙 ' + escapeHtml(t('theme.dark'))) +
+            '</button>' +
             '<div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">' +
               '<button type="button" data-lang="zh" class="px-2.5 py-1 rounded-md transition ' +
                 (state.lang === 'zh' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900') + '">中文</button>' +
@@ -343,76 +500,116 @@
     );
   }
 
+  function renderGuideCard(g) {
+    const lab = getLabById(g.labId);
+    const completed = isCompleted(g.id);
+    const tags = (g.tags[state.lang] || []).slice(0, 3).map(function (tg) {
+      return '<span class="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">' + escapeHtml(tg) + '</span>';
+    }).join('');
+
+    return (
+      '<article class="guide-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">' +
+        '<div>' +
+          '<div class="flex items-center justify-between gap-2 mb-3">' +
+            '<span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' +
+              escapeHtml(lab ? loc(lab.name) : g.labId) +
+            '</span>' +
+            '<div class="flex items-center gap-1.5">' +
+              levelBadge(g.level) +
+              '<span class="text-xs text-slate-400">' + escapeHtml(t('card.minRead', { n: g.readMinutes })) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<h3 class="text-base font-bold text-slate-900 leading-snug mb-2">' +
+            '<button type="button" data-open-article="' + g.id + '" class="text-left hover:text-blue-600 transition">' + escapeHtml(loc(g.title)) + '</button>' +
+          '</h3>' +
+          '<p class="text-sm text-slate-600 leading-relaxed mb-3">' + escapeHtml(loc(g.summary)) + '</p>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            tags +
+            (g.verifiedAt ? '<span class="text-[11px] text-slate-400 ml-auto">' + escapeHtml(t('card.verified', { d: g.verifiedAt })) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">' +
+          '<button type="button" data-toggle-done="' + g.id + '" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border transition ' +
+            (completed
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">' +
+            (completed ? '✓ ' + escapeHtml(t('card.completed')) : escapeHtml(t('card.markComplete'))) +
+          '</button>' +
+          '<button type="button" data-open-article="' + g.id + '" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-blue-600 transition">' +
+            escapeHtml(t('card.readGuide')) + ' →' +
+          '</button>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
   function renderPathView() {
     const guides = getFilteredGuides();
     const total = (state.catalog.guides || []).length;
     const done = state.completedIds.length;
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const activeTrack = state.activeTrackId ? getTrackById(state.activeTrackId) : null;
+
+    const quickPathCards = (state.catalog.quickPaths || []).map(function (tp) {
+      const isCur = state.activeTrackId === tp.id;
+      const doneInTrack = tp.guideIds.filter(function (id) { return isCompleted(id); }).length;
+      return (
+        '<button type="button" data-select-track="' + tp.id + '" class="text-left rounded-2xl border p-4 transition ' +
+          (isCur ? 'bg-blue-50 border-blue-400 ring-2 ring-blue-500/20' : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm') + '">' +
+          '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+            '<span class="inline-flex items-center gap-2 text-sm font-bold text-slate-900">' +
+              '<span class="w-2.5 h-2.5 rounded-full" style="background-color:' + tp.color + '"></span>' +
+              escapeHtml(loc(tp.title)) +
+            '</span>' +
+            '<span class="text-xs font-medium text-slate-500">' + doneInTrack + '/' + tp.guideIds.length + ' ' + escapeHtml(t('quickPaths.guidesUnit')) + '</span>' +
+          '</div>' +
+          '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(loc(tp.desc)) + '</p>' +
+        '</button>'
+      );
+    }).join('');
 
     const moduleOptions = '<option value="all">' + escapeHtml(t('filters.allModules')) + '</option>' +
       (state.catalog.modules || []).map(function (m) {
         return '<option value="' + m.id + '"' + (state.filters.module === m.id ? ' selected' : '') + '>' + escapeHtml(loc(m.title)) + '</option>';
       }).join('');
 
-    const groupedHtml = (state.catalog.modules || []).map(function (mod) {
-      const modGuides = guides.filter(function (g) { return g.moduleId === mod.id; });
-      if (modGuides.length === 0) return '';
-      const cards = modGuides.map(function (g) {
-        const lab = getLabById(g.labId);
-        const completed = isCompleted(g.id);
-        const tags = (g.tags[state.lang] || []).slice(0, 3).map(function (tg) {
-          return '<span class="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">' + escapeHtml(tg) + '</span>';
-        }).join('');
-
+    let bodyHtml = '';
+    if (activeTrack) {
+      const ordered = activeTrack.guideIds
+        .map(function (id) { return guides.find(function (g) { return g.id === id; }); })
+        .filter(Boolean);
+      bodyHtml =
+        '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">' +
+          '<div class="text-sm text-blue-950">' +
+            '<span class="font-medium">' + escapeHtml(t('quickPaths.activeBanner')) + '</span> ' +
+            '<strong class="font-bold">' + escapeHtml(loc(activeTrack.title)) + '</strong>' +
+          '</div>' +
+          '<button type="button" id="exit-track" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-100">' +
+            escapeHtml(t('quickPaths.exitTrack')) +
+          '</button>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">' + ordered.map(renderGuideCard).join('') + '</div>';
+    } else {
+      bodyHtml = (state.catalog.modules || []).map(function (mod) {
+        const modGuides = guides.filter(function (g) { return g.moduleId === mod.id; });
+        if (modGuides.length === 0) return '';
         return (
-          '<article class="guide-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">' +
-            '<div>' +
-              '<div class="flex items-center justify-between gap-2 mb-3">' +
-                '<span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' +
-                  escapeHtml(lab ? loc(lab.name) : g.labId) +
-                '</span>' +
-                '<div class="flex items-center gap-1.5">' +
-                  levelBadge(g.level) +
-                  '<span class="text-xs text-slate-400">' + escapeHtml(t('card.minRead', { n: g.readMinutes })) + '</span>' +
-                '</div>' +
+          '<section class="mb-10">' +
+            '<div class="flex items-start gap-3 mb-4">' +
+              '<span class="w-1.5 h-7 rounded-full mt-0.5 shrink-0" style="background-color:' + mod.color + '"></span>' +
+              '<div>' +
+                '<h2 class="text-lg sm:text-xl font-bold text-slate-900">' + escapeHtml(loc(mod.title)) + '</h2>' +
+                '<p class="text-sm text-slate-600 mt-0.5">' + escapeHtml(loc(mod.desc)) + '</p>' +
               '</div>' +
-              '<h3 class="text-base font-bold text-slate-900 leading-snug mb-2">' +
-                '<button type="button" data-open-article="' + g.id + '" class="text-left hover:text-blue-600 transition">' + escapeHtml(loc(g.title)) + '</button>' +
-              '</h3>' +
-              '<p class="text-sm text-slate-600 leading-relaxed mb-3">' + escapeHtml(loc(g.summary)) + '</p>' +
-              '<div class="flex flex-wrap gap-1.5">' + tags + '</div>' +
             '</div>' +
-            '<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">' +
-              '<button type="button" data-toggle-done="' + g.id + '" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border transition ' +
-                (completed
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">' +
-                (completed ? '✓ ' + escapeHtml(t('card.completed')) : escapeHtml(t('card.markComplete'))) +
-              '</button>' +
-              '<button type="button" data-open-article="' + g.id + '" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-blue-600 transition">' +
-                escapeHtml(t('card.readGuide')) + ' →' +
-              '</button>' +
-            '</div>' +
-          '</article>'
+            '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' + modGuides.map(renderGuideCard).join('') + '</div>' +
+          '</section>'
         );
       }).join('');
-
-      return (
-        '<section class="mb-10">' +
-          '<div class="flex items-start gap-3 mb-4">' +
-            '<span class="w-1.5 h-7 rounded-full mt-0.5 shrink-0" style="background-color:' + mod.color + '"></span>' +
-            '<div>' +
-              '<h2 class="text-lg sm:text-xl font-bold text-slate-900">' + escapeHtml(loc(mod.title)) + '</h2>' +
-              '<p class="text-sm text-slate-600 mt-0.5">' + escapeHtml(loc(mod.desc)) + '</p>' +
-            '</div>' +
-          '</div>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' + cards + '</div>' +
-        '</section>'
-      );
-    }).join('');
+    }
 
     return (
-      '<section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-sm">' +
+      '<section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-sm">' +
         '<div class="max-w-3xl">' +
           '<span class="inline-block text-xs font-semibold tracking-wide uppercase px-3 py-1 rounded-full bg-white/10 text-blue-200 border border-white/15 mb-4">' +
             escapeHtml(t('hero.badge')) +
@@ -447,6 +644,14 @@
         '</div>' +
       '</section>' +
 
+      '<section class="mb-6">' +
+        '<div class="mb-3">' +
+          '<h2 class="text-base font-bold text-slate-900">' + escapeHtml(t('quickPaths.title')) + '</h2>' +
+          '<p class="text-xs text-slate-500 mt-0.5">' + escapeHtml(t('quickPaths.subtitle')) + '</p>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + quickPathCards + '</div>' +
+      '</section>' +
+
       '<section class="bg-white rounded-2xl border border-slate-200 p-4 mb-8 shadow-sm">' +
         '<div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">' +
           '<div class="md:col-span-5 relative">' +
@@ -479,7 +684,7 @@
       '</section>' +
 
       (guides.length > 0
-        ? groupedHtml
+        ? bodyHtml
         : '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">' + escapeHtml(t('filters.noResults')) + '</div>')
     );
   }
@@ -641,10 +846,92 @@
     const mod = getModuleById(guide.moduleId);
     const completed = isCompleted(guide.id);
     const md = state.articleCache[state.lang + ':' + guide.id] || '';
+    const parsed = renderMarkdownWithToc(md);
     const guides = state.catalog.guides || [];
     const idx = guides.findIndex(function (g) { return g.id === guide.id; });
     const prev = idx > 0 ? guides[idx - 1] : null;
     const next = idx >= 0 && idx < guides.length - 1 ? guides[idx + 1] : null;
+
+    const tocHtml = parsed.toc.length > 0
+      ? '<div class="mb-6 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">' +
+          '<div class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">' + escapeHtml(t('article.tocTitle')) + '</div>' +
+          '<div class="flex flex-wrap gap-2">' +
+            parsed.toc.map(function (h) {
+              return '<button type="button" data-scroll-to="' + h.id + '" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition">' + escapeHtml(h.text) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    const promptHtml = guide.promptExample
+      ? '<div class="mt-8 pt-6 border-t border-slate-200">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+            '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(t('article.promptTitle')) + '</h3>' +
+            '<button type="button" id="copy-good-prompt" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">' +
+              escapeHtml(t('article.copyPrompt')) +
+            '</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+            '<div class="rounded-2xl border border-rose-200 bg-rose-50 p-4">' +
+              '<div class="text-xs font-bold text-rose-700 mb-2">✗ ' + escapeHtml(t('article.badLabel')) + '</div>' +
+              '<pre class="whitespace-pre-wrap text-xs text-rose-900 font-sans leading-relaxed m-0">' + escapeHtml(loc(guide.promptExample.bad)) + '</pre>' +
+            '</div>' +
+            '<div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">' +
+              '<div class="text-xs font-bold text-emerald-700 mb-2">✓ ' + escapeHtml(t('article.goodLabel')) + '</div>' +
+              '<pre id="good-prompt-text" class="whitespace-pre-wrap text-xs text-emerald-900 font-sans leading-relaxed m-0">' + escapeHtml(loc(guide.promptExample.good)) + '</pre>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    const quizList = guide.quiz || [];
+    let quizScore = 0;
+    let quizAnswered = 0;
+    quizList.forEach(function (q, qi) {
+      const sel = state.quizAnswers[guide.id + ':' + qi];
+      if (typeof sel === 'number') {
+        quizAnswered++;
+        if (sel === q.answer) quizScore++;
+      }
+    });
+
+    const quizHtml = quizList.length > 0
+      ? '<div class="mt-8 pt-6 border-t border-slate-200">' +
+          '<div class="flex items-center justify-between gap-2 mb-4">' +
+            '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(t('article.quizTitle')) + '</h3>' +
+            (quizAnswered > 0 ? '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">' + escapeHtml(t('article.quizScore', { score: quizScore, total: quizList.length })) + '</span>' : '') +
+          '</div>' +
+          '<div class="space-y-4">' +
+            quizList.map(function (q, qi) {
+              const sel = state.quizAnswers[guide.id + ':' + qi];
+              const opts = (q.options[state.lang] || q.options.zh || []).map(function (opt, oi) {
+                let cls = 'bg-white border-slate-200 text-slate-700 hover:border-blue-400';
+                if (typeof sel === 'number') {
+                  if (oi === q.answer) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                  else if (oi === sel) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+                }
+                return (
+                  '<button type="button" data-quiz-q="' + qi + '" data-quiz-opt="' + oi + '" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ' + cls + '">' +
+                    String.fromCharCode(65 + oi) + '. ' + escapeHtml(opt) +
+                  '</button>'
+                );
+              }).join('');
+              const feedback = typeof sel === 'number'
+                ? '<div class="mt-2.5 text-xs px-3 py-2 rounded-xl ' + (sel === q.answer ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50/70 text-amber-950') + '">' +
+                    '<strong>' + escapeHtml(sel === q.answer ? t('article.quizCorrect') : t('article.quizWrong')) + '</strong> ' + escapeHtml(loc(q.exp)) +
+                  '</div>'
+                : '';
+              return (
+                '<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">' +
+                  '<div class="text-sm font-semibold text-slate-900 mb-3">' + (qi + 1) + '. ' + escapeHtml(loc(q.q)) + '</div>' +
+                  '<div class="space-y-2">' + opts + '</div>' +
+                  feedback +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      : '';
 
     const sourceLinks = (guide.sources || []).map(function (s, i) {
       return (
@@ -678,9 +965,17 @@
             '<span class="text-xs text-slate-400">' + escapeHtml(t('card.minRead', { n: guide.readMinutes })) + '</span>' +
           '</div>' +
           '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">' + escapeHtml(loc(guide.title)) + '</h1>' +
-          '<p class="text-base text-slate-600 leading-relaxed pb-6 mb-6 border-b border-slate-200">' + escapeHtml(loc(guide.summary)) + '</p>' +
+          '<p class="text-base text-slate-600 leading-relaxed pb-4 mb-4 border-b border-slate-200">' + escapeHtml(loc(guide.summary)) + '</p>' +
 
-          '<div class="prose-body">' + renderMarkdown(md) + '</div>' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-5">' +
+            '<span>💡 ' + escapeHtml(t('article.glossaryTip')) + '</span>' +
+            (guide.verifiedAt ? '<span class="font-medium">' + escapeHtml(t('article.verifiedAt', { d: guide.verifiedAt })) + '</span>' : '') +
+          '</div>' +
+
+          tocHtml +
+          '<div class="prose-body">' + parsed.html + '</div>' +
+          promptHtml +
+          quizHtml +
 
           '<div class="mt-8 pt-6 border-t border-slate-200">' +
             '<h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">' + escapeHtml(t('article.officialLinks')) + '</h3>' +
@@ -702,6 +997,47 @@
         '</article>' +
       '</div>'
     );
+  }
+
+  function renderModal() {
+    const root = document.getElementById('modal-root');
+    if (!root) return;
+    if (state.activeGlossaryIdx === null || !state.glossary[state.activeGlossaryIdx]) {
+      root.innerHTML = '';
+      return;
+    }
+    const item = state.glossary[state.activeGlossaryIdx];
+    root.innerHTML =
+      '<div id="glossary-backdrop" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">' +
+        '<div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl">' +
+          '<div class="flex items-center justify-between gap-2 mb-3">' +
+            '<span class="text-xs font-semibold uppercase tracking-wide text-blue-600">' + escapeHtml(t('article.glossaryModalTitle')) + '</span>' +
+            '<button type="button" id="close-glossary-modal" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">' + escapeHtml(t('article.close')) + '</button>' +
+          '</div>' +
+          '<h3 class="text-lg font-bold text-slate-900 mb-2">' + escapeHtml(loc(item.term)) + '</h3>' +
+          '<p class="text-sm text-slate-700 leading-relaxed mb-3">' + escapeHtml(loc(item.def)) + '</p>' +
+          '<div class="bg-amber-50/70 border border-amber-200/70 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed">' +
+            '<span class="font-semibold">' + escapeHtml(t('glossary.analogyLabel')) + '：</span>' + escapeHtml(loc(item.analogy)) +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const closeBtn = document.getElementById('close-glossary-modal');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        state.activeGlossaryIdx = null;
+        renderModal();
+      });
+    }
+    const backdrop = document.getElementById('glossary-backdrop');
+    if (backdrop) {
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) {
+          state.activeGlossaryIdx = null;
+          renderModal();
+        }
+      });
+    }
   }
 
   function renderFooter() {
@@ -737,6 +1073,9 @@
       });
     });
 
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
     app.querySelectorAll('[data-open-article]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         openArticle(btn.getAttribute('data-open-article'), true);
@@ -749,6 +1088,22 @@
       });
     });
 
+    app.querySelectorAll('[data-select-track]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const tid = btn.getAttribute('data-select-track');
+        state.activeTrackId = state.activeTrackId === tid ? null : tid;
+        render();
+      });
+    });
+
+    const exitTrackBtn = document.getElementById('exit-track');
+    if (exitTrackBtn) {
+      exitTrackBtn.addEventListener('click', function () {
+        state.activeTrackId = null;
+        render();
+      });
+    }
+
     app.querySelectorAll('[data-lab-region]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.labRegionFilter = btn.getAttribute('data-lab-region');
@@ -759,6 +1114,44 @@
     app.querySelectorAll('[data-compare-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.activeCompareId = btn.getAttribute('data-compare-tab');
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-scroll-to]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const el = document.getElementById(btn.getAttribute('data-scroll-to'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    app.querySelectorAll('[data-glossary-idx]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.activeGlossaryIdx = parseInt(btn.getAttribute('data-glossary-idx'), 10);
+        renderModal();
+      });
+    });
+
+    app.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const el = document.getElementById(btn.getAttribute('data-copy-code'));
+        if (el) copyText(el.textContent || '');
+      });
+    });
+
+    const copyPromptBtn = document.getElementById('copy-good-prompt');
+    if (copyPromptBtn) {
+      copyPromptBtn.addEventListener('click', function () {
+        const el = document.getElementById('good-prompt-text');
+        if (el) copyText(el.textContent || '');
+      });
+    }
+
+    app.querySelectorAll('[data-quiz-q]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const qi = parseInt(btn.getAttribute('data-quiz-q'), 10);
+        const oi = parseInt(btn.getAttribute('data-quiz-opt'), 10);
+        state.quizAnswers[state.activeArticleId + ':' + qi] = oi;
         render();
       });
     });
@@ -812,6 +1205,7 @@
     const resetBtn = document.getElementById('reset-filters');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        state.activeTrackId = null;
         state.filters = { region: 'all', module: 'all', level: 'all', query: '' };
         render();
       });
@@ -840,11 +1234,14 @@
       renderFooter();
 
     bindEvents();
+    renderModal();
   }
 
   async function init() {
     state.lang = safeGetStorage(STORAGE_LANG, 'zh');
+    state.theme = safeGetStorage(STORAGE_THEME, 'light');
     state.completedIds = safeGetStorage(STORAGE_DONE, []);
+    applyTheme();
 
     const results = await Promise.all([
       loadJson('i18n/zh.json', 'i18n_zh'),
@@ -870,6 +1267,10 @@
     }
 
     window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.activeGlossaryIdx !== null) {
+        state.activeGlossaryIdx = null;
+        renderModal();
+      }
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
         const input = document.getElementById('global-search') || document.getElementById('glossary-search');
         if (input) {

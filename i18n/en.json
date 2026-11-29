@@ -36,7 +36,8 @@
     "completed": "Completed",
     "markComplete": "Mark Done",
     "minRead": "{n} min read",
-    "officialSource": "Official Doc"
+    "officialSource": "Official Doc",
+    "verified": "Verified {d}"
   },
   "labs": {
     "title": "First-Tier AI Lab Matrix",
@@ -66,7 +67,22 @@
     "nextGuide": "Next",
     "markDone": "Mark as Completed",
     "markedDone": "Completed",
-    "switchLangTip": "Switch to 中文精读"
+    "switchLangTip": "Switch to 中文精读",
+    "tocTitle": "On This Page",
+    "verifiedAt": "Official links verified: {d}",
+    "glossaryTip": "Tip: Click any dotted-underlined AI term in the text for a plain-language definition.",
+    "promptTitle": "Put It to Work: Bad vs. Good Prompt",
+    "badLabel": "Vague Prompt (Inconsistent)",
+    "goodLabel": "Structured Prompt (Ready to Copy)",
+    "copyPrompt": "Copy Good Prompt",
+    "copied": "Copied to clipboard",
+    "copyCode": "Copy",
+    "quizTitle": "Quick Knowledge Check",
+    "quizScore": "Score: {score}/{total}",
+    "quizCorrect": "Spot on!",
+    "quizWrong": "Not quite — here is why:",
+    "glossaryModalTitle": "Glossary Lookup",
+    "close": "Close"
   },
   "footer": {
     "note": "AI Learning Hub · Curated from official public documentation of 10 leading AI labs. Follow source links inside each guide for the latest official updates.",
@@ -76,5 +92,16 @@
     "progressSaved": "Marked as completed",
     "progressRemoved": "Removed completion mark",
     "progressReset": "Learning progress cleared"
+  },
+  "quickPaths": {
+    "title": "Quick-Start Tracks by Goal",
+    "subtitle": "Not sure where to start? Pick a curated sequence tailored to your goal:",
+    "activeBanner": "Viewing curated track:",
+    "exitTrack": "Show All 13 Guides",
+    "guidesUnit": "guides"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light"
   }
 }

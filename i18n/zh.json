@@ -36,7 +36,8 @@
     "completed": "已学完",
     "markComplete": "标记已学",
     "minRead": "约 {n} 分钟",
-    "officialSource": "官方原典"
+    "officialSource": "官方原典",
+    "verified": "核验于 {d}"
   },
   "labs": {
     "title": "一线 AI Lab 官方原典矩阵",
@@ -66,7 +67,22 @@
     "nextGuide": "下一篇",
     "markDone": "标记为已学完",
     "markedDone": "已完成本篇学习",
-    "switchLangTip": "切换至 English 精读"
+    "switchLangTip": "切换至 English 精读",
+    "tocTitle": "本篇目录",
+    "verifiedAt": "官方链接核验日期：{d}",
+    "glossaryTip": "提示：点击正文中带虚线下划线的术语，可随时查看大白话释义。",
+    "promptTitle": "学完即用：Prompt 实战对比",
+    "badLabel": "常见模糊写法（易跑偏）",
+    "goodLabel": "推荐清晰写法（可直接复用）",
+    "copyPrompt": "复制推荐 Prompt",
+    "copied": "已复制到剪贴板",
+    "copyCode": "复制代码",
+    "quizTitle": "2 分钟随堂自测",
+    "quizScore": "当前得分：{score}/{total}",
+    "quizCorrect": "回答正确！",
+    "quizWrong": "再想想，参考解析：",
+    "glossaryModalTitle": "术语速查",
+    "close": "关闭"
   },
   "footer": {
     "note": "AI学习站 · 所有精读内容均基于各 AI Lab 公开官方文档整理，点击每篇内的原文链接即可直达官方最新文档。",
@@ -76,5 +92,16 @@
     "progressSaved": "已记录学习进度",
     "progressRemoved": "已取消完成标记",
     "progressReset": "已清空所有学习进度"
+  },
+  "quickPaths": {
+    "title": "按目标快速开始",
+    "subtitle": "不知道从哪篇读起？按你的使用场景选一条精选路线：",
+    "activeBanner": "当前正在浏览精选路线：",
+    "exitTrack": "查看全部 13 篇",
+    "guidesUnit": "篇"
+  },
+  "theme": {
+    "dark": "深色",
+    "light": "浅色"
   }
 }

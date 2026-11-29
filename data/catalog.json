@@ -309,6 +309,65 @@
           },
           "url": "https://developers.openai.com/api/docs"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "帮我总结这篇文章。",
+          "en": "Summarize this article."
+        },
+        "good": {
+          "zh": "你是一位面向职场新人的内容编辑。请用 3 条不超过 30 字的要点总结下方文章，重点提炼可执行建议，避免未解释的英文缩写。\n\n###\n[在此粘贴文章正文]\n###",
+          "en": "You are an editor writing for busy non-technical readers. Summarize the article below into 3 bullets under 25 words each, focusing on actionable takeaways.\n\n###\n[Paste article text here]\n###"
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "为什么现代大模型接口要把“系统指令”和“用户输入”分开？",
+            "en": "Why do modern LLM APIs separate top-level instructions from user input?"
+          },
+          "options": {
+            "zh": [
+              "让规则更稳定，不易被长文本淹没",
+              "为了强制增加收费 Token",
+              "让模型每次回答完全随机"
+            ],
+            "en": [
+              "To keep rules clear and resilient even with long inputs",
+              "To force higher token billing",
+              "To make outputs completely random"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "分离顶层指令和具体待处理素材，可以防止长文本干扰模型对核心规则的遵循。",
+            "en": "Separating instructions from raw input prevents long user text from overriding your core rules."
+          }
+        },
+        {
+          "q": {
+            "zh": "面对一项新任务时，OpenAI 官方更推荐哪种提示词迭代方式？",
+            "en": "What iteration approach does OpenAI recommend for a new task?"
+          },
+          "options": {
+            "zh": [
+              "一开始就写 2000 字复杂规则",
+              "先用简单清晰的自然语言测基线，再逐步补充约束",
+              "完全不写说明，只发关键词"
+            ],
+            "en": [
+              "Write 2,000 words of rules immediately",
+              "Start with a simple clear prompt, then refine constraints iteratively",
+              "Send only single keywords"
+            ]
+          },
+          "answer": 1,
+          "exp": {
+            "zh": "先测简单基线可以快速看清模型默认表现，再针对真实偏差做精准补充。",
+            "en": "Testing a simple baseline shows where the model actually falls short so you only add useful constraints."
+          }
+        }
       ]
     },
     {
@@ -351,6 +410,65 @@
             "en": "Meta AI: Llama 4 Model Cards & Prompt Formats"
           },
           "url": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "把下面反馈分类。",
+          "en": "Classify this feedback."
+        },
+        "good": {
+          "zh": "请将下方用户反馈归类为【功能建议 / Bug 反馈 / 表扬】之一，并仅输出分类标签与一句话理由。\n\n用户反馈：导出表格时中文偶尔乱码，希望尽快修复。",
+          "en": "Classify the user feedback below into exactly one label: [Feature Request | Bug Report | Praise]. Output the label and a one-sentence reason.\n\nFeedback: Exported CSV files occasionally scramble Chinese characters."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "什么是“开源权重模型（Open-Weight）”的核心优势？",
+            "en": "What is a core advantage of open-weight models like Llama?"
+          },
+          "options": {
+            "zh": [
+              "只能通过官方网页聊天使用",
+              "允许在遵守许可下下载权重并自托管或微调",
+              "不需要任何硬件即可运行"
+            ],
+            "en": [
+              "Can only be used in a web chat",
+              "Allows self-hosting, data privacy control, and customization",
+              "Requires zero compute hardware"
+            ]
+          },
+          "answer": 1,
+          "exp": {
+            "zh": "开源权重让企业和个人可以把模型部署在自有服务器或私有云中，掌控数据隐私与长期成本。",
+            "en": "Open weights let teams self-host on private infrastructure for full data control and customization."
+          }
+        },
+        {
+          "q": {
+            "zh": "在接入特定版本的 Llama 模型时，为什么需要参考官方 Model Card？",
+            "en": "Why should you check the official Model Card for a specific Llama release?"
+          },
+          "options": {
+            "zh": [
+              "获取正确的角色标签、提示格式与适用边界",
+              "只是为了看模型发布日期",
+              "用来购买云主机折扣"
+            ],
+            "en": [
+              "To follow its exact prompt format, role tags, and safety guidance",
+              "Only to check the release date",
+              "To claim cloud discounts"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "严格匹配该版本的提示格式能避免对话模板错位导致的回答质量下降。",
+            "en": "Matching the documented prompt format prevents degraded instruction-following."
+          }
         }
       ]
     },
@@ -395,6 +513,65 @@
           },
           "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "写专业一点，别太长，帮我改写这封邮件。",
+          "en": "Rewrite this email, make it professional and not too long."
+        },
+        "good": {
+          "zh": "请将下方邮件草稿改写为礼貌、简洁的商务沟通语气，控制在 120 字以内，并保留原有会议时间与地点。\n\n\"\"\"\n[在此粘贴邮件草稿]\n\"\"\"",
+          "en": "Rewrite the draft email below in a polite, concise business tone under 80 words while keeping the exact meeting date and location.\n\n\"\"\"\n[Paste draft email here]\n\"\"\""
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "在提示词中使用 ### 或 \"\"\" 分隔符的主要作用是什么？",
+            "en": "What is the main benefit of using delimiters like ### or \"\"\"?"
+          },
+          "options": {
+            "zh": [
+              "让文字看起来更美观",
+              "明确区分“指令规则”和“待处理素材”，防止混淆",
+              "触发模型联网搜索"
+            ],
+            "en": [
+              "Purely visual decoration",
+              "Clearly separate instructions from source text",
+              "Trigger live web search"
+            ]
+          },
+          "answer": 1,
+          "exp": {
+            "zh": "分隔符帮助模型准确识别哪部分是要执行的规则、哪部分只是被处理的文本。",
+            "en": "Delimiters keep the model from treating quoted source text as new instructions."
+          }
+        },
+        {
+          "q": {
+            "zh": "以下哪种写法通常更容易被大模型稳定执行？",
+            "en": "Which instruction style do LLMs typically follow more reliably?"
+          },
+          "options": {
+            "zh": [
+              "“不要写太长，也不要太啰嗦”",
+              "“请仅用 3 条要点总结，每条不超过 25 字”",
+              "“随便发挥一下”"
+            ],
+            "en": [
+              "'Don't write too much or ramble'",
+              "'Summarize in 3 bullets under 20 words each'",
+              "'Just wing it'"
+            ]
+          },
+          "answer": 1,
+          "exp": {
+            "zh": "正面、具体、可量化的约束比笼统的负面禁令更容易获得稳定结果。",
+            "en": "Positive, concrete constraints outperform vague negative bans."
+          }
+        }
       ]
     },
     {
@@ -437,6 +614,65 @@
             "en": "Google AI Studio: Safety and factuality guidance"
           },
           "url": "https://aistudio.google.com/docs/safety-guidance"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "根据这份资料告诉我公司明年盈利会涨多少？",
+          "en": "Based on this doc, how much will profits grow next year?"
+        },
+        "good": {
+          "zh": "请严格根据下方参考资料提取已披露的营收与利润数据。如果资料中未提及明年预测，请明确回答“资料未提及”，不要自行推测。\n\n参考资料：\n[粘贴资料]",
+          "en": "Extract only the revenue and profit figures explicitly stated in the text below. If next-year projections are absent, reply 'Not stated in the source' rather than estimating.\n\nSource:\n[Paste text]"
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "在提示词中加入“若资料未提及，请直接回答未提及”主要为了解决什么问题？",
+            "en": "Why should you explicitly instruct the model to say 'Not stated' when info is missing?"
+          },
+          "options": {
+            "zh": [
+              "抑制模型编造事实（幻觉）",
+              "加快图片生成速度",
+              "增加输出字数"
+            ],
+            "en": [
+              "Reduce factual hallucination",
+              "Speed up image generation",
+              "Increase response length"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "明确给出兜底行为可以大幅减少模型在信息缺失时“硬编答案”的倾向。",
+            "en": "Giving a clear fallback stops the model from guessing when source evidence is missing."
+          }
+        },
+        {
+          "q": {
+            "zh": "当希望模型严格对齐特定输出格式时，最直接有效的策略是？",
+            "en": "What is one of the fastest ways to lock in a consistent output format?"
+          },
+          "options": {
+            "zh": [
+              "提供 2~3 组标准输入/输出示例（Few-Shot）",
+              "把同一句指令重复粘贴十遍",
+              "调高随机度参数"
+            ],
+            "en": [
+              "Provide 2–3 input/output examples (Few-Shot)",
+              "Repeat the same sentence ten times",
+              "Raise temperature to maximum"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "少样本示例能让模型直接模仿结构、语气和字段颗粒度。",
+            "en": "Few-shot examples demonstrate exact structure and tone far better than abstract descriptions."
+          }
         }
       ]
     },
@@ -481,6 +717,65 @@
           },
           "url": "https://api-docs.deepseek.com/guides/kv_cache/"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "每次提问都把当前时间戳拼在系统提示词最开头。",
+          "en": "Prepend the live timestamp to the very start of every system prompt."
+        },
+        "good": {
+          "zh": "[固定不变的系统规则与背景资料放最前面，确保硬盘前缀缓存命中]\n\n---\n用户本轮问题：请基于上方财报数据，分步骤推算毛利率变化原因。",
+          "en": "[Place stable system rules and reference documents first so disk prefix cache hits]\n\n---\nUser question: Step by step, explain what drove the gross margin change in the report above."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "使用 DeepSeek 思考模式且请求携带 tools（工具调用）参数时，历史轮次的 reasoning_content 应如何处理？",
+            "en": "In DeepSeek Thinking Mode with tools enabled, how must prior reasoning_content be handled?"
+          },
+          "options": {
+            "zh": [
+              "必须完整回传给 API，否则可能返回 400 错误",
+              "必须全部删除才能成功调用",
+              "需要手动翻译成英文后再传"
+            ],
+            "en": [
+              "Must be passed back in full, or the API returns a 400 error",
+              "Must be stripped out on every turn",
+              "Must be translated first"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "DeepSeek 官方明确区分：纯多轮对话无需回传 reasoning_content，但带 tools 的请求必须完整回传。",
+            "en": "DeepSeek docs specify that plain chat does not need reasoning_content passed back, whereas tool-carrying requests require it."
+          }
+        },
+        {
+          "q": {
+            "zh": "DeepSeek 硬盘级上下文缓存（Context Caching）需要修改代码才能开启吗？",
+            "en": "Does DeepSeek's disk-based Context Caching require code changes to enable?"
+          },
+          "options": {
+            "zh": [
+              "不需要，默认对所有用户自动开启",
+              "必须购买专属硬件服务器",
+              "只能手动上传压缩包"
+            ],
+            "en": [
+              "No, it is enabled by default for all users",
+              "Requires dedicated hardware",
+              "Requires manual zip uploads"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "DeepSeek 默认启用硬盘级上下文缓存，可通过返回的 prompt_cache_hit_tokens 查看命中量。",
+            "en": "It is on by default, and you can inspect prompt_cache_hit_tokens in the response usage."
+          }
+        }
       ]
     },
     {
@@ -523,6 +818,65 @@
             "en": "Kimi Platform: Prompt Best Practices"
           },
           "url": "https://platform.kimi.com/docs/guide/prompt-best-practice"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "请求ID: #98231 | 时间: 20:15:02 | 系统规则：你是合同审查助手... [5万字合同]",
+          "en": "ReqID: #98231 | Time: 20:15:02 | System: You review contracts... [50k-word contract]"
+        },
+        "good": {
+          "zh": "系统规则：你是合同审查助手，请仅依据下方合同条款逐条核查风险。\n[5万字固定合同全文放在前缀]\n\n---\n本轮提问：第 7 条的违约金上限是否存在不对等风险？",
+          "en": "System: You are a contract reviewer. Answer strictly from the contract below.\n[Static 50k-word contract placed at the front]\n\n---\nQuestion: Does Section 7 create an asymmetric liability cap?"
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "为什么 Kimi 官方严禁在固定前缀中插入动态时间戳或随机 ID？",
+            "en": "Why does Kimi warn against inserting dynamic timestamps or random IDs into prefixes?"
+          },
+          "options": {
+            "zh": [
+              "前缀中任意位置变化都会导致该位置之后的缓存全部失效",
+              "模型看不懂时间格式",
+              "会导致网页无法渲染"
+            ],
+            "en": [
+              "Any change breaks prefix matching for everything after that point",
+              "Models cannot read timestamps",
+              "It breaks HTML rendering"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "上下文缓存按前缀逐字匹配，把变化内容挪到请求尾部才能持续命中缓存。",
+            "en": "Prefix caching matches strictly from the start, so dynamic content belongs at the end."
+          }
+        },
+        {
+          "q": {
+            "zh": "在 Kimi K3 上，命中上下文缓存的输入价格相比未命中大约能降到多少？",
+            "en": "On Kimi K3, how low is cache-hit input pricing compared to a cache miss?"
+          },
+          "options": {
+            "zh": [
+              "约为未命中价格的 1/10",
+              "与未命中完全相同",
+              "比未命中贵 2 倍"
+            ],
+            "en": [
+              "Roughly 1/10th of cache-miss pricing",
+              "Identical to a miss",
+              "Twice as expensive"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "高频复用长文档或代码库前缀时，命中缓存能显著降低输入 Token 成本。",
+            "en": "Reusing long prefixes via cache hits cuts repeat input costs dramatically."
+          }
         }
       ]
     },
@@ -567,6 +921,65 @@
           },
           "url": "https://platform.kimi.com/docs/guide/use-dynamic-tool-loading"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "一次性在顶层 tools 中塞入 120 个业务接口定义，让模型自己挑。",
+          "en": "Dump all 120 tool schemas into top-level tools on turn 1."
+        },
+        "good": {
+          "zh": "顶层仅注册核心工具 + search_tools；系统提示告知可搜索的业务域（如订单、物流、售后）。检索出候选工具后，将工具声明追加到 messages 末尾，保持前缀稳定。",
+          "en": "Register only core tools + search_tools at the top level; list searchable domains in the system prompt. Append retrieved tool schemas to the end of messages to preserve prefix caching."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "Kimi 官方为何强调动态加载的工具声明要“追加到消息末尾，而非插入对话中间”？",
+            "en": "Why should dynamically loaded tool schemas be appended to the end rather than inserted in the middle?"
+          },
+          "options": {
+            "zh": [
+              "保持已有对话前缀不变，避免破坏上下文缓存",
+              "因为 JSON 不支持插入数组",
+              "为了让模型忘记前面的对话"
+            ],
+            "en": [
+              "To keep the existing prefix unchanged and preserve context caching",
+              "Because JSON arrays cannot insert items",
+              "To erase earlier conversation turns"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "追加在末尾既能按需引入工具、解决工具膨胀，又能让之前建立的前缀缓存持续命中。",
+            "en": "Appending avoids tool bloat while keeping all prior prefix cache hits intact."
+          }
+        },
+        {
+          "q": {
+            "zh": "当模型连续用完全相同的参数重复调用同一工具且无新信息时，应该怎么做？",
+            "en": "How should your app handle a model repeatedly calling the same tool with identical arguments?"
+          },
+          "options": {
+            "zh": [
+              "放任它一直调用直到超时",
+              "业务侧检测重复调用并通过系统提示引导其停止并总结作答",
+              "重启用户电脑"
+            ],
+            "en": [
+              "Let it loop until timeout",
+              "Detect repeated calls in app logic and prompt the model to stop and synthesize",
+              "Restart the user's device"
+            ]
+          },
+          "answer": 1,
+          "exp": {
+            "zh": "业务侧检测 + 提示引导可以快速打破工具调用死循环，避免浪费 Token。",
+            "en": "Detecting loops in application code and nudging the model stops wasted token loops."
+          }
+        }
       ]
     },
     {
@@ -609,6 +1022,65 @@
             "en": "Alibaba Cloud Model Studio: Prompt guide"
           },
           "url": "https://www.alibabacloud.com/help/en/model-studio/prompt-engineering-guide"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "把 50 份包含复杂柱状图和扫描件的 PDF 直接用纯文本抽字后丢进问答系统。",
+          "en": "Run plain text extraction on 50 chart-heavy PDFs and expect accurate Q&A."
+        },
+        "good": {
+          "zh": "对包含图表的 PDF 启用视觉大模型深度解析入库；问答提示词明确要求：“请严格依据检索到的知识库片段回答，若涉及图表数据请注明对应页码或章节。”",
+          "en": "Enable vision-assisted deep parsing for chart-heavy PDFs; instruct the LLM: 'Answer strictly from the retrieved knowledge base chunks and cite the matching section or page.'"
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "RAG（检索增强生成）最贴切的通俗类比是什么？",
+            "en": "What is the best everyday analogy for RAG (Retrieval-Augmented Generation)?"
+          },
+          "options": {
+            "zh": [
+              "把“闭卷考试”变成“先翻专属资料再作答的开卷考试”",
+              "给模型换一台更亮的显示器",
+              "把英文翻译成中文"
+            ],
+            "en": [
+              "Turning a closed-book exam into an open-book exam using your own files",
+              "Buying a brighter monitor",
+              "Translating text between languages"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "RAG 先从私有知识库检索相关片段，再让模型基于真实资料生成回答。",
+            "en": "RAG retrieves relevant passages first so the model answers from verified documents."
+          }
+        },
+        {
+          "q": {
+            "zh": "阿里云百炼知识库文档指出，处理含图表的 10~20 页复杂文档时采用大模型深度解析的优势是？",
+            "en": "Why does Alibaba Model Studio use LLM/vision deep parsing for chart-heavy documents?"
+          },
+          "options": {
+            "zh": [
+              "能理解图表与复杂版式信息，大幅提升后续问答准确度",
+              "解析速度永远只需 0.1 秒",
+              "可以跳过文档检索步骤"
+            ],
+            "en": [
+              "It captures chart and layout information for far more accurate retrieval",
+              "It always finishes in 0.1 seconds",
+              "It eliminates the need for retrieval"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "虽然深度解析需要约 2~10 分钟，但能避免传统纯文本提取丢失图表数据的顽疾。",
+            "en": "Investing 2–10 minutes in deep parsing preserves visual data that plain text extractors drop."
+          }
         }
       ]
     },
@@ -653,6 +1125,65 @@
           },
           "url": "https://www.tencentcloud.com/techpedia/148307?lang=en"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "生成一个杯子 3D 模型。",
+          "en": "Generate a 3D cup."
+        },
+        "good": {
+          "zh": "主体：一只简约北欧风磨砂陶瓷咖啡杯，带圆润把手；材质：暖米白色哑光釉面，杯口一圈细金边；视角：正面略微俯视，柔和棚拍自然光，纯浅灰干净背景，结构对称清晰。",
+          "en": "Subject: Minimalist matte ceramic coffee mug with rounded handle. Material: Warm off-white glaze with thin gold rim. Framing: Slight front-top angle, soft studio lighting, clean light-gray background, symmetrical geometry."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "腾讯混元 3D 官方入门指南提到的核心特点之一是什么？",
+            "en": "What key capability is highlighted in Tencent Hunyuan 3D's official beginner guide?"
+          },
+          "options": {
+            "zh": [
+              "在一条管线内一体化生成 3D 几何结构与表面纹理",
+              "只能生成纯文字表格",
+              "必须手写 1 万行 C++ 代码"
+            ],
+            "en": [
+              "Generating both 3D geometry and surface textures in one unified pipeline",
+              "Text-only spreadsheet generation",
+              "Requires writing 10,000 lines of C++"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "几何与纹理一体化生成大幅降低了普通人从文字/图片创建 3D 原型的门槛。",
+            "en": "Unified geometry + texture generation makes 3D prototyping accessible to everyday creators."
+          }
+        },
+        {
+          "q": {
+            "zh": "写生图或 3D 提示词时，哪类要素最有助于减少造型畸变？",
+            "en": "Which prompt details best prevent distorted shapes in image or 3D generation?"
+          },
+          "options": {
+            "zh": [
+              "明确主体、材质、视角与简洁背景",
+              "只写“很好看、很高级”",
+              "把十个不相关物体堆在一起"
+            ],
+            "en": [
+              "Clear subject, material, camera angle, and clean background",
+              "Writing only 'make it look cool'",
+              "Crowding ten unrelated objects together"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "具体交代主体、材质与视角能让模型把算力聚焦在清晰的结构表达上。",
+            "en": "Explicit subject, material, and framing keep the model focused on clean geometry."
+          }
+        }
       ]
     },
     {
@@ -695,6 +1226,65 @@
             "en": "Alibaba Cloud Model Studio: Model service overview"
           },
           "url": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "看看这几张图说了什么。",
+          "en": "Look at these images and tell me what they say."
+        },
+        "good": {
+          "zh": "图 1 是旧版产品价格表，图 2 是新版价格表。请逐项对比两张图，用表格列出所有价格或权益发生变动的套餐，并在最后总结最值得关注的 2 处调整。",
+          "en": "Image 1 is the previous pricing sheet; Image 2 is the updated one. Compare both images, list every changed plan in a table, and highlight the top 2 changes."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "同时上传多张图片给视觉大模型做对比时，最实用的提示技巧是什么？",
+            "en": "What is a top tip when uploading multiple images to a vision model?"
+          },
+          "options": {
+            "zh": [
+              "明确说明各张图的关系（如原版 vs 修改版）和具体对比维度",
+              "把图片压缩到完全看不清文字",
+              "不写任何文字问题"
+            ],
+            "en": [
+              "State how the images relate (e.g., before vs after) and what to compare",
+              "Compress images until text is unreadable",
+              "Send zero text instructions"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "指明图片编号与对比目标，模型才能精准聚焦差异而不是泛泛描述画面。",
+            "en": "Labeling image roles focuses the model on concrete differences instead of generic captions."
+          }
+        },
+        {
+          "q": {
+            "zh": "根据阿里云百炼官方视觉理解文档，现代视觉模型支持哪些输入形式？",
+            "en": "Per Alibaba Model Studio docs, what visual inputs do modern vision models support?"
+          },
+          "options": {
+            "zh": [
+              "仅支持黑白单图",
+              "支持单图、多图以及视频理解问答",
+              "仅支持音频文件"
+            ],
+            "en": [
+              "Black-and-white single images only",
+              "Single images, multiple images, and video understanding",
+              "Audio files only"
+            ]
+          },
+          "answer": 1,
+          "exp": {
+            "zh": "视觉理解已覆盖单图解析、多图对比与视频时间线内容问答。",
+            "en": "Vision models now handle single images, multi-image sets, and video QA."
+          }
         }
       ]
     },
@@ -739,6 +1329,65 @@
           },
           "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "不管任务多简单，都直接搭建 5 个自主 Agent 互相循环讨论。",
+          "en": "Always spin up 5 autonomous agents in a loop, even for simple tasks."
+        },
+        "good": {
+          "zh": "优先采用简单可控的固定工作流（例如：先分类意图 → 再走对应模板 → 最后规则校验）；仅当步骤无法预先穷举时，再引入自主 Agent 并精简工具与上下文。",
+          "en": "Start with a predictable workflow (classify -> route -> verify). Introduce open-ended agent autonomy only when steps cannot be hardcoded, and curate context carefully."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "Anthropic《构建高效 AI 智能体》最核心的工程建议是什么？",
+            "en": "What is the core takeaway of Anthropic's 'Building Effective AI Agents'?"
+          },
+          "options": {
+            "zh": [
+              "从最简单的提示和固定工作流起步，仅在必要时增加智能体复杂度",
+              "框架越复杂效果一定越好",
+              "完全不需要设计工具说明"
+            ],
+            "en": [
+              "Start with the simplest workflow that works; add agent autonomy only when needed",
+              "More complex frameworks always win",
+              "Tool descriptions do not matter"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "固定工作流成本更低、结果更稳、更容易排查问题；自主智能体应留给真正开放的任务。",
+            "en": "Simple workflows are cheaper, steadier, and easier to debug; reserve autonomy for open-ended tasks."
+          }
+        },
+        {
+          "q": {
+            "zh": "“上下文工程（Context Engineering）”相比单次提示词工程多关注了什么？",
+            "en": "What does Context Engineering emphasize beyond single-turn prompt phrasing?"
+          },
+          "options": {
+            "zh": [
+              "在多轮执行中持续筛选进入窗口的指令、工具、记忆与检索资料",
+              "只关注字体大小和配色",
+              "完全取消系统提示词"
+            ],
+            "en": [
+              "Curating instructions, tools, memory, and retrieved data across every step",
+              "Only font sizes and colors",
+              "Removing system prompts entirely"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "上下文窗口有限，精准放入高信噪比信息、剔除噪音是智能体稳定运行的关键。",
+            "en": "Curating high-signal information inside a finite context window is key to steerable agents."
+          }
+        }
       ]
     },
     {
@@ -781,6 +1430,65 @@
             "en": "Zhipu BigModel Docs: Best Practices"
           },
           "url": "https://docs.bigmodel.cn/cn/coding-plan/learning-resources/best-practice"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "每天每次开新对话都重新口述一遍 500 字团队排版规范，且所有子代理共用同一份杂乱记录。",
+          "en": "Retype a 500-word team style guide in every chat and share one messy memory file across all subagents."
+        },
+        "good": {
+          "zh": "把高频重复流程封装为 Skill 模板；长期规范写入分层记忆（项目级约定进 Git 共享，个人习惯放用户级，测试/文档子代理各自隔离独立记忆），主文件保持精简。",
+          "en": "Package repeated workflows into a reusable Skill; store lasting rules in layered memory (project conventions in Git, personal habits in user scope, isolated memory per subagent)."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "智谱官方文档判断“何时该创建一个 Skill”的经验法则是？",
+            "en": "What rule of thumb does Zhipu's doc give for creating an Agent Skill?"
+          },
+          "options": {
+            "zh": [
+              "如果某段提示词或任务流程被反复使用，就应沉淀为 Skill",
+              "只有写超过 1 万行代码时才需要",
+              "只用一次的临时提问也要做成 Skill"
+            ],
+            "en": [
+              "If a prompt or workflow is used repeatedly, codify it as a Skill",
+              "Only for projects over 10,000 lines of code",
+              "Turn every one-off question into a Skill"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "将高频流程沉淀为 Skill 能让智能体行为更稳定、可预测，减少重复沟通。",
+            "en": "Codifying recurring workflows into Skills makes agent output consistent and repeatable."
+          }
+        },
+        {
+          "q": {
+            "zh": "为什么多智能体协作中建议为不同子代理（如测试、文档）设置独立记忆目录？",
+            "en": "Why should specialist subagents (e.g., testing vs docs) maintain isolated memory?"
+          },
+          "options": {
+            "zh": [
+              "防止上下文互相污染，让各自记忆更短、更准、更稳定",
+              "为了占用更多硬盘空间",
+              "因为模型不能读取 Markdown"
+            ],
+            "en": [
+              "To prevent context pollution and keep each role's memory sharp and lean",
+              "To use more disk space",
+              "Because models cannot read Markdown"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "隔离角色记忆可避免前端规范、测试命令和文档模板混在一起干扰判断。",
+            "en": "Role-level isolation stops unrelated rules from cluttering a specialist's context."
+          }
         }
       ]
     },
@@ -825,6 +1533,121 @@
           },
           "url": "https://www.volcengine.com/product/ark"
         }
+      ],
+      "verifiedAt": "2026-11-29",
+      "promptExample": {
+        "bad": {
+          "zh": "上线面向公众的 AI 客服时直接裸连模型，不做输入输出审核，也把客户隐私明文写入日志。",
+          "en": "Launch a public AI bot with no input/output guardrails and log raw customer PII."
+        },
+        "good": {
+          "zh": "上线前配置双向内容安全护栏（拦截违规与 Prompt 注入）、启用会话数据加密与脱敏日志、为对外生成的图文/视频内容添加隐式水印并完成合规审核。",
+          "en": "Enable bidirectional content guardrails (blocking abuse and prompt injection), encrypt/redact session data, watermark public AI-generated media, and maintain security audit logs."
+        }
+      },
+      "quiz": [
+        {
+          "q": {
+            "zh": "在企业级大模型应用中，“内容安全护栏（Guardrails）”通常部署在哪些环节？",
+            "en": "Where are content safety guardrails typically applied in production AI apps?"
+          },
+          "options": {
+            "zh": [
+              "用户输入进入模型前，以及模型输出返回给用户前的双向检测",
+              "只在模型训练完成后运行一次",
+              "只检查网页标题"
+            ],
+            "en": [
+              "Bidirectionally: before inputs reach the model and before outputs reach users",
+              "Only once after model training",
+              "Only on page titles"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "双向护栏可同时拦截恶意诱导输入（Prompt 注入）和模型可能产生的违规输出。",
+            "en": "Bidirectional guardrails catch both prompt injection on input and unsafe responses on output."
+          }
+        },
+        {
+          "q": {
+            "zh": "火山方舟安全管理体系中，为 AI 生成产物添加“隐式水印”的主要目的是？",
+            "en": "What is the main purpose of implicit watermarking on AI-generated outputs in ModelArk?"
+          },
+          "options": {
+            "zh": [
+              "支持内容溯源、版权管理与合规标识",
+              "提高模型推理速度",
+              "压缩图片文件体积"
+            ],
+            "en": [
+              "Provenance tracking, copyright management, and regulatory compliance",
+              "Faster inference speed",
+              "Smaller image file sizes"
+            ]
+          },
+          "answer": 0,
+          "exp": {
+            "zh": "隐式水印在不破坏观感的前提下，为 AI 生成的图文/视频/3D 资产提供可追溯标识。",
+            "en": "Implicit watermarks enable provenance and compliance without degrading visual quality."
+          }
+        }
+      ]
+    }
+  ],
+  "quickPaths": [
+    {
+      "id": "beginner-fast",
+      "color": "#10B981",
+      "title": {
+        "zh": "零基础 30 分钟速通",
+        "en": "30-Min Beginner Fast Track"
+      },
+      "desc": {
+        "zh": "先搞懂大模型原理、写好提示词，再体验多模态看图能力。",
+        "en": "Learn how LLMs work, write crisp prompts, and try multimodal vision."
+      },
+      "guideIds": [
+        "openai-llm-basics",
+        "openai-prompt-engineering",
+        "google-gemini-prompting",
+        "alibaba-qwen-vision"
+      ]
+    },
+    {
+      "id": "office-docs",
+      "color": "#2563EB",
+      "title": {
+        "zh": "长文档与办公提效",
+        "en": "Long Docs & Office Productivity"
+      },
+      "desc": {
+        "zh": "掌握长文档缓存降本、RAG 私有知识库与深度思考推理。",
+        "en": "Cut long-doc costs with caching, build RAG knowledge bases, and use thinking mode."
+      },
+      "guideIds": [
+        "kimi-context-caching",
+        "alibaba-rag-kb",
+        "deepseek-thinking-cache",
+        "tencent-hunyuan-multimodal"
+      ]
+    },
+    {
+      "id": "agent-builder",
+      "color": "#7C3AED",
+      "title": {
+        "zh": "AI 产品与智能体入门",
+        "en": "AI Product & Agent Essentials"
+      },
+      "desc": {
+        "zh": "从工作流 vs 智能体、动态工具加载、分层记忆到企业安全护栏。",
+        "en": "Master workflows vs agents, dynamic tools, layered memory, and safety guardrails."
+      },
+      "guideIds": [
+        "anthropic-effective-agents",
+        "kimi-dynamic-tools",
+        "zhipu-skills-memory",
+        "bytedance-ark-safety"
       ]
     }
   ]

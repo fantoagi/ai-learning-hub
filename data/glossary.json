@@ -15,6 +15,15 @@
     "analogy": {
       "zh": "像一位读过整座图书馆的通才助手：你给它越清晰的背景，它给你的回答越贴合。",
       "en": "Like a generalist who has read an entire library — the clearer your brief, the sharper the answer."
+    },
+    "keywords": {
+      "zh": [
+        "大语言模型"
+      ],
+      "en": [
+        "Large Language Model",
+        "LLM"
+      ]
     }
   },
   {
@@ -33,6 +42,14 @@
     "analogy": {
       "zh": "就像寄快递按“重量”计费，大模型按输入的“Token 数量”计算阅读量和费用。",
       "en": "Just like shipping is billed by weight, LLM usage is measured and priced by token count."
+    },
+    "keywords": {
+      "zh": [
+        "Token"
+      ],
+      "en": [
+        "Token"
+      ]
     }
   },
   {
@@ -51,6 +68,14 @@
     "analogy": {
       "zh": "就像书桌的桌面面积：桌面越大（如 1M Token），你能同时摊开对照的资料就越多。",
       "en": "Like the size of your desk — a larger desk lets you spread out more documents side by side."
+    },
+    "keywords": {
+      "zh": [
+        "上下文窗口"
+      ],
+      "en": [
+        "context window"
+      ]
     }
   },
   {
@@ -69,6 +94,14 @@
     "analogy": {
       "zh": "闭源 API 像点外卖，开源权重模型像拿到完整配方和食材，可以在自家厨房做。",
       "en": "Hosted APIs are like ordering delivery; open-weight models give you the recipe to cook in your own kitchen."
+    },
+    "keywords": {
+      "zh": [
+        "开源权重"
+      ],
+      "en": [
+        "open-weight"
+      ]
     }
   },
   {
@@ -87,6 +120,16 @@
     "analogy": {
       "zh": "相当于新员工入职时拿到的《岗位说明书》，决定了它接下来所有回答的基调。",
       "en": "Like a job description handed to a new teammate that guides every interaction afterward."
+    },
+    "keywords": {
+      "zh": [
+        "System Prompt",
+        "系统提示词"
+      ],
+      "en": [
+        "System Prompt",
+        "system prompt"
+      ]
     }
   },
   {
@@ -105,6 +148,18 @@
     "analogy": {
       "zh": "少样本就像老师在黑板上先做两道例题，再让学生照着步骤做练习。",
       "en": "Few-shot is like a teacher working through two sample problems before assigning homework."
+    },
+    "keywords": {
+      "zh": [
+        "零样本",
+        "少样本"
+      ],
+      "en": [
+        "Zero-Shot",
+        "Few-Shot",
+        "zero-shot",
+        "few-shot"
+      ]
     }
   },
   {
@@ -123,6 +178,16 @@
     "analogy": {
       "zh": "不是让对方写一段散文，而是让对方按标准表格逐格填好姓名、日期和金额。",
       "en": "Asking someone to fill out a standardized form instead of writing a free-form paragraph."
+    },
+    "keywords": {
+      "zh": [
+        "结构化输出",
+        "JSON"
+      ],
+      "en": [
+        "Structured Output",
+        "JSON"
+      ]
     }
   },
   {
@@ -141,6 +206,16 @@
     "analogy": {
       "zh": "就像做数学应用题时先在草稿纸上列算式验算，再把最终答案抄到答题卡上。",
       "en": "Like working out steps on scratch paper before writing the final answer on an exam."
+    },
+    "keywords": {
+      "zh": [
+        "思考模式",
+        "思维链"
+      ],
+      "en": [
+        "Thinking Mode",
+        "Chain-of-Thought"
+      ]
     }
   },
   {
@@ -159,6 +234,19 @@
     "analogy": {
       "zh": "就像提前把常用参考书翻到对应页码夹好书签，下次查不用从第一页重头翻。",
       "en": "Like bookmarking a reference manual so you don't reread the first 100 pages every time."
+    },
+    "keywords": {
+      "zh": [
+        "上下文缓存",
+        "前缀缓存",
+        "Prompt Caching"
+      ],
+      "en": [
+        "Context Caching",
+        "Prefix Caching",
+        "Prompt Caching",
+        "prefix caching"
+      ]
     }
   },
   {
@@ -177,6 +265,15 @@
     "analogy": {
       "zh": "把“闭卷考试”变成“开卷考试”：先翻资料找依据，再组织语言作答。",
       "en": "Turning a closed-book exam into an open-book exam backed by your own verified notes."
+    },
+    "keywords": {
+      "zh": [
+        "RAG",
+        "检索增强生成"
+      ],
+      "en": [
+        "RAG"
+      ]
     }
   },
   {
@@ -195,6 +292,15 @@
     "analogy": {
       "zh": "给只会动嘴的顾问配上了电话、计算器和电脑，让它能真的帮你查数据办事。",
       "en": "Giving a knowledgeable advisor a phone, calculator, and database access so they can actually act."
+    },
+    "keywords": {
+      "zh": [
+        "工具调用"
+      ],
+      "en": [
+        "Tool Calling",
+        "Tool Calls"
+      ]
     }
   },
   {
@@ -213,6 +319,15 @@
     "analogy": {
       "zh": "从“只会看文字”进化成“有眼睛能看图、有耳朵能听声、还能画画建模”的全能助手。",
       "en": "Evolving from text-only reading to seeing images, watching video, and creating visual or 3D assets."
+    },
+    "keywords": {
+      "zh": [
+        "多模态"
+      ],
+      "en": [
+        "Multimodal",
+        "multimodal"
+      ]
     }
   },
   {
@@ -231,6 +346,16 @@
     "analogy": {
       "zh": "普通聊天机器人是“问一句答一句的客服”，智能体则是“能独立跟进一整件事的项目助理”。",
       "en": "A chatbot answers one question at a time; an agent manages an entire multi-step task end to end."
+    },
+    "keywords": {
+      "zh": [
+        "自主智能体",
+        "AI 智能体"
+      ],
+      "en": [
+        "AI Agent",
+        "Autonomous Agents"
+      ]
     }
   },
   {
@@ -249,6 +374,15 @@
     "analogy": {
       "zh": "不只是“把话问清楚”，而是像策展人一样决定此刻桌上该放哪几份最关键的材料。",
       "en": "Acting as a curator who decides which exact briefing sheets belong on the desk right now."
+    },
+    "keywords": {
+      "zh": [
+        "上下文工程"
+      ],
+      "en": [
+        "Context Engineering",
+        "context engineering"
+      ]
     }
   },
   {
@@ -267,6 +401,14 @@
     "analogy": {
       "zh": "把团队里老师傅的经验写成标准 SOP 手册，每次执行按手册来，不会忽好忽坏。",
       "en": "Turning a veteran's know-how into a standard operating playbook anyone on the team can follow."
+    },
+    "keywords": {
+      "zh": [
+        "Skill"
+      ],
+      "en": [
+        "Skill"
+      ]
     }
   },
   {
@@ -285,6 +427,17 @@
     "analogy": {
       "zh": "安全护栏就像高速公路两侧的护栏和质检关卡，确保 AI 跑得快的同时不越界。",
       "en": "Like highway guardrails and quality checkpoints that keep fast-moving AI systems safe and compliant."
+    },
+    "keywords": {
+      "zh": [
+        "安全护栏",
+        "幻觉"
+      ],
+      "en": [
+        "Guardrails",
+        "hallucination",
+        "Hallucination"
+      ]
     }
   }
 ]

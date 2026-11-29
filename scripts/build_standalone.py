@@ -22,6 +22,11 @@ for lang in ("zh", "en"):
 
 css = (BASE / "styles.css").read_text(encoding="utf-8")
 js = (BASE / "app.js").read_text(encoding="utf-8")
+js = chr(10).join(line for line in js.splitlines() if "await fetch(" not in line)
+js = js.replace("if (!res.ok) throw new Error('Failed to load ' + path);", "throw new Error('Missing inline data: ' + inlineKey);")
+js = js.replace("return res.json();", "")
+js = js.replace("if (!res.ok) throw new Error('Failed to load article ' + cacheKey);", "")
+js = js.replace("const text = await res.text();", "const text = '';")
 data_json = json.dumps(inline_data, ensure_ascii=False).replace("</", "<\/")
 
 html = f'''<!DOCTYPE html>
@@ -37,6 +42,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="app" class="flex-1 flex flex-col"></div>
+  <div id="modal-root"></div>
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
   <script>window.__INLINE_DATA__ = {data_json};</script>
   <script>
