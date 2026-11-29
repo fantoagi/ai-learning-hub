@@ -1,14 +1,17 @@
 # AI学习站 (AI Learning Hub)
 
-面向泛人群的 AI 基础知识双语学习站，精选国内外 10 家一线 AI Lab 的官方教程与工程实践，提供全量中英双语精读、场景化快速路线、可复制的 Prompt 实战对比、随堂自测、正文术语弹窗与暗色模式。
+面向泛人群的国内外一线 AI Lab 官方教程双语聚合站。
 
-## 核心能力
-- **10 家一线 AI Lab 全覆盖**：海外 4 家（OpenAI、Anthropic、Google、Meta）+ 中国 6 家（DeepSeek、阿里云通义、字节火山方舟、腾讯混元、Kimi、智谱 GLM）。
-- **学完即用交互**：3 条按目标定制的精选路线、每篇配备 Bad vs Good 一键复制 Prompt 对比卡与 2 道随堂自测题。
-- **现代阅读体验**：支持中/英一键切换、深/浅色主题、文章目录（TOC）、Markdown 表格/引用块/代码块一键复制，以及正文术语自动高亮弹窗释义。
-- **自动化防腐蚀**：内置 `scripts/validate.py` 与 `.github/workflows/validate.yml`，支持 Push 校验结构完整性及每周定时巡检官方外链。
+## 覆盖范围
+- **海外（4 家）**：OpenAI、Anthropic、Google (Gemini)、Meta (Llama)
+- **中国（6 家）**：DeepSeek、Alibaba (通义千问)、ByteDance (火山方舟)、Tencent (混元)、Kimi、Zhipu AI (智谱 GLM)
 
-## 本地预览与校验
-- 本地预览：`python3 -m http.server 8000`
-- 校验数据与双语完整性：`python3 scripts/validate.py`
-- 额外检测官方外链：`python3 scripts/validate.py --check-links`
+## 功能
+- 全量中英双语界面与正文精读、官方原典直达与核验日期标注
+- 主题路径、快速路线筛选、Lab 矩阵、跨 Lab 实践对比与术语词典
+- 文章目录（TOC）、Markdown 表格/引用块/代码块一键复制、正文术语弹窗与深/浅色模式
+- GitHub Actions 自动校验（`scripts/validate.py` 与 `--check-links`）
+
+## 本地运行与校验
+- 预览：`python3 -m http.server 8000`
+- 校验：`python3 scripts/validate.py`（加 `--check-links` 巡检官方外链）

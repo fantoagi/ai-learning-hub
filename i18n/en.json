@@ -1,107 +1,76 @@
 {
   "siteName": "AI Learning Hub",
-  "siteSubtitle": "Bilingual Guides to Official Tutorials from Top Global & Chinese AI Labs",
   "nav": {
-    "path": "Learning Path",
-    "labs": "Lab Matrix",
-    "compare": "Cross-Lab Compare",
+    "path": "Topics",
+    "labs": "Labs",
+    "compare": "Compare",
     "glossary": "Glossary"
   },
-  "searchPlaceholder": "Search topics, labs, concepts... (Press /)",
-  "progressLabel": "Progress",
-  "hero": {
-    "badge": "For Everyone · 10 First-Tier AI Labs",
-    "title": "Master AI Fundamentals Directly from First-Tier Lab Documentation",
-    "desc": "Curated official guides and engineering practices from OpenAI, Anthropic, Google, Meta, DeepSeek, Alibaba, ByteDance, Tencent, Kimi, and Zhipu AI — distilled into accessible, full bilingual deep dives with direct source links.",
-    "statLabs": "Top AI Labs",
-    "statGuides": "Bilingual Guides",
-    "statModules": "Core Modules",
-    "statTerms": "Plain Terms"
+  "searchPlaceholder": "Search topics, labs, keywords...",
+  "quickTracks": {
+    "all": "All"
   },
   "filters": {
     "allRegions": "All Regions",
-    "intl": "Global Labs (4)",
-    "cn": "China Labs (6)",
+    "intl": "Global (4)",
+    "cn": "China (6)",
     "allModules": "All Modules",
     "allLevels": "All Levels",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "practical": "Practical",
     "reset": "Reset",
-    "resultCount": "Showing {n} bilingual guides",
-    "noResults": "No matching guides found. Try clearing filters or changing keywords."
+    "resultCount": "{n} guides",
+    "noResults": "No matching items"
   },
   "card": {
-    "readGuide": "Read Guide",
-    "completed": "Completed",
-    "markComplete": "Mark Done",
-    "minRead": "{n} min read",
-    "officialSource": "Official Doc",
-    "verified": "Verified {d}"
+    "readGuide": "Read",
+    "completed": "Read",
+    "markComplete": "Mark Read",
+    "minRead": "{n} min"
   },
   "labs": {
-    "title": "First-Tier AI Lab Matrix",
-    "subtitle": "Browse official tutorials and signature practices by lab across 4 global and 6 Chinese leading AI teams.",
+    "title": "AI Labs",
     "guidesCount": "{n} guides",
     "officialPortal": "Official Docs",
     "regionIntl": "Global",
     "regionCn": "China"
   },
   "compare": {
-    "title": "Cross-Lab Best Practices Comparison",
-    "subtitle": "See where top AI labs agree — and where their official guidance differs — on the same core AI challenges.",
-    "sourceLink": "Official Source"
+    "title": "Cross-Lab Comparison",
+    "consensus": "Consensus: ",
+    "sourceLink": "Source"
   },
   "glossary": {
-    "title": "Plain-Language AI Glossary",
-    "subtitle": "Understand core AI terminology without the jargon: bilingual terms, clear explanations, and everyday analogies.",
-    "searchPlaceholder": "Filter terms, e.g., Token, RAG, Agent, Caching...",
-    "analogyLabel": "Everyday Analogy"
+    "title": "Glossary",
+    "searchPlaceholder": "Filter terms...",
+    "analogyLabel": "Analogy"
   },
   "article": {
-    "backToList": "Back to Learning Path",
-    "officialLinks": "Official Primary Sources",
-    "primaryDoc": "Primary Official Guide",
-    "relatedDoc": "Related Official Guide",
+    "backToList": "Back",
+    "tocTitle": "Contents",
+    "officialLinks": "Official Sources",
+    "primaryDoc": "Primary",
+    "relatedDoc": "Related",
     "prevGuide": "Previous",
     "nextGuide": "Next",
-    "markDone": "Mark as Completed",
-    "markedDone": "Completed",
-    "switchLangTip": "Switch to 中文精读",
-    "tocTitle": "On This Page",
-    "verifiedAt": "Official links verified: {d}",
-    "glossaryTip": "Tip: Click any dotted-underlined AI term in the text for a plain-language definition.",
-    "promptTitle": "Put It to Work: Bad vs. Good Prompt",
-    "badLabel": "Vague Prompt (Inconsistent)",
-    "goodLabel": "Structured Prompt (Ready to Copy)",
-    "copyPrompt": "Copy Good Prompt",
-    "copied": "Copied to clipboard",
+    "markDone": "Mark Read",
+    "markedDone": "Read",
+    "switchLangTip": "中文",
     "copyCode": "Copy",
-    "quizTitle": "Quick Knowledge Check",
-    "quizScore": "Score: {score}/{total}",
-    "quizCorrect": "Spot on!",
-    "quizWrong": "Not quite — here is why:",
-    "glossaryModalTitle": "Glossary Lookup",
+    "copied": "Copied",
     "close": "Close"
-  },
-  "footer": {
-    "note": "AI Learning Hub · Curated from official public documentation of 10 leading AI labs. Follow source links inside each guide for the latest official updates.",
-    "resetProgress": "Reset Progress"
-  },
-  "toast": {
-    "progressSaved": "Marked as completed",
-    "progressRemoved": "Removed completion mark",
-    "progressReset": "Learning progress cleared"
-  },
-  "quickPaths": {
-    "title": "Quick-Start Tracks by Goal",
-    "subtitle": "Not sure where to start? Pick a curated sequence tailored to your goal:",
-    "activeBanner": "Viewing curated track:",
-    "exitTrack": "Show All 13 Guides",
-    "guidesUnit": "guides"
   },
   "theme": {
     "dark": "Dark",
     "light": "Light"
+  },
+  "footer": {
+    "resetProgress": "Reset Read"
+  },
+  "toast": {
+    "progressSaved": "Marked as read",
+    "progressRemoved": "Unmarked",
+    "progressReset": "Progress cleared"
   }
 }

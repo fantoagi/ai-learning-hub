@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '0 2 * * 1' # Weekly Monday 02:00 UTC link & content audit
+    - cron: '0 2 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -15,15 +15,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Validate schema, bilingual parity & metadata
+      - name: Validate schema & bilingual content
         run: python3 scripts/validate.py
-
-      - name: Audit official links (scheduled or manual run)
+      - name: Check official links (scheduled or manual)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/validate.py --check-links

@@ -1,107 +1,76 @@
 {
   "siteName": "AI学习站",
-  "siteSubtitle": "国内外一线 AI Lab 官方原典双语精读",
   "nav": {
     "path": "学习路径",
     "labs": "Lab 矩阵",
     "compare": "横向对比",
     "glossary": "术语词典"
   },
-  "searchPlaceholder": "搜索主题、厂商、概念... (按 / 聚焦)",
-  "progressLabel": "学习进度",
-  "hero": {
-    "badge": "面向泛人群 · 10 家一线 AI Lab 官方原典",
-    "title": "系统掌握 AI 基础知识，直接读懂一线实验室的官方实践",
-    "desc": "精选 OpenAI、Anthropic、Google、Meta 与 DeepSeek、阿里、字节跳动、腾讯、Kimi、智谱的官方教程与工程指南，用通俗语言拆解核心原理，提供全量中英双语精读与原文直达。",
-    "statLabs": "覆盖一线 Lab",
-    "statGuides": "双语精读指南",
-    "statModules": "核心知识模块",
-    "statTerms": "通俗术语词条"
+  "searchPlaceholder": "搜索主题、厂商、关键词...",
+  "quickTracks": {
+    "all": "全部"
   },
   "filters": {
     "allRegions": "全部地区",
-    "intl": "海外 Lab (4)",
-    "cn": "中国 Lab (6)",
+    "intl": "海外 (4)",
+    "cn": "中国 (6)",
     "allModules": "全部模块",
     "allLevels": "全部难度",
-    "beginner": "入门通识",
-    "intermediate": "进阶理解",
-    "practical": "实战架构",
-    "reset": "重置筛选",
-    "resultCount": "共找到 {n} 篇双语精读",
-    "noResults": "没有找到匹配的指南，试试更换关键词或重置筛选。"
+    "beginner": "入门",
+    "intermediate": "进阶",
+    "practical": "实战",
+    "reset": "重置",
+    "resultCount": "{n} 篇",
+    "noResults": "无匹配内容"
   },
   "card": {
-    "readGuide": "开始精读",
-    "completed": "已学完",
-    "markComplete": "标记已学",
-    "minRead": "约 {n} 分钟",
-    "officialSource": "官方原典",
-    "verified": "核验于 {d}"
+    "readGuide": "阅读",
+    "completed": "已读",
+    "markComplete": "标记已读",
+    "minRead": "{n} min"
   },
   "labs": {
-    "title": "一线 AI Lab 官方原典矩阵",
-    "subtitle": "按实验室维度浏览官方核心文档与特色能力，覆盖 4 家海外与 6 家中国一线团队。",
-    "guidesCount": "{n} 篇精读",
-    "officialPortal": "官方文档入口",
+    "title": "Lab 矩阵",
+    "guidesCount": "{n} 篇",
+    "officialPortal": "官方文档",
     "regionIntl": "海外",
     "regionCn": "中国"
   },
   "compare": {
-    "title": "跨 Lab 官方实践横向对比",
-    "subtitle": "面对同一个 AI 核心问题，看看不同一线实验室的官方指南给出了哪些共识与差异。",
-    "sourceLink": "查看官方出处"
+    "title": "跨 Lab 实践对比",
+    "consensus": "共识：",
+    "sourceLink": "官方原文"
   },
   "glossary": {
-    "title": "AI 通用术语词典",
-    "subtitle": "零门槛理解 AI 高频词：每个词条都附带英文原词、大白话解释与生活类比。",
-    "searchPlaceholder": "筛选术语，例如 Token、RAG、Agent、缓存...",
-    "analogyLabel": "生活类比"
+    "title": "术语词典",
+    "searchPlaceholder": "筛选术语...",
+    "analogyLabel": "类比"
   },
   "article": {
-    "backToList": "返回学习路径",
-    "officialLinks": "官方原典直达",
-    "primaryDoc": "主参考官方文档",
-    "relatedDoc": "延伸官方文档",
+    "backToList": "返回列表",
+    "tocTitle": "目录",
+    "officialLinks": "官方原典",
+    "primaryDoc": "主文档",
+    "relatedDoc": "延伸文档",
     "prevGuide": "上一篇",
     "nextGuide": "下一篇",
-    "markDone": "标记为已学完",
-    "markedDone": "已完成本篇学习",
-    "switchLangTip": "切换至 English 精读",
-    "tocTitle": "本篇目录",
-    "verifiedAt": "官方链接核验日期：{d}",
-    "glossaryTip": "提示：点击正文中带虚线下划线的术语，可随时查看大白话释义。",
-    "promptTitle": "学完即用：Prompt 实战对比",
-    "badLabel": "常见模糊写法（易跑偏）",
-    "goodLabel": "推荐清晰写法（可直接复用）",
-    "copyPrompt": "复制推荐 Prompt",
-    "copied": "已复制到剪贴板",
-    "copyCode": "复制代码",
-    "quizTitle": "2 分钟随堂自测",
-    "quizScore": "当前得分：{score}/{total}",
-    "quizCorrect": "回答正确！",
-    "quizWrong": "再想想，参考解析：",
-    "glossaryModalTitle": "术语速查",
+    "markDone": "标记已读",
+    "markedDone": "已读",
+    "switchLangTip": "English",
+    "copyCode": "复制",
+    "copied": "已复制",
     "close": "关闭"
-  },
-  "footer": {
-    "note": "AI学习站 · 所有精读内容均基于各 AI Lab 公开官方文档整理，点击每篇内的原文链接即可直达官方最新文档。",
-    "resetProgress": "重置学习进度"
-  },
-  "toast": {
-    "progressSaved": "已记录学习进度",
-    "progressRemoved": "已取消完成标记",
-    "progressReset": "已清空所有学习进度"
-  },
-  "quickPaths": {
-    "title": "按目标快速开始",
-    "subtitle": "不知道从哪篇读起？按你的使用场景选一条精选路线：",
-    "activeBanner": "当前正在浏览精选路线：",
-    "exitTrack": "查看全部 13 篇",
-    "guidesUnit": "篇"
   },
   "theme": {
     "dark": "深色",
     "light": "浅色"
+  },
+  "footer": {
+    "resetProgress": "重置已读"
+  },
+  "toast": {
+    "progressSaved": "已标记为已读",
+    "progressRemoved": "已取消标记",
+    "progressReset": "已重置进度"
   }
 }

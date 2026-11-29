@@ -50,10 +50,6 @@ def main():
                 errors.append(f"Unknown moduleId {g['moduleId']} in {gid}")
             if not g.get("verifiedAt"):
                 errors.append(f"Missing verifiedAt date in {gid}")
-            if not g.get("promptExample"):
-                errors.append(f"Missing promptExample in {gid}")
-            if len(g.get("quiz", [])) < 2:
-                errors.append(f"Expected >=2 quiz items in {gid}")
             if not g.get("sources"):
                 errors.append(f"No official sources for {gid}")
             for s in g.get("sources", []):
@@ -79,7 +75,7 @@ def main():
                 if e.code == 404:
                     dead.append((u, 404))
             except Exception:
-                pass  # Ignore transient network timeouts/bot blocks in CI
+                pass
         if dead:
             for u, code in dead:
                 errors.append(f"Dead link ({code}): {u}")
@@ -92,8 +88,7 @@ def main():
 
     print(
         f"VALIDATION PASSED: {len(catalog['labs'])} labs, {len(catalog['modules'])} modules, "
-        f"{len(catalog['guides'])} bilingual guides (ZH+EN + Prompt + Quiz), "
-        f"{len(catalog.get('quickPaths', []))} quick paths, {len(comparisons)} comparisons, "
+        f"{len(catalog['guides'])} bilingual guides (ZH+EN), {len(comparisons)} comparisons, "
         f"{len(glossary)} glossary terms."
     )
 

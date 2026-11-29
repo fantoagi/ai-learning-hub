@@ -8,14 +8,13 @@
   const state = {
     lang: 'zh',
     theme: 'light',
-    view: 'path', // 'path' | 'labs' | 'compare' | 'glossary' | 'article'
+    view: 'path',
     activeArticleId: null,
     activeTrackId: null,
     activeCompareId: 'prompting',
     labRegionFilter: 'all',
     glossaryQuery: '',
     activeGlossaryIdx: null,
-    quizAnswers: {}, // { "guideId:qIdx": selectedOptionIndex }
     filters: {
       region: 'all',
       module: 'all',
@@ -110,21 +109,18 @@
     const box = document.getElementById('toast-container');
     if (!box) return;
     box.innerHTML =
-      '<div class="toast-enter bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">' +
-      '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
+      '<div class="toast-enter bg-slate-900 text-white text-xs px-3.5 py-2 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">' +
+      '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' +
       '<span>' + escapeHtml(msg) + '</span></div>';
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(function () {
       box.innerHTML = '';
-    }, 2200);
+    }, 1800);
   }
 
   function applyTheme() {
-    if (state.theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    if (state.theme === 'dark') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
   }
 
   function toggleTheme() {
@@ -137,7 +133,6 @@
   function highlightGlossaryTerms(htmlChunk, usedIdxSet) {
     const glossary = state.glossary || [];
     if (!glossary.length) return htmlChunk;
-    // Split by HTML tags so we only replace in plain text nodes
     const parts = htmlChunk.split(/(<[^>]+>)/g);
     for (let p = 0; p < parts.length; p++) {
       if (parts[p].startsWith('<')) continue;
@@ -150,10 +145,10 @@
           if (!kw) continue;
           const idx = txt.indexOf(kw);
           if (idx !== -1) {
-            const before = txt.slice(0, idx);
-            const match = txt.slice(idx, idx + kw.length);
-            const after = txt.slice(idx + kw.length);
-            txt = before + '<button type="button" class="glossary-chip" data-glossary-idx="' + gIdx + '">' + match + '</button>' + after;
+            txt = txt.slice(0, idx) +
+              '<button type="button" class="glossary-chip" data-glossary-idx="' + gIdx + '">' +
+              txt.slice(idx, idx + kw.length) + '</button>' +
+              txt.slice(idx + kw.length);
             usedIdxSet.add(gIdx);
             break;
           }
@@ -169,9 +164,7 @@
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    if (usedGlossary) {
-      s = highlightGlossaryTerms(s, usedGlossary);
-    }
+    if (usedGlossary) s = highlightGlossaryTerms(s, usedGlossary);
     return s;
   }
 
@@ -224,22 +217,18 @@
         continue;
       }
 
-      if (inCode) {
-        codeLines.push(raw);
-        continue;
-      }
+      if (inCode) { codeLines.push(raw); continue; }
 
-      // Markdown table block
       if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:-]+\|$/.test(lines[i + 1].trim().replace(/[^|:\-\s]/g, ''))) {
         closeLists();
         const headers = trimmed.slice(1, -1).split('|').map(function (c) { return c.trim(); });
-        i += 2; // skip separator
+        i += 2;
         const rows = [];
         while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
           rows.push(lines[i].trim().slice(1, -1).split('|').map(function (c) { return c.trim(); }));
           i++;
         }
-        i--; // compensate loop increment
+        i--;
         html.push(
           '<div class="md-table-wrap"><table><thead><tr>' +
             headers.map(function (h) { return '<th>' + renderInlineMd(h, null) + '</th>'; }).join('') +
@@ -252,10 +241,7 @@
         continue;
       }
 
-      if (!trimmed) {
-        closeLists();
-        continue;
-      }
+      if (!trimmed) { closeLists(); continue; }
       if (trimmed.startsWith('## ')) {
         closeLists();
         const headingText = trimmed.slice(3).trim();
@@ -317,19 +303,15 @@
   function getLabById(id) {
     return (state.catalog.labs || []).find(function (l) { return l.id === id; }) || null;
   }
-
   function getModuleById(id) {
     return (state.catalog.modules || []).find(function (m) { return m.id === id; }) || null;
   }
-
   function getGuideById(id) {
     return (state.catalog.guides || []).find(function (g) { return g.id === id; }) || null;
   }
-
   function getTrackById(id) {
     return (state.catalog.quickPaths || []).find(function (p) { return p.id === id; }) || null;
   }
-
   function isCompleted(id) {
     return state.completedIds.indexOf(id) !== -1;
   }
@@ -370,9 +352,7 @@
     const hash = (window.location.hash || '').replace(/^#\/?/, '');
     if (!hash) return;
     const parts = hash.split('/');
-    if (parts[0] === 'zh' || parts[0] === 'en') {
-      state.lang = parts[0];
-    }
+    if (parts[0] === 'zh' || parts[0] === 'en') state.lang = parts[0];
     if (parts[1] === 'article' && parts[2] && getGuideById(parts[2])) {
       state.view = 'article';
       state.activeArticleId = parts[2];
@@ -389,11 +369,8 @@
     document.title = t('siteName') + ' · ' + (nextLang === 'zh' ? 'AI Learning Hub' : 'AI学习站');
     safeSetStorage(STORAGE_LANG, nextLang);
     syncHash();
-    if (state.view === 'article' && state.activeArticleId) {
-      openArticle(state.activeArticleId, false);
-    } else {
-      render();
-    }
+    if (state.view === 'article' && state.activeArticleId) openArticle(state.activeArticleId, false);
+    else render();
   }
 
   async function openArticle(id, scrollTop) {
@@ -402,13 +379,9 @@
     state.view = 'article';
     state.activeArticleId = id;
     syncHash();
-    try {
-      await loadArticleMarkdown(state.lang, id);
-    } catch (_) {}
+    try { await loadArticleMarkdown(state.lang, id); } catch (_) {}
     render();
-    if (scrollTop !== false) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    if (scrollTop !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function getFilteredGuides() {
@@ -439,14 +412,12 @@
       intermediate: 'bg-blue-50 text-blue-700 border-blue-200',
       practical: 'bg-amber-50 text-amber-800 border-amber-200'
     };
-    const cls = styles[level] || styles.beginner;
-    return '<span class="text-xs font-medium px-2 py-0.5 rounded-full border ' + cls + '">' + escapeHtml(t('filters.' + level)) + '</span>';
+    return '<span class="text-xs font-medium px-2 py-0.5 rounded-full border ' + (styles[level] || styles.beginner) + '">' + escapeHtml(t('filters.' + level)) + '</span>';
   }
 
   function renderNavbar() {
     const total = (state.catalog.guides || []).length;
     const done = state.completedIds.length;
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
     const tabs = [
       { id: 'path', label: t('nav.path') },
@@ -466,26 +437,19 @@
 
     return (
       '<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">' +
-        '<div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">' +
-          '<div class="flex items-center gap-3">' +
-            '<button type="button" data-nav="path" class="flex items-center gap-2.5 text-left group">' +
-              '<span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition">AI</span>' +
-              '<div>' +
-                '<div class="text-base font-bold text-slate-900 leading-tight">' + escapeHtml(t('siteName')) + '</div>' +
-                '<div class="text-xs text-slate-500 hidden sm:block">' + escapeHtml(t('siteSubtitle')) + '</div>' +
-              '</div>' +
-            '</button>' +
-          '</div>' +
+        '<div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">' +
+          '<button type="button" data-nav="path" class="flex items-center gap-2 text-left group">' +
+            '<span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition">AI</span>' +
+            '<span class="text-base font-bold text-slate-900 tracking-tight">' + escapeHtml(t('siteName')) + '</span>' +
+          '</button>' +
 
           '<nav class="flex items-center gap-1 overflow-x-auto" aria-label="Primary">' + navHtml + '</nav>' +
 
           '<div class="flex items-center gap-2">' +
-            '<div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">' +
-              '<span>' + escapeHtml(t('progressLabel')) + '</span>' +
-              '<span class="font-semibold text-slate-900">' + done + '/' + total + '</span>' +
-              '<span class="text-emerald-600 font-semibold">(' + pct + '%)</span>' +
-            '</div>' +
-            '<button type="button" id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 transition" title="Toggle Dark Mode">' +
+            '<span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600">' +
+              done + '/' + total +
+            '</span>' +
+            '<button type="button" id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 transition">' +
               (state.theme === 'dark' ? '☀️ ' + escapeHtml(t('theme.light')) : '🌙 ' + escapeHtml(t('theme.dark'))) +
             '</button>' +
             '<div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">' +
@@ -511,7 +475,7 @@
       '<article class="guide-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">' +
         '<div>' +
           '<div class="flex items-center justify-between gap-2 mb-3">' +
-            '<span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' +
+            '<span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background-color:' + (lab ? lab.color : '#334155') + '">' +
               escapeHtml(lab ? loc(lab.name) : g.labId) +
             '</span>' +
             '<div class="flex items-center gap-1.5">' +
@@ -525,7 +489,7 @@
           '<p class="text-sm text-slate-600 leading-relaxed mb-3">' + escapeHtml(loc(g.summary)) + '</p>' +
           '<div class="flex flex-wrap items-center gap-1.5">' +
             tags +
-            (g.verifiedAt ? '<span class="text-[11px] text-slate-400 ml-auto">' + escapeHtml(t('card.verified', { d: g.verifiedAt })) + '</span>' : '') +
+            (g.verifiedAt ? '<span class="text-[11px] text-slate-400 ml-auto">' + escapeHtml(g.verifiedAt) + '</span>' : '') +
           '</div>' +
         '</div>' +
         '<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">' +
@@ -546,27 +510,23 @@
   function renderPathView() {
     const guides = getFilteredGuides();
     const total = (state.catalog.guides || []).length;
-    const done = state.completedIds.length;
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     const activeTrack = state.activeTrackId ? getTrackById(state.activeTrackId) : null;
 
-    const quickPathCards = (state.catalog.quickPaths || []).map(function (tp) {
-      const isCur = state.activeTrackId === tp.id;
-      const doneInTrack = tp.guideIds.filter(function (id) { return isCompleted(id); }).length;
-      return (
-        '<button type="button" data-select-track="' + tp.id + '" class="text-left rounded-2xl border p-4 transition ' +
-          (isCur ? 'bg-blue-50 border-blue-400 ring-2 ring-blue-500/20' : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm') + '">' +
-          '<div class="flex items-center justify-between gap-2 mb-1.5">' +
-            '<span class="inline-flex items-center gap-2 text-sm font-bold text-slate-900">' +
-              '<span class="w-2.5 h-2.5 rounded-full" style="background-color:' + tp.color + '"></span>' +
-              escapeHtml(loc(tp.title)) +
-            '</span>' +
-            '<span class="text-xs font-medium text-slate-500">' + doneInTrack + '/' + tp.guideIds.length + ' ' + escapeHtml(t('quickPaths.guidesUnit')) + '</span>' +
-          '</div>' +
-          '<p class="text-xs text-slate-600 leading-relaxed">' + escapeHtml(loc(tp.desc)) + '</p>' +
-        '</button>'
-      );
-    }).join('');
+    const trackPills =
+      '<button type="button" data-select-track="" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ' +
+        (!state.activeTrackId ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">' +
+        escapeHtml(t('quickTracks.all')) + ' (' + total + ')' +
+      '</button>' +
+      (state.catalog.quickPaths || []).map(function (tp) {
+        const isCur = state.activeTrackId === tp.id;
+        return (
+          '<button type="button" data-select-track="' + tp.id + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ' +
+            (isCur ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') + '">' +
+            '<span class="w-2 h-2 rounded-full" style="background-color:' + tp.color + '"></span>' +
+            escapeHtml(loc(tp.title)) + ' (' + tp.guideIds.length + ')' +
+          '</button>'
+        );
+      }).join('');
 
     const moduleOptions = '<option value="all">' + escapeHtml(t('filters.allModules')) + '</option>' +
       (state.catalog.modules || []).map(function (m) {
@@ -578,29 +538,16 @@
       const ordered = activeTrack.guideIds
         .map(function (id) { return guides.find(function (g) { return g.id === id; }); })
         .filter(Boolean);
-      bodyHtml =
-        '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">' +
-          '<div class="text-sm text-blue-950">' +
-            '<span class="font-medium">' + escapeHtml(t('quickPaths.activeBanner')) + '</span> ' +
-            '<strong class="font-bold">' + escapeHtml(loc(activeTrack.title)) + '</strong>' +
-          '</div>' +
-          '<button type="button" id="exit-track" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-100">' +
-            escapeHtml(t('quickPaths.exitTrack')) +
-          '</button>' +
-        '</div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">' + ordered.map(renderGuideCard).join('') + '</div>';
+      bodyHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">' + ordered.map(renderGuideCard).join('') + '</div>';
     } else {
       bodyHtml = (state.catalog.modules || []).map(function (mod) {
         const modGuides = guides.filter(function (g) { return g.moduleId === mod.id; });
         if (modGuides.length === 0) return '';
         return (
-          '<section class="mb-10">' +
-            '<div class="flex items-start gap-3 mb-4">' +
-              '<span class="w-1.5 h-7 rounded-full mt-0.5 shrink-0" style="background-color:' + mod.color + '"></span>' +
-              '<div>' +
-                '<h2 class="text-lg sm:text-xl font-bold text-slate-900">' + escapeHtml(loc(mod.title)) + '</h2>' +
-                '<p class="text-sm text-slate-600 mt-0.5">' + escapeHtml(loc(mod.desc)) + '</p>' +
-              '</div>' +
+          '<section class="mb-9">' +
+            '<div class="flex items-center gap-2.5 mb-3.5">' +
+              '<span class="w-1.5 h-5 rounded-full shrink-0" style="background-color:' + mod.color + '"></span>' +
+              '<h2 class="text-base sm:text-lg font-bold text-slate-900">' + escapeHtml(loc(mod.title)) + '</h2>' +
             '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' + modGuides.map(renderGuideCard).join('') + '</div>' +
           '</section>'
@@ -609,52 +556,11 @@
     }
 
     return (
-      '<section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-sm">' +
-        '<div class="max-w-3xl">' +
-          '<span class="inline-block text-xs font-semibold tracking-wide uppercase px-3 py-1 rounded-full bg-white/10 text-blue-200 border border-white/15 mb-4">' +
-            escapeHtml(t('hero.badge')) +
-          '</span>' +
-          '<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-3">' + escapeHtml(t('hero.title')) + '</h1>' +
-          '<p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">' + escapeHtml(t('hero.desc')) + '</p>' +
-        '</div>' +
-        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">' +
-          '<div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">' +
-            '<div class="text-2xl font-bold">' + (state.catalog.labs || []).length + '</div>' +
-            '<div class="text-xs text-slate-300 mt-0.5">' + escapeHtml(t('hero.statLabs')) + '</div>' +
-          '</div>' +
-          '<div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">' +
-            '<div class="text-2xl font-bold">' + total + '</div>' +
-            '<div class="text-xs text-slate-300 mt-0.5">' + escapeHtml(t('hero.statGuides')) + '</div>' +
-          '</div>' +
-          '<div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">' +
-            '<div class="text-2xl font-bold">' + (state.catalog.modules || []).length + '</div>' +
-            '<div class="text-xs text-slate-300 mt-0.5">' + escapeHtml(t('hero.statModules')) + '</div>' +
-          '</div>' +
-          '<div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">' +
-            '<div class="text-2xl font-bold">' + (state.glossary || []).length + '</div>' +
-            '<div class="text-xs text-slate-300 mt-0.5">' + escapeHtml(t('hero.statTerms')) + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="bg-white/10 rounded-xl p-3 flex items-center gap-3">' +
-          '<span class="text-xs font-medium text-blue-100 whitespace-nowrap">' + escapeHtml(t('progressLabel')) + ': ' + done + '/' + total + '</span>' +
-          '<div class="flex-1 h-2 bg-white/15 rounded-full overflow-hidden">' +
-            '<div class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width:' + pct + '%"></div>' +
-          '</div>' +
-          '<span class="text-xs font-bold text-emerald-300">' + pct + '%</span>' +
-        '</div>' +
-      '</section>' +
+      '<section class="mb-5 flex flex-wrap items-center gap-2">' + trackPills + '</section>' +
 
-      '<section class="mb-6">' +
-        '<div class="mb-3">' +
-          '<h2 class="text-base font-bold text-slate-900">' + escapeHtml(t('quickPaths.title')) + '</h2>' +
-          '<p class="text-xs text-slate-500 mt-0.5">' + escapeHtml(t('quickPaths.subtitle')) + '</p>' +
-        '</div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' + quickPathCards + '</div>' +
-      '</section>' +
-
-      '<section class="bg-white rounded-2xl border border-slate-200 p-4 mb-8 shadow-sm">' +
-        '<div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">' +
-          '<div class="md:col-span-5 relative">' +
+      '<section class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-7 shadow-sm">' +
+        '<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">' +
+          '<div class="md:col-span-5">' +
             '<input id="global-search" type="search" value="' + escapeHtml(state.filters.query) + '" placeholder="' + escapeHtml(t('searchPlaceholder')) + '" ' +
               'class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />' +
           '</div>' +
@@ -668,7 +574,7 @@
           '<div class="md:col-span-3">' +
             '<select id="filter-module" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500">' + moduleOptions + '</select>' +
           '</div>' +
-          '<div class="md:col-span-2">' +
+          '<div class="md:col-span-2 flex items-center gap-2">' +
             '<select id="filter-level" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500">' +
               '<option value="all"' + (state.filters.level === 'all' ? ' selected' : '') + '>' + escapeHtml(t('filters.allLevels')) + '</option>' +
               '<option value="beginner"' + (state.filters.level === 'beginner' ? ' selected' : '') + '>' + escapeHtml(t('filters.beginner')) + '</option>' +
@@ -677,7 +583,7 @@
             '</select>' +
           '</div>' +
         '</div>' +
-        '<div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500">' +
+        '<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100 text-xs text-slate-500">' +
           '<span>' + escapeHtml(t('filters.resultCount', { n: guides.length })) + '</span>' +
           '<button type="button" id="reset-filters" class="text-blue-600 hover:underline font-medium">' + escapeHtml(t('filters.reset')) + '</button>' +
         '</div>' +
@@ -685,7 +591,7 @@
 
       (guides.length > 0
         ? bodyHtml
-        : '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">' + escapeHtml(t('filters.noResults')) + '</div>')
+        : '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">' + escapeHtml(t('filters.noResults')) + '</div>')
     );
   }
 
@@ -701,7 +607,7 @@
     ].map(function (b) {
       const active = state.labRegionFilter === b.id;
       return (
-        '<button type="button" data-lab-region="' + b.id + '" class="px-3.5 py-1.5 rounded-xl text-sm font-medium border transition ' +
+        '<button type="button" data-lab-region="' + b.id + '" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' +
         (active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') +
         '">' + escapeHtml(b.label) + '</button>'
       );
@@ -730,8 +636,7 @@
                 escapeHtml(lab.region === 'intl' ? t('labs.regionIntl') : t('labs.regionCn')) +
               '</span>' +
             '</div>' +
-            '<p class="text-sm font-medium text-slate-700 mb-1.5">' + escapeHtml(loc(lab.tagline)) + '</p>' +
-            '<p class="text-xs text-slate-500 leading-relaxed mb-4">' + escapeHtml(loc(lab.focus)) + '</p>' +
+            '<p class="text-xs text-slate-500 leading-relaxed mb-3.5">' + escapeHtml(loc(lab.focus)) + '</p>' +
             '<div class="space-y-1.5">' + guideButtons + '</div>' +
           '</div>' +
           '<div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">' +
@@ -745,11 +650,8 @@
     }).join('');
 
     return (
-      '<div class="mb-6 flex flex-wrap items-end justify-between gap-4">' +
-        '<div>' +
-          '<h1 class="text-2xl font-bold text-slate-900">' + escapeHtml(t('labs.title')) + '</h1>' +
-          '<p class="text-sm text-slate-600 mt-1">' + escapeHtml(t('labs.subtitle')) + '</p>' +
-        '</div>' +
+      '<div class="mb-5 flex flex-wrap items-center justify-between gap-3">' +
+        '<h1 class="text-xl font-bold text-slate-900">' + escapeHtml(t('labs.title')) + '</h1>' +
         '<div class="flex items-center gap-2">' + filterButtons + '</div>' +
       '</div>' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cards + '</div>'
@@ -761,7 +663,7 @@
     const tabs = state.comparisons.map(function (c) {
       const isCur = active && c.id === active.id;
       return (
-        '<button type="button" data-compare-tab="' + c.id + '" class="px-3.5 py-2 rounded-xl text-sm font-medium border transition text-left ' +
+        '<button type="button" data-compare-tab="' + c.id + '" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition text-left ' +
         (isCur ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50') +
         '">' + escapeHtml(loc(c.title)) + '</button>'
       );
@@ -772,7 +674,7 @@
       return (
         '<div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 shadow-sm">' +
           '<div>' +
-            '<div class="flex items-center gap-2 mb-3">' +
+            '<div class="flex items-center gap-2 mb-2.5">' +
               '<span class="w-2.5 h-2.5 rounded-full" style="background-color:' + (lab ? lab.color : '#334155') + '"></span>' +
               '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(lab ? loc(lab.name) : item.labId) + '</h3>' +
             '</div>' +
@@ -788,14 +690,11 @@
     }).join('') : '';
 
     return (
-      '<div class="mb-6">' +
-        '<h1 class="text-2xl font-bold text-slate-900">' + escapeHtml(t('compare.title')) + '</h1>' +
-        '<p class="text-sm text-slate-600 mt-1">' + escapeHtml(t('compare.subtitle')) + '</p>' +
-      '</div>' +
-      '<div class="flex flex-wrap gap-2 mb-6">' + tabs + '</div>' +
+      '<h1 class="text-xl font-bold text-slate-900 mb-4">' + escapeHtml(t('compare.title')) + '</h1>' +
+      '<div class="flex flex-wrap gap-2 mb-5">' + tabs + '</div>' +
       (active
-        ? '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 mb-6 text-sm text-blue-950 leading-relaxed">' +
-            '<strong class="font-bold">' + (state.lang === 'zh' ? '跨 Lab 核心共识：' : 'Cross-Lab Consensus: ') + '</strong>' +
+        ? '<div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-5 text-sm text-blue-950 leading-relaxed">' +
+            '<strong class="font-bold">' + escapeHtml(t('compare.consensus')) + '</strong>' +
             escapeHtml(loc(active.consensus)) +
           '</div>' +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cards + '</div>'
@@ -827,13 +726,10 @@
     }).join('');
 
     return (
-      '<div class="mb-6 flex flex-wrap items-end justify-between gap-4">' +
-        '<div>' +
-          '<h1 class="text-2xl font-bold text-slate-900">' + escapeHtml(t('glossary.title')) + '</h1>' +
-          '<p class="text-sm text-slate-600 mt-1">' + escapeHtml(t('glossary.subtitle')) + '</p>' +
-        '</div>' +
+      '<div class="mb-5 flex flex-wrap items-center justify-between gap-3">' +
+        '<h1 class="text-xl font-bold text-slate-900">' + escapeHtml(t('glossary.title')) + '</h1>' +
         '<input id="glossary-search" type="search" value="' + escapeHtml(state.glossaryQuery) + '" placeholder="' + escapeHtml(t('glossary.searchPlaceholder')) + '" ' +
-          'class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />' +
+          'class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500" />' +
       '</div>' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cards + '</div>'
     );
@@ -853,83 +749,11 @@
     const next = idx >= 0 && idx < guides.length - 1 ? guides[idx + 1] : null;
 
     const tocHtml = parsed.toc.length > 0
-      ? '<div class="mb-6 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">' +
-          '<div class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">' + escapeHtml(t('article.tocTitle')) + '</div>' +
-          '<div class="flex flex-wrap gap-2">' +
-            parsed.toc.map(function (h) {
-              return '<button type="button" data-scroll-to="' + h.id + '" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition">' + escapeHtml(h.text) + '</button>';
-            }).join('') +
-          '</div>' +
-        '</div>'
-      : '';
-
-    const promptHtml = guide.promptExample
-      ? '<div class="mt-8 pt-6 border-t border-slate-200">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
-            '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(t('article.promptTitle')) + '</h3>' +
-            '<button type="button" id="copy-good-prompt" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">' +
-              escapeHtml(t('article.copyPrompt')) +
-            '</button>' +
-          '</div>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
-            '<div class="rounded-2xl border border-rose-200 bg-rose-50 p-4">' +
-              '<div class="text-xs font-bold text-rose-700 mb-2">✗ ' + escapeHtml(t('article.badLabel')) + '</div>' +
-              '<pre class="whitespace-pre-wrap text-xs text-rose-900 font-sans leading-relaxed m-0">' + escapeHtml(loc(guide.promptExample.bad)) + '</pre>' +
-            '</div>' +
-            '<div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">' +
-              '<div class="text-xs font-bold text-emerald-700 mb-2">✓ ' + escapeHtml(t('article.goodLabel')) + '</div>' +
-              '<pre id="good-prompt-text" class="whitespace-pre-wrap text-xs text-emerald-900 font-sans leading-relaxed m-0">' + escapeHtml(loc(guide.promptExample.good)) + '</pre>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      : '';
-
-    const quizList = guide.quiz || [];
-    let quizScore = 0;
-    let quizAnswered = 0;
-    quizList.forEach(function (q, qi) {
-      const sel = state.quizAnswers[guide.id + ':' + qi];
-      if (typeof sel === 'number') {
-        quizAnswered++;
-        if (sel === q.answer) quizScore++;
-      }
-    });
-
-    const quizHtml = quizList.length > 0
-      ? '<div class="mt-8 pt-6 border-t border-slate-200">' +
-          '<div class="flex items-center justify-between gap-2 mb-4">' +
-            '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(t('article.quizTitle')) + '</h3>' +
-            (quizAnswered > 0 ? '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">' + escapeHtml(t('article.quizScore', { score: quizScore, total: quizList.length })) + '</span>' : '') +
-          '</div>' +
-          '<div class="space-y-4">' +
-            quizList.map(function (q, qi) {
-              const sel = state.quizAnswers[guide.id + ':' + qi];
-              const opts = (q.options[state.lang] || q.options.zh || []).map(function (opt, oi) {
-                let cls = 'bg-white border-slate-200 text-slate-700 hover:border-blue-400';
-                if (typeof sel === 'number') {
-                  if (oi === q.answer) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
-                  else if (oi === sel) cls = 'bg-rose-50 border-rose-400 text-rose-900';
-                }
-                return (
-                  '<button type="button" data-quiz-q="' + qi + '" data-quiz-opt="' + oi + '" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ' + cls + '">' +
-                    String.fromCharCode(65 + oi) + '. ' + escapeHtml(opt) +
-                  '</button>'
-                );
-              }).join('');
-              const feedback = typeof sel === 'number'
-                ? '<div class="mt-2.5 text-xs px-3 py-2 rounded-xl ' + (sel === q.answer ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50/70 text-amber-950') + '">' +
-                    '<strong>' + escapeHtml(sel === q.answer ? t('article.quizCorrect') : t('article.quizWrong')) + '</strong> ' + escapeHtml(loc(q.exp)) +
-                  '</div>'
-                : '';
-              return (
-                '<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">' +
-                  '<div class="text-sm font-semibold text-slate-900 mb-3">' + (qi + 1) + '. ' + escapeHtml(loc(q.q)) + '</div>' +
-                  '<div class="space-y-2">' + opts + '</div>' +
-                  feedback +
-                '</div>'
-              );
-            }).join('') +
-          '</div>' +
+      ? '<div class="mb-6 flex flex-wrap items-center gap-2">' +
+          '<span class="text-xs font-semibold text-slate-400 mr-1">' + escapeHtml(t('article.tocTitle')) + '</span>' +
+          parsed.toc.map(function (h) {
+            return '<button type="button" data-scroll-to="' + h.id + '" class="text-xs px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition">' + escapeHtml(h.text) + '</button>';
+          }).join('') +
         '</div>'
       : '';
 
@@ -948,7 +772,7 @@
 
     return (
       '<div class="max-w-3xl mx-auto">' +
-        '<div class="flex flex-wrap items-center justify-between gap-2 mb-5">' +
+        '<div class="flex items-center justify-between gap-2 mb-4">' +
           '<button type="button" data-nav="path" class="text-sm font-medium text-slate-600 hover:text-slate-900">← ' + escapeHtml(t('article.backToList')) + '</button>' +
           '<button type="button" data-lang="' + (state.lang === 'zh' ? 'en' : 'zh') + '" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">' +
             escapeHtml(t('article.switchLangTip')) +
@@ -963,26 +787,20 @@
             (mod ? '<span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">' + escapeHtml(loc(mod.title)) + '</span>' : '') +
             levelBadge(guide.level) +
             '<span class="text-xs text-slate-400">' + escapeHtml(t('card.minRead', { n: guide.readMinutes })) + '</span>' +
+            (guide.verifiedAt ? '<span class="text-xs text-slate-400 ml-auto">' + escapeHtml(guide.verifiedAt) + '</span>' : '') +
           '</div>' +
           '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">' + escapeHtml(loc(guide.title)) + '</h1>' +
-          '<p class="text-base text-slate-600 leading-relaxed pb-4 mb-4 border-b border-slate-200">' + escapeHtml(loc(guide.summary)) + '</p>' +
-
-          '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-5">' +
-            '<span>💡 ' + escapeHtml(t('article.glossaryTip')) + '</span>' +
-            (guide.verifiedAt ? '<span class="font-medium">' + escapeHtml(t('article.verifiedAt', { d: guide.verifiedAt })) + '</span>' : '') +
-          '</div>' +
+          '<p class="text-base text-slate-600 leading-relaxed pb-5 mb-5 border-b border-slate-200">' + escapeHtml(loc(guide.summary)) + '</p>' +
 
           tocHtml +
           '<div class="prose-body">' + parsed.html + '</div>' +
-          promptHtml +
-          quizHtml +
 
           '<div class="mt-8 pt-6 border-t border-slate-200">' +
-            '<h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">' + escapeHtml(t('article.officialLinks')) + '</h3>' +
+            '<h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">' + escapeHtml(t('article.officialLinks')) + '</h3>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + sourceLinks + '</div>' +
           '</div>' +
 
-          '<div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">' +
+          '<div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">' +
             '<button type="button" data-toggle-done="' + guide.id + '" class="px-4 py-2 rounded-xl text-sm font-semibold border transition ' +
               (completed
                 ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
@@ -1010,11 +828,10 @@
     root.innerHTML =
       '<div id="glossary-backdrop" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">' +
         '<div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl">' +
-          '<div class="flex items-center justify-between gap-2 mb-3">' +
-            '<span class="text-xs font-semibold uppercase tracking-wide text-blue-600">' + escapeHtml(t('article.glossaryModalTitle')) + '</span>' +
+          '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+            '<h3 class="text-base font-bold text-slate-900">' + escapeHtml(loc(item.term)) + '</h3>' +
             '<button type="button" id="close-glossary-modal" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">' + escapeHtml(t('article.close')) + '</button>' +
           '</div>' +
-          '<h3 class="text-lg font-bold text-slate-900 mb-2">' + escapeHtml(loc(item.term)) + '</h3>' +
           '<p class="text-sm text-slate-700 leading-relaxed mb-3">' + escapeHtml(loc(item.def)) + '</p>' +
           '<div class="bg-amber-50/70 border border-amber-200/70 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed">' +
             '<span class="font-semibold">' + escapeHtml(t('glossary.analogyLabel')) + '：</span>' + escapeHtml(loc(item.analogy)) +
@@ -1043,9 +860,9 @@
   function renderFooter() {
     return (
       '<footer class="mt-auto border-t border-slate-200 bg-white/80">' +
-        '<div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">' +
-          '<p>' + escapeHtml(t('footer.note')) + '</p>' +
-          '<button type="button" id="footer-reset-progress" class="text-slate-500 hover:text-rose-600 underline">' +
+        '<div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between text-xs text-slate-400">' +
+          '<span>' + escapeHtml(t('siteName')) + '</span>' +
+          '<button type="button" id="footer-reset-progress" class="hover:text-rose-600">' +
             escapeHtml(t('footer.resetProgress')) +
           '</button>' +
         '</div>' +
@@ -1091,18 +908,10 @@
     app.querySelectorAll('[data-select-track]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const tid = btn.getAttribute('data-select-track');
-        state.activeTrackId = state.activeTrackId === tid ? null : tid;
+        state.activeTrackId = tid ? (state.activeTrackId === tid ? null : tid) : null;
         render();
       });
     });
-
-    const exitTrackBtn = document.getElementById('exit-track');
-    if (exitTrackBtn) {
-      exitTrackBtn.addEventListener('click', function () {
-        state.activeTrackId = null;
-        render();
-      });
-    }
 
     app.querySelectorAll('[data-lab-region]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1136,23 +945,6 @@
       btn.addEventListener('click', function () {
         const el = document.getElementById(btn.getAttribute('data-copy-code'));
         if (el) copyText(el.textContent || '');
-      });
-    });
-
-    const copyPromptBtn = document.getElementById('copy-good-prompt');
-    if (copyPromptBtn) {
-      copyPromptBtn.addEventListener('click', function () {
-        const el = document.getElementById('good-prompt-text');
-        if (el) copyText(el.textContent || '');
-      });
-    }
-
-    app.querySelectorAll('[data-quiz-q]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const qi = parseInt(btn.getAttribute('data-quiz-q'), 10);
-        const oi = parseInt(btn.getAttribute('data-quiz-opt'), 10);
-        state.quizAnswers[state.activeArticleId + ':' + qi] = oi;
-        render();
       });
     });
 
@@ -1212,9 +1004,7 @@
     }
 
     const resetProgBtn = document.getElementById('footer-reset-progress');
-    if (resetProgBtn) {
-      resetProgBtn.addEventListener('click', resetProgress);
-    }
+    if (resetProgBtn) resetProgBtn.addEventListener('click', resetProgress);
   }
 
   function render() {
@@ -1230,7 +1020,7 @@
 
     app.innerHTML =
       renderNavbar() +
-      '<main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">' + mainHtml + '</main>' +
+      '<main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">' + mainHtml + '</main>' +
       renderFooter();
 
     bindEvents();
