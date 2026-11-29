@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""CI & local validator for AI学习站 (AI Learning Hub)."""
+import json
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+errors = []
+
+def check_json(rel):
+    p = BASE / rel
+    if not p.exists():
+        errors.append(f"Missing file: {rel}")
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:
+        errors.append(f"Invalid JSON in {rel}: {e}")
+        return None
+
+zh = check_json("i18n/zh.json")
+en = check_json("i18n/en.json")
+catalog = check_json("data/catalog.json")
+comparisons = check_json("data/comparisons.json")
+glossary = check_json("data/glossary.json")
+
+if catalog:
+    lab_ids = {l["id"] for l in catalog.get("labs", [])}
+    mod_ids = {m["id"] for m in catalog.get("modules", [])}
+    seen_guides = set()
+    for g in catalog.get("guides", []):
+        gid = g["id"]
+        if gid in seen_guides:
+            errors.append(f"Duplicate guide id: {gid}")
+        seen_guides.add(gid)
+        if g["labId"] not in lab_ids:
+            errors.append(f"Unknown labId {g['labId']} in {gid}")
+        if g["moduleId"] not in mod_ids:
+            errors.append(f"Unknown moduleId {g['moduleId']} in {gid}")
+        if not g.get("sources"):
+            errors.append(f"No official sources for {gid}")
+        for s in g.get("sources", []):
+            if not s.get("url", "").startswith("https://"):
+                errors.append(f"Invalid source URL in {gid}: {s.get('url')}")
+        for lang in ("zh", "en"):
+            md_path = BASE / "content" / lang / f"{gid}.md"
+            if not md_path.exists() or len(md_path.read_text(encoding="utf-8").strip()) < 100:
+                errors.append(f"Missing or empty bilingual markdown: content/{lang}/{gid}.md")
+
+if errors:
+    print("VALIDATION FAILED:")
+    for e in errors:
+        print(" -", e)
+    sys.exit(1)
+
+print(
+    f"VALIDATION PASSED: {len(catalog['labs'])} labs, {len(catalog['modules'])} modules, "
+    f"{len(catalog['guides'])} bilingual guides (ZH+EN), {len(comparisons)} comparisons, "
+    f"{len(glossary)} glossary terms."
+)

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "prompting",
+    "title": {
+      "zh": "提示词工程：如何让模型听懂人话？",
+      "en": "Prompt Engineering: How to Write Clear Instructions"
+    },
+    "consensus": {
+      "zh": "所有一线 Lab 的共识：把清晰指令放在开头、善用分隔符区分“规则”和“素材”、把复杂任务拆成小步骤、在需要事实准确时提供参考资料。",
+      "en": "Universal consensus across labs: place clear instructions up front, separate rules from input data, break complex tasks into steps, and ground answers with reference text."
+    },
+    "items": [
+      {
+        "labId": "openai",
+        "point": {
+          "zh": "强调将指令放在提示词开头，使用 ### 或 \"\"\" 清晰隔离指令与待处理文本，并尽量描述具体期望。",
+          "en": "Put instructions at the beginning, separate instructions from context using ### or \"\"\", and be explicit about desired output."
+        },
+        "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api"
+      },
+      {
+        "labId": "google",
+        "point": {
+          "zh": "建议在 AI Studio 中结合清晰的指令、少样本示例与安全/事实性边界迭代调试提示策略。",
+          "en": "Combine clear instructions, few-shot examples, and explicit safety/factuality guidance while prototyping in AI Studio."
+        },
+        "url": "https://aistudio.google.com/docs/prompting-strategies"
+      },
+      {
+        "labId": "kimi",
+        "point": {
+          "zh": "系统归纳了角色设定、分隔符、拆分步骤、提供参考文本，以及对长文档采用分块递归摘要。",
+          "en": "Highlights persona setting, delimiters, step-by-step instructions, reference text grounding, and recursive chunk summarization for long docs."
+        },
+        "url": "https://platform.kimi.com/docs/guide/prompt-best-practice"
+      },
+      {
+        "labId": "zhipu",
+        "point": {
+          "zh": "指出 System Prompt 决定行为基调，复杂任务拆分子任务可显著降错，并提醒模型难以精确控制字数。",
+          "en": "Uses System Prompts to set behavioral tone, decomposes complex tasks to reduce errors, and notes LLMs struggle with exact character counts."
+        },
+        "url": "https://docs.bigmodel.cn/cn/guide/platform/prompt"
+      }
+    ]
+  },
+  {
+    "id": "caching",
+    "title": {
+      "zh": "上下文缓存：长文档与多轮对话如何降本提速？",
+      "en": "Context Caching: Cutting Costs in Long-Context Workflows"
+    },
+    "consensus": {
+      "zh": "前缀匹配是核心法则：只要把不变的系统指令、工具定义和背景文档固定在请求最前面，把每轮变化的用户问题放在最后，就能大幅复用计算结果。",
+      "en": "Prefix matching is the golden rule: keep stable system prompts, tool definitions, and reference docs at the front, and place dynamic per-turn user queries at the end."
+    },
+    "items": [
+      {
+        "labId": "deepseek",
+        "point": {
+          "zh": "默认开启硬盘级 Context Caching，无需改代码即可自动识别公共前缀，并在 usage 中返回命中与未命中 token 数。",
+          "en": "Enables disk-based Context Caching by default with zero code changes, automatically persisting common prefixes and reporting hit/miss tokens."
+        },
+        "url": "https://api-docs.deepseek.com/guides/kv_cache/"
+      },
+      {
+        "labId": "kimi",
+        "point": {
+          "zh": "提供 5 分钟与 1 小时两档 TTL，命中价低至未命中的 1/10；强调禁止在前缀中插入时间戳或随机 ID。",
+          "en": "Offers 5m and 1h TTL tiers with hit pricing at 1/10th of misses; strictly warns against inserting timestamps or random IDs into prefixes."
+        },
+        "url": "https://platform.kimi.com/docs/guide/context-caching"
+      },
+      {
+        "labId": "openai",
+        "point": {
+          "zh": "建议将可复用的顶层指令合理组织，使重复出现的提示前缀满足 Prompt Caching 条件以降低延迟与成本。",
+          "en": "Recommends organizing reusable instructions cleanly so repeated prefixes remain eligible for prompt caching."
+        },
+        "url": "https://developers.openai.com/api/docs/guides/latest-model"
+      }
+    ]
+  },
+  {
+    "id": "agents-tools",
+    "title": {
+      "zh": "智能体与工具调用：如何避免失控与膨胀？",
+      "en": "Agents & Tool Calling: Keeping Systems Reliable"
+    },
+    "consensus": {
+      "zh": "一线 Lab 普遍从“堆砌提示词”转向“上下文与工具治理”：精选工具、按需加载、分层记忆，把反复使用的流程沉淀为可复用资产。",
+      "en": "Leading labs are shifting from prompt tweaking to context & tool governance: load tools on demand, isolate memory layers, and codify repeated workflows."
+    },
+    "items": [
+      {
+        "labId": "anthropic",
+        "point": {
+          "zh": "提出从 Prompt Engineering 走向 Context Engineering，强调工具定义本身同样需要精心打磨，避免不必要的复杂编排。",
+          "en": "Frames the shift from prompt engineering to context engineering, stressing careful tool design and simple, composable patterns."
+        },
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+      },
+      {
+        "labId": "kimi",
+        "point": {
+          "zh": "面对几十上百个工具时，先只挂载 search_tools，按需追加工具定义到消息末尾，兼顾准确率与前缀缓存命中。",
+          "en": "When dozens of tools exist, expose a search_tools lookup first and append needed tool schemas to the end of messages to preserve prefix cache."
+        },
+        "url": "https://platform.kimi.com/docs/guide/kimi-k3-tool-calling-best-practice"
+      },
+      {
+        "labId": "zhipu",
+        "point": {
+          "zh": "提出“反复使用的流程沉淀为 Skill，长期规则写入分层记忆文件”，并为不同子代理隔离独立记忆避免污染。",
+          "en": "Encapsulates repeated workflows into reusable Skills and separates org/project/user/local/subagent memory to avoid cross-pollution."
+        },
+        "url": "https://docs.bigmodel.cn/cn/coding-plan/learning-resources/memory-mechanism"
+      },
+      {
+        "labId": "deepseek",
+        "point": {
+          "zh": "思考模式支持多轮推理与工具调用；携带 tools 参数时必须把历史轮次的 reasoning_content 完整回传。",
+          "en": "Thinking mode supports multi-turn reasoning with tool calls; requests carrying tools must pass back prior reasoning_content."
+        },
+        "url": "https://api-docs.deepseek.com/guides/thinking_mode/"
+      }
+    ]
+  },
+  {
+    "id": "safety-multimodal",
+    "title": {
+      "zh": "多模态与安全治理：走向真实世界的关键能力",
+      "en": "Multimodal & Safety: Ready for Real-World Use"
+    },
+    "consensus": {
+      "zh": "AI 正从纯文本迈向图文、视频与 3D 融合；与此同时，事实性核验、安全护栏与生成内容水印已成为上线前的必选项。",
+      "en": "AI now spans text, images, video, and 3D; meanwhile, factuality checks, safety guardrails, and watermarking are essential for production."
+    },
+    "items": [
+      {
+        "labId": "alibaba",
+        "point": {
+          "zh": "用视觉大模型处理单图、多图、视频问答，并在 RAG 知识库中深度解析带图表的复杂文档。",
+          "en": "Uses vision models for multi-image/video QA and deep parsing of chart-heavy documents inside RAG knowledge bases."
+        },
+        "url": "https://www.alibabacloud.com/help/en/model-studio/vision"
+      },
+      {
+        "labId": "tencent",
+        "point": {
+          "zh": "混元大模型覆盖通用文本与多模态，并在 3D 领域提供几何与纹理一体化生成管线。",
+          "en": "Hunyuan spans general-purpose and multimodal models, including unified 3D geometry and texture generation pipelines."
+        },
+        "url": "https://www.tencentcloud.com/techpedia/148307?lang=en"
+      },
+      {
+        "labId": "bytedance",
+        "point": {
+          "zh": "火山方舟构建了内容安全护栏、互信计算加密、AI 生成物隐式水印与算法备案等完整企业级防护体系。",
+          "en": "ModelArk provides content safety guardrails, confidential computing, implicit watermarking for AI outputs, and security auditing."
+        },
+        "url": "https://www.volcengine.com/docs/82379/1099321"
+      },
+      {
+        "labId": "google",
+        "point": {
+          "zh": "提供专门的安全与事实性设计指导，帮助应用在设计阶段就识别并降低大模型幻觉与安全风险。",
+          "en": "Publishes dedicated safety and factuality design guidance to mitigate LLM risks and hallucinations early in design."
+        },
+        "url": "https://aistudio.google.com/docs/safety-guidance"
+      }
+    ]
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "term": {
+      "zh": "大语言模型 (LLM)",
+      "en": "Large Language Model (LLM)"
+    },
+    "category": {
+      "zh": "基础概念",
+      "en": "Fundamentals"
+    },
+    "def": {
+      "zh": "通过学习海量文本规律，能够理解人类语言并续写、总结、推理和翻译的 AI 模型。",
+      "en": "An AI model trained on massive text collections to understand, summarize, reason over, and generate human language."
+    },
+    "analogy": {
+      "zh": "像一位读过整座图书馆的通才助手：你给它越清晰的背景，它给你的回答越贴合。",
+      "en": "Like a generalist who has read an entire library — the clearer your brief, the sharper the answer."
+    }
+  },
+  {
+    "term": {
+      "zh": "词元 (Token)",
+      "en": "Token"
+    },
+    "category": {
+      "zh": "基础概念",
+      "en": "Fundamentals"
+    },
+    "def": {
+      "zh": "大模型拆分和计费的最小文本单位。一个英文单词或一两个中文字通常对应 1~2 个 Token。",
+      "en": "The smallest unit of text an LLM processes and bills for — roughly a short word or part of a word."
+    },
+    "analogy": {
+      "zh": "就像寄快递按“重量”计费，大模型按输入的“Token 数量”计算阅读量和费用。",
+      "en": "Just like shipping is billed by weight, LLM usage is measured and priced by token count."
+    }
+  },
+  {
+    "term": {
+      "zh": "上下文窗口 (Context Window)",
+      "en": "Context Window"
+    },
+    "category": {
+      "zh": "基础概念",
+      "en": "Fundamentals"
+    },
+    "def": {
+      "zh": "模型在单次对话中“一次能记住并同时看到”的最大信息容量（包括你的提问、附带文档和历史对话）。",
+      "en": "The maximum amount of text (prompts, documents, and conversation history) a model can hold in working memory at once."
+    },
+    "analogy": {
+      "zh": "就像书桌的桌面面积：桌面越大（如 1M Token），你能同时摊开对照的资料就越多。",
+      "en": "Like the size of your desk — a larger desk lets you spread out more documents side by side."
+    }
+  },
+  {
+    "term": {
+      "zh": "开源权重模型 (Open-Weight)",
+      "en": "Open-Weight Model"
+    },
+    "category": {
+      "zh": "基础概念",
+      "en": "Fundamentals"
+    },
+    "def": {
+      "zh": "研发方公开模型训练参数权重（如 Llama、Qwen、DeepSeek），允许个人或企业下载到自有服务器运行。",
+      "en": "Models whose trained parameters are publicly released (e.g., Llama, Qwen, DeepSeek) so teams can self-host or customize them."
+    },
+    "analogy": {
+      "zh": "闭源 API 像点外卖，开源权重模型像拿到完整配方和食材，可以在自家厨房做。",
+      "en": "Hosted APIs are like ordering delivery; open-weight models give you the recipe to cook in your own kitchen."
+    }
+  },
+  {
+    "term": {
+      "zh": "系统提示词 (System Prompt)",
+      "en": "System Prompt"
+    },
+    "category": {
+      "zh": "提示词",
+      "en": "Prompting"
+    },
+    "def": {
+      "zh": "放在对话最前方的“总规则”，用来规定 AI 的身份角色、语气风格、边界要求和输出格式。",
+      "en": "Top-level instructions that define an AI's role, tone, constraints, and behavior before the user even speaks."
+    },
+    "analogy": {
+      "zh": "相当于新员工入职时拿到的《岗位说明书》，决定了它接下来所有回答的基调。",
+      "en": "Like a job description handed to a new teammate that guides every interaction afterward."
+    }
+  },
+  {
+    "term": {
+      "zh": "零样本 / 少样本 (Zero-Shot / Few-Shot)",
+      "en": "Zero-Shot / Few-Shot Prompting"
+    },
+    "category": {
+      "zh": "提示词",
+      "en": "Prompting"
+    },
+    "def": {
+      "zh": "零样本指不给例子直接让 AI 做事；少样本指先给 2~3 个示范问答，让 AI 照着格式和标准完成任务。",
+      "en": "Zero-shot asks the model directly with no examples; few-shot provides 2–3 examples so it mirrors your exact style and format."
+    },
+    "analogy": {
+      "zh": "少样本就像老师在黑板上先做两道例题，再让学生照着步骤做练习。",
+      "en": "Few-shot is like a teacher working through two sample problems before assigning homework."
+    }
+  },
+  {
+    "term": {
+      "zh": "结构化输出 (JSON Mode)",
+      "en": "Structured Output (JSON Mode)"
+    },
+    "category": {
+      "zh": "提示词",
+      "en": "Prompting"
+    },
+    "def": {
+      "zh": "要求模型严格按照 JSON 等固定字段格式返回结果，方便软件程序直接读取，不再需要人工整理文字。",
+      "en": "Constraining the model to return data in a strict schema (like JSON) so software can parse it reliably."
+    },
+    "analogy": {
+      "zh": "不是让对方写一段散文，而是让对方按标准表格逐格填好姓名、日期和金额。",
+      "en": "Asking someone to fill out a standardized form instead of writing a free-form paragraph."
+    }
+  },
+  {
+    "term": {
+      "zh": "思考模式 / 思维链 (Thinking Mode / CoT)",
+      "en": "Thinking Mode / Chain-of-Thought"
+    },
+    "category": {
+      "zh": "推理与缓存",
+      "en": "Reasoning & Cache"
+    },
+    "def": {
+      "zh": "让模型在给出最终答案前，先一步步拆解推理过程（如 DeepSeek 的 reasoning_content），显著提升复杂题准确度。",
+      "en": "Allowing a model to reason step by step before answering (e.g., DeepSeek's reasoning_content), boosting accuracy on complex tasks."
+    },
+    "analogy": {
+      "zh": "就像做数学应用题时先在草稿纸上列算式验算，再把最终答案抄到答题卡上。",
+      "en": "Like working out steps on scratch paper before writing the final answer on an exam."
+    }
+  },
+  {
+    "term": {
+      "zh": "上下文缓存 (Context Caching)",
+      "en": "Context Caching"
+    },
+    "category": {
+      "zh": "推理与缓存",
+      "en": "Reasoning & Cache"
+    },
+    "def": {
+      "zh": "将多次请求中重复出现的前缀内容（如长文档、系统规则）暂存起来直接复用，大幅降低等待时间与费用。",
+      "en": "Storing repeated request prefixes (system rules, long docs) so subsequent calls reuse them faster and much more cheaply."
+    },
+    "analogy": {
+      "zh": "就像提前把常用参考书翻到对应页码夹好书签，下次查不用从第一页重头翻。",
+      "en": "Like bookmarking a reference manual so you don't reread the first 100 pages every time."
+    }
+  },
+  {
+    "term": {
+      "zh": "检索增强生成 (RAG)",
+      "en": "Retrieval-Augmented Generation (RAG)"
+    },
+    "category": {
+      "zh": "工具与检索",
+      "en": "Tools & RAG"
+    },
+    "def": {
+      "zh": "先从你自己的文档库中搜索最相关的片段，再把片段交给大模型总结回答，从而减少编造并引入最新资料。",
+      "en": "Searching your own knowledge base for relevant passages first, then feeding them to the LLM to generate grounded answers."
+    },
+    "analogy": {
+      "zh": "把“闭卷考试”变成“开卷考试”：先翻资料找依据，再组织语言作答。",
+      "en": "Turning a closed-book exam into an open-book exam backed by your own verified notes."
+    }
+  },
+  {
+    "term": {
+      "zh": "工具调用 (Function / Tool Calling)",
+      "en": "Function / Tool Calling"
+    },
+    "category": {
+      "zh": "工具与检索",
+      "en": "Tools & RAG"
+    },
+    "def": {
+      "zh": "让大模型在需要时主动请求调用外部功能（如查天气、搜网页、查数据库），拿到真实结果后再回复用户。",
+      "en": "Enabling an LLM to invoke external functions (web search, databases, calculators) and use real results in its answer."
+    },
+    "analogy": {
+      "zh": "给只会动嘴的顾问配上了电话、计算器和电脑，让它能真的帮你查数据办事。",
+      "en": "Giving a knowledgeable advisor a phone, calculator, and database access so they can actually act."
+    }
+  },
+  {
+    "term": {
+      "zh": "多模态 (Multimodal)",
+      "en": "Multimodal AI"
+    },
+    "category": {
+      "zh": "多模态",
+      "en": "Multimodal"
+    },
+    "def": {
+      "zh": "模型不仅能处理纯文字，还能同时理解或生成图片、音频、视频甚至 3D 模型。",
+      "en": "Models capable of understanding or generating across multiple media types: text, images, audio, video, and 3D."
+    },
+    "analogy": {
+      "zh": "从“只会看文字”进化成“有眼睛能看图、有耳朵能听声、还能画画建模”的全能助手。",
+      "en": "Evolving from text-only reading to seeing images, watching video, and creating visual or 3D assets."
+    }
+  },
+  {
+    "term": {
+      "zh": "AI 智能体 (AI Agent)",
+      "en": "AI Agent"
+    },
+    "category": {
+      "zh": "智能体与安全",
+      "en": "Agents & Safety"
+    },
+    "def": {
+      "zh": "以大模型为“大脑”，能够自主拆解目标、调用工具、观察结果并持续迭代，直到完成复杂任务的系统。",
+      "en": "A system where an LLM dynamically plans steps, uses tools, inspects feedback, and iterates until a goal is achieved."
+    },
+    "analogy": {
+      "zh": "普通聊天机器人是“问一句答一句的客服”，智能体则是“能独立跟进一整件事的项目助理”。",
+      "en": "A chatbot answers one question at a time; an agent manages an entire multi-step task end to end."
+    }
+  },
+  {
+    "term": {
+      "zh": "上下文工程 (Context Engineering)",
+      "en": "Context Engineering"
+    },
+    "category": {
+      "zh": "智能体与安全",
+      "en": "Agents & Safety"
+    },
+    "def": {
+      "zh": "系统性地决定在每一轮执行中，应该把哪些指令、历史、记忆、检索资料和工具塞进有限的上下文窗口。",
+      "en": "Systematically curating the exact instructions, memory, retrieved facts, and tools placed in the model's context at each step."
+    },
+    "analogy": {
+      "zh": "不只是“把话问清楚”，而是像策展人一样决定此刻桌上该放哪几份最关键的材料。",
+      "en": "Acting as a curator who decides which exact briefing sheets belong on the desk right now."
+    }
+  },
+  {
+    "term": {
+      "zh": "技能沉淀 (Agent Skill)",
+      "en": "Agent Skill"
+    },
+    "category": {
+      "zh": "智能体与安全",
+      "en": "Agents & Safety"
+    },
+    "def": {
+      "zh": "将反复使用的复杂提示词、操作步骤与脚本封装成标准化模板，让智能体遇到同类任务时稳定复用。",
+      "en": "Packaging recurring prompts, procedures, and scripts into reusable templates so agents execute them consistently."
+    },
+    "analogy": {
+      "zh": "把团队里老师傅的经验写成标准 SOP 手册，每次执行按手册来，不会忽好忽坏。",
+      "en": "Turning a veteran's know-how into a standard operating playbook anyone on the team can follow."
+    }
+  },
+  {
+    "term": {
+      "zh": "安全护栏与幻觉 (Guardrails & Hallucination)",
+      "en": "Guardrails & Hallucination"
+    },
+    "category": {
+      "zh": "智能体与安全",
+      "en": "Agents & Safety"
+    },
+    "def": {
+      "zh": "幻觉指模型一本正经地编造不实信息；安全护栏则是拦截违规、泄密或不可靠输出的校验机制。",
+      "en": "Hallucination is when a model confidently fabricates facts; guardrails are checks that block unsafe or policy-violating outputs."
+    },
+    "analogy": {
+      "zh": "安全护栏就像高速公路两侧的护栏和质检关卡，确保 AI 跑得快的同时不越界。",
+      "en": "Like highway guardrails and quality checkpoints that keep fast-moving AI systems safe and compliant."
+    }
+  }
+]

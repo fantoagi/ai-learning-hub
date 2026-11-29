@@ -1,0 +1,831 @@
+{
+  "modules": [
+    {
+      "id": "llm-basics",
+      "order": 1,
+      "icon": "layers",
+      "color": "#2563EB",
+      "title": {
+        "zh": "模块 1：大语言模型基础与开源生态",
+        "en": "Module 1: LLM Fundamentals & Open Models"
+      },
+      "desc": {
+        "zh": "搞懂大模型如何生成文本，以及闭源 API 与开源权重模型的核心差异。",
+        "en": "Understand how LLMs generate text and how hosted APIs compare with open-weight models."
+      }
+    },
+    {
+      "id": "prompting",
+      "order": 2,
+      "icon": "sparkles",
+      "color": "#7C3AED",
+      "title": {
+        "zh": "模块 2：提示词工程核心方法",
+        "en": "Module 2: Prompt Engineering Essentials"
+      },
+      "desc": {
+        "zh": "掌握与 AI 高效沟通的结构化法则，从模糊提问进阶到稳定可控的输出。",
+        "en": "Master structured prompting techniques to turn vague requests into reliable outputs."
+      }
+    },
+    {
+      "id": "reasoning",
+      "order": 3,
+      "icon": "cpu",
+      "color": "#0891B2",
+      "title": {
+        "zh": "模块 3：深度思考与上下文缓存",
+        "en": "Module 3: Reasoning & Context Caching"
+      },
+      "desc": {
+        "zh": "理解思考型模型如何逐步推理，以及前缀缓存如何大幅降低长对话与长文档成本。",
+        "en": "Learn how thinking models reason step by step and how prefix caching slashes long-context costs."
+      }
+    },
+    {
+      "id": "tools-rag",
+      "order": 4,
+      "icon": "wrench",
+      "color": "#059669",
+      "title": {
+        "zh": "模块 4：工具调用与 RAG 知识库",
+        "en": "Module 4: Tool Calling & RAG Knowledge Bases"
+      },
+      "desc": {
+        "zh": "让 AI 不只“会说”还能“会做”：连接外部工具、检索私有文档与图文解析。",
+        "en": "Move AI from talking to acting by connecting external tools and retrieving grounded documents."
+      }
+    },
+    {
+      "id": "multimodal",
+      "order": 5,
+      "icon": "image",
+      "color": "#D97706",
+      "title": {
+        "zh": "模块 5：多模态理解与内容生成",
+        "en": "Module 5: Multimodal Understanding & Generation"
+      },
+      "desc": {
+        "zh": "跨越纯文本边界，认识 AI 如何读懂多图、视频以及生成 3D 与视觉内容。",
+        "en": "Go beyond text: see how modern models understand images/videos and generate visual & 3D assets."
+      }
+    },
+    {
+      "id": "agents-safety",
+      "order": 6,
+      "icon": "shield",
+      "color": "#DC2626",
+      "title": {
+        "zh": "模块 6：智能体架构、记忆与安全治理",
+        "en": "Module 6: Agents, Memory & AI Safety"
+      },
+      "desc": {
+        "zh": "学习如何编排可靠的 AI 智能体、设计分层记忆体系，并守住安全护栏与合规底线。",
+        "en": "Design reliable AI agents, layered memory systems, and production-grade safety guardrails."
+      }
+    }
+  ],
+  "labs": [
+    {
+      "id": "openai",
+      "name": {
+        "zh": "OpenAI",
+        "en": "OpenAI"
+      },
+      "region": "intl",
+      "color": "#10A37F",
+      "tagline": {
+        "zh": "通用大模型与提示词工程规范开创者",
+        "en": "Pioneer of general-purpose LLMs & prompting standards"
+      },
+      "portalUrl": "https://developers.openai.com/api/docs",
+      "focus": {
+        "zh": "文本生成、提示词工程、结构化指令与 Responses API",
+        "en": "Text generation, prompt engineering, structured instructions & Responses API"
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": {
+        "zh": "Anthropic",
+        "en": "Anthropic"
+      },
+      "region": "intl",
+      "color": "#D97757",
+      "tagline": {
+        "zh": "智能体架构模式与上下文工程标杆",
+        "en": "Benchmark for effective agent patterns & context engineering"
+      },
+      "portalUrl": "https://www.anthropic.com/engineering",
+      "focus": {
+        "zh": "高效智能体架构、上下文工程、工具提示优化与安全对齐",
+        "en": "Effective agent workflows, context engineering, tool design & alignment"
+      }
+    },
+    {
+      "id": "google",
+      "name": {
+        "zh": "Google (Gemini)",
+        "en": "Google (Gemini)"
+      },
+      "region": "intl",
+      "color": "#4285F4",
+      "tagline": {
+        "zh": "原生多模态与超长上下文提示设计典范",
+        "en": "Native multimodal & prompt design strategies in AI Studio"
+      },
+      "portalUrl": "https://aistudio.google.com/docs",
+      "focus": {
+        "zh": "提示词设计策略、多模态推理、事实性与安全设计指导",
+        "en": "Prompt design strategies, multimodal reasoning, safety & factuality"
+      }
+    },
+    {
+      "id": "meta",
+      "name": {
+        "zh": "Meta (Llama)",
+        "en": "Meta (Llama)"
+      },
+      "region": "intl",
+      "color": "#0668E1",
+      "tagline": {
+        "zh": "全球开源权重模型与社区工程实践引领者",
+        "en": "Leader in open-weight LLMs & open prompting practices"
+      },
+      "portalUrl": "https://dev.meta.ai/llama/docs/how-to-guides",
+      "focus": {
+        "zh": "Llama 系列提示格式、零样本指令遵循与开源提示优化",
+        "en": "Llama prompt formats, zero-shot instruction following & open optimization"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": {
+        "zh": "DeepSeek (深度求索)",
+        "en": "DeepSeek"
+      },
+      "region": "cn",
+      "color": "#4D6BFE",
+      "tagline": {
+        "zh": "深度思考推理与硬盘级上下文缓存先锋",
+        "en": "Pioneer in thinking mode reasoning & disk context caching"
+      },
+      "portalUrl": "https://api-docs.deepseek.com/",
+      "focus": {
+        "zh": "思考模式（reasoning_content）、硬盘级 KV 缓存、JSON 输出与兼容生态",
+        "en": "Thinking mode (reasoning_content), disk KV cache, JSON mode & OpenAI/Anthropic compatibility"
+      }
+    },
+    {
+      "id": "alibaba",
+      "name": {
+        "zh": "Alibaba (阿里云 / 通义千问)",
+        "en": "Alibaba (Qwen / Model Studio)"
+      },
+      "region": "cn",
+      "color": "#FF6A00",
+      "tagline": {
+        "zh": "全尺寸开源与企业级百炼平台实践",
+        "en": "Full-spectrum Qwen models & enterprise Model Studio platform"
+      },
+      "portalUrl": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio",
+      "focus": {
+        "zh": "RAG 知识库图文解析、视觉/视频多模态理解与提示词教程",
+        "en": "RAG knowledge base document parsing, vision/video understanding & prompting"
+      }
+    },
+    {
+      "id": "bytedance",
+      "name": {
+        "zh": "ByteDance (字节跳动 / 火山方舟)",
+        "en": "ByteDance (Volcengine ModelArk)"
+      },
+      "region": "cn",
+      "color": "#1664FF",
+      "tagline": {
+        "zh": "一站式大模型平台、安全护栏与企业落地",
+        "en": "All-in-one LLM platform with guardrails & enterprise deployment"
+      },
+      "portalUrl": "https://www.volcengine.com/product/ark",
+      "focus": {
+        "zh": "内容安全护栏、互信计算、AI 隐式水印与全生命周期托管",
+        "en": "Content safety guardrails, confidential computing, watermarking & Managed Agents"
+      }
+    },
+    {
+      "id": "tencent",
+      "name": {
+        "zh": "Tencent (腾讯混元)",
+        "en": "Tencent (Hunyuan)"
+      },
+      "region": "cn",
+      "color": "#0052D9",
+      "tagline": {
+        "zh": "中文创作、多模态与 3D 内容生成体系",
+        "en": "General-purpose, multimodal & 3D generation model family"
+      },
+      "portalUrl": "https://cloud.tencent.com/product/tclm",
+      "focus": {
+        "zh": "混元通用与多模态大模型、文生图/3D 几何与纹理一体化管线",
+        "en": "Hunyuan multimodal LLMs, image prompting & unified 3D geometry/texture generation"
+      }
+    },
+    {
+      "id": "kimi",
+      "name": {
+        "zh": "Kimi (月之暗面)",
+        "en": "Kimi (Moonshot AI)"
+      },
+      "region": "cn",
+      "color": "#111827",
+      "tagline": {
+        "zh": "超长上下文缓存与动态工具编排专家",
+        "en": "Long-context caching & dynamic tool orchestration specialist"
+      },
+      "portalUrl": "https://platform.kimi.com/",
+      "focus": {
+        "zh": "1M 上下文、5m/1h 前缀缓存降本、动态工具按需加载与防重复调用",
+        "en": "1M context, 5m/1h prefix caching, dynamic tool loading & repeat-call prevention"
+      }
+    },
+    {
+      "id": "zhipu",
+      "name": {
+        "zh": "Zhipu AI (智谱 GLM)",
+        "en": "Zhipu AI (GLM / BigModel)"
+      },
+      "region": "cn",
+      "color": "#2F54EB",
+      "tagline": {
+        "zh": "国产自主 GLM 体系与智能体工程实践",
+        "en": "Full-stack GLM models, Agent Skills & layered memory design"
+      },
+      "portalUrl": "https://docs.bigmodel.cn/cn/guide/start/introduction",
+      "focus": {
+        "zh": "GLM 提示词工程、可复用 Skill 沉淀、五层智能体记忆治理",
+        "en": "GLM prompting, reusable Agent Skills & 5-layer agent memory governance"
+      }
+    }
+  ],
+  "guides": [
+    {
+      "id": "openai-llm-basics",
+      "moduleId": "llm-basics",
+      "labId": "openai",
+      "level": "beginner",
+      "readMinutes": 5,
+      "title": {
+        "zh": "大语言模型与文本生成基础",
+        "en": "LLM & Text Generation Fundamentals"
+      },
+      "summary": {
+        "zh": "零基础看懂大语言模型如何根据输入提示生成回答，以及角色指令（System/User）的基本工作原理。",
+        "en": "A plain-language look at how LLMs turn prompts into text, and how instructions separate from user inputs."
+      },
+      "tags": {
+        "zh": [
+          "零基础",
+          "文本生成",
+          "API概念"
+        ],
+        "en": [
+          "Fundamentals",
+          "Text Generation",
+          "API Basics"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Text generation",
+            "en": "OpenAI Docs: Text generation"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/text"
+        },
+        {
+          "label": {
+            "zh": "OpenAI API 平台文档总览",
+            "en": "OpenAI API Platform Documentation"
+          },
+          "url": "https://developers.openai.com/api/docs"
+        }
+      ]
+    },
+    {
+      "id": "meta-llama-prompting",
+      "moduleId": "llm-basics",
+      "labId": "meta",
+      "level": "beginner",
+      "readMinutes": 6,
+      "title": {
+        "zh": "Llama 开源模型与零样本提示入门",
+        "en": "Llama Open-Weight Models & Prompting Basics"
+      },
+      "summary": {
+        "zh": "理解什么是开源权重模型，以及为什么现代 Llama 模型无需示例就能直接按指令完成任务。",
+        "en": "Understand open-weight models and how modern Llama models follow zero-shot instructions reliably."
+      },
+      "tags": {
+        "zh": [
+          "开源模型",
+          "零样本",
+          "模型卡"
+        ],
+        "en": [
+          "Open-Weight",
+          "Zero-Shot",
+          "Model Cards"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta AI 官方指南：Llama Prompt engineering",
+            "en": "Meta AI Guide: Llama Prompt engineering"
+          },
+          "url": "https://dev.meta.ai/llama/docs/how-to-guides/prompting"
+        },
+        {
+          "label": {
+            "zh": "Meta AI：Llama 4 模型卡与提示格式",
+            "en": "Meta AI: Llama 4 Model Cards & Prompt Formats"
+          },
+          "url": "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4"
+        }
+      ]
+    },
+    {
+      "id": "openai-prompt-engineering",
+      "moduleId": "prompting",
+      "labId": "openai",
+      "level": "beginner",
+      "readMinutes": 7,
+      "title": {
+        "zh": "OpenAI 官方提示词工程最佳实践",
+        "en": "OpenAI Prompt Engineering Best Practices"
+      },
+      "summary": {
+        "zh": "掌握分隔符（### / \"\"\"）、指令前置、具体描述与复用前缀等最通用的高质量提问方法。",
+        "en": "Master timeless prompting rules: front-loaded instructions, clear delimiters, specificity, and reusable prefixes."
+      },
+      "tags": {
+        "zh": [
+          "提示词工程",
+          "分隔符",
+          "通用法则"
+        ],
+        "en": [
+          "Prompting",
+          "Delimiters",
+          "Best Practices"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "OpenAI 官方文档：Prompt engineering",
+            "en": "OpenAI Docs: Prompt engineering"
+          },
+          "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+        },
+        {
+          "label": {
+            "zh": "OpenAI Help：Best practices for prompt engineering",
+            "en": "OpenAI Help: Best practices for prompt engineering"
+          },
+          "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-prompting",
+      "moduleId": "prompting",
+      "labId": "google",
+      "level": "beginner",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Google Gemini 提示词设计策略与事实性指南",
+        "en": "Google Gemini Prompt Design & Factuality Guide"
+      },
+      "summary": {
+        "zh": "结合 Google AI Studio 官方指南，学习如何通过清晰指令、少样本示例与安全边界提升回答准确度。",
+        "en": "Learn Gemini's official prompt design strategies alongside safety and factuality design principles."
+      },
+      "tags": {
+        "zh": [
+          "Gemini",
+          "少样本",
+          "事实性"
+        ],
+        "en": [
+          "Gemini",
+          "Few-Shot",
+          "Factuality"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Google AI Studio：Prompt design strategies",
+            "en": "Google AI Studio: Prompt design strategies"
+          },
+          "url": "https://aistudio.google.com/docs/prompting-strategies"
+        },
+        {
+          "label": {
+            "zh": "Google AI Studio：Safety and factuality guidance",
+            "en": "Google AI Studio: Safety and factuality guidance"
+          },
+          "url": "https://aistudio.google.com/docs/safety-guidance"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-thinking-cache",
+      "moduleId": "reasoning",
+      "labId": "deepseek",
+      "level": "intermediate",
+      "readMinutes": 8,
+      "title": {
+        "zh": "DeepSeek 深度思考模式与硬盘级上下文缓存",
+        "en": "DeepSeek Thinking Mode & Disk Context Caching"
+      },
+      "summary": {
+        "zh": "拆解思考模式（reasoning_content）在多轮对话与工具调用中的正确用法，以及默认开启的硬盘前缀缓存机制。",
+        "en": "Understand how thinking mode handles chain-of-thought across turns and tools, plus default disk-level prefix caching."
+      },
+      "tags": {
+        "zh": [
+          "思考模式",
+          "思维链",
+          "KV缓存"
+        ],
+        "en": [
+          "Thinking Mode",
+          "Chain-of-Thought",
+          "KV Cache"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "DeepSeek 官方文档：Thinking Mode",
+            "en": "DeepSeek Docs: Thinking Mode"
+          },
+          "url": "https://api-docs.deepseek.com/guides/thinking_mode/"
+        },
+        {
+          "label": {
+            "zh": "DeepSeek 官方文档：Context Caching",
+            "en": "DeepSeek Docs: Context Caching"
+          },
+          "url": "https://api-docs.deepseek.com/guides/kv_cache/"
+        }
+      ]
+    },
+    {
+      "id": "kimi-context-caching",
+      "moduleId": "reasoning",
+      "labId": "kimi",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "Kimi 上下文缓存降本与前缀设计原则",
+        "en": "Kimi Context Caching & Prefix Design Guide"
+      },
+      "summary": {
+        "zh": "为什么长文档问答每次重传既慢又贵？通过“静态在前、动态在后”与 5m/1h TTL 选择让命中成本降至 1/10。",
+        "en": "Learn how placing static context first and choosing 5m vs 1h TTL cuts repeat input token costs by up to 90%."
+      },
+      "tags": {
+        "zh": [
+          "长上下文",
+          "前缀缓存",
+          "成本优化"
+        ],
+        "en": [
+          "Long Context",
+          "Prefix Cache",
+          "Cost Optimization"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Kimi 开放平台：上下文缓存最佳实践",
+            "en": "Kimi Platform: Context Caching Best Practices"
+          },
+          "url": "https://platform.kimi.com/docs/guide/context-caching"
+        },
+        {
+          "label": {
+            "zh": "Kimi 开放平台：Prompt 最佳实践",
+            "en": "Kimi Platform: Prompt Best Practices"
+          },
+          "url": "https://platform.kimi.com/docs/guide/prompt-best-practice"
+        }
+      ]
+    },
+    {
+      "id": "kimi-dynamic-tools",
+      "moduleId": "tools-rag",
+      "labId": "kimi",
+      "level": "practical",
+      "readMinutes": 8,
+      "title": {
+        "zh": "Kimi 动态加载工具与防重复调用实践",
+        "en": "Kimi Dynamic Tool Loading & Tool Calling Practices"
+      },
+      "summary": {
+        "zh": "工具一多模型就选错？学习用 search_tools 按需追加工具定义，既解决工具膨胀又保护前缀缓存。",
+        "en": "Avoid tool definition bloat by lazy-loading tools via search_tools while keeping prefix caches intact."
+      },
+      "tags": {
+        "zh": [
+          "工具调用",
+          "按需加载",
+          "Agent工程"
+        ],
+        "en": [
+          "Tool Calling",
+          "Lazy-Load",
+          "Agent Ops"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Kimi 开放平台：Kimi K3 API 工具调用最佳实践",
+            "en": "Kimi Platform: Kimi K3 Tool Calling Best Practices"
+          },
+          "url": "https://platform.kimi.com/docs/guide/kimi-k3-tool-calling-best-practice"
+        },
+        {
+          "label": {
+            "zh": "Kimi 开放平台：动态加载工具",
+            "en": "Kimi Platform: Dynamically Loaded Tools"
+          },
+          "url": "https://platform.kimi.com/docs/guide/use-dynamic-tool-loading"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-rag-kb",
+      "moduleId": "tools-rag",
+      "labId": "alibaba",
+      "level": "intermediate",
+      "readMinutes": 7,
+      "title": {
+        "zh": "阿里云百炼 RAG 知识库与图文文档解析",
+        "en": "Alibaba Model Studio RAG Knowledge Base Guide"
+      },
+      "summary": {
+        "zh": "理解 RAG 如何把私有文档接入大模型，以及带图表的复杂 PDF 如何通过视觉大模型深度解析。",
+        "en": "See how RAG connects private files to LLMs and how vision models parse chart-heavy documents accurately."
+      },
+      "tags": {
+        "zh": [
+          "RAG",
+          "知识库",
+          "文档解析"
+        ],
+        "en": [
+          "RAG",
+          "Knowledge Base",
+          "Document Parsing"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "阿里云百炼官方文档：Knowledge base (RAG)",
+            "en": "Alibaba Cloud Model Studio: Knowledge base"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/rag-knowledge-base"
+        },
+        {
+          "label": {
+            "zh": "阿里云百炼官方文档：Text-to-text prompt guide",
+            "en": "Alibaba Cloud Model Studio: Prompt guide"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/prompt-engineering-guide"
+        }
+      ]
+    },
+    {
+      "id": "tencent-hunyuan-multimodal",
+      "moduleId": "multimodal",
+      "labId": "tencent",
+      "level": "beginner",
+      "readMinutes": 6,
+      "title": {
+        "zh": "腾讯混元多模态与 3D 内容生成入门",
+        "en": "Tencent Hunyuan Multimodal & 3D Generation Guide"
+      },
+      "summary": {
+        "zh": "认识腾讯混元通用与多模态家族，了解几何与纹理一体化 3D 生成管线以及生图提示词的基本写法。",
+        "en": "Explore Tencent Hunyuan's multimodal family and how unified pipelines generate 3D geometry and textures."
+      },
+      "tags": {
+        "zh": [
+          "多模态",
+          "3D生成",
+          "生图提示词"
+        ],
+        "en": [
+          "Multimodal",
+          "3D Generation",
+          "Image Prompting"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "腾讯云官方文档：Tencent Hunyuan Introduction",
+            "en": "Tencent Cloud Docs: Tencent Hunyuan Introduction"
+          },
+          "url": "https://intl.cloud.tencent.com/document/api/1284/75530"
+        },
+        {
+          "label": {
+            "zh": "腾讯云教程：Beginner's Guide to Tencent Hunyuan 3D",
+            "en": "Tencent Cloud Guide: Beginner's Guide to Hunyuan 3D"
+          },
+          "url": "https://www.tencentcloud.com/techpedia/148307?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-qwen-vision",
+      "moduleId": "multimodal",
+      "labId": "alibaba",
+      "level": "beginner",
+      "readMinutes": 5,
+      "title": {
+        "zh": "通义视觉理解：单图、多图与视频问答入门",
+        "en": "Qwen Vision: Image & Video Understanding Basics"
+      },
+      "summary": {
+        "zh": "视觉大模型如何同时看懂图片与视频？梳理日常办公、图表读取与跨帧内容问答的实用场景。",
+        "en": "Understand how visual models answer questions across single images, image sets, and videos in everyday workflows."
+      },
+      "tags": {
+        "zh": [
+          "视觉理解",
+          "视频问答",
+          "通义千问"
+        ],
+        "en": [
+          "Vision",
+          "Video QA",
+          "Qwen"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "阿里云百炼官方文档：Image and video understanding",
+            "en": "Alibaba Cloud Model Studio: Image & video understanding"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/vision"
+        },
+        {
+          "label": {
+            "zh": "阿里云百炼：Model service overview",
+            "en": "Alibaba Cloud Model Studio: Model service overview"
+          },
+          "url": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-effective-agents",
+      "moduleId": "agents-safety",
+      "labId": "anthropic",
+      "level": "intermediate",
+      "readMinutes": 8,
+      "title": {
+        "zh": "Anthropic：构建高效 AI 智能体与上下文工程",
+        "en": "Anthropic: Building Effective AI Agents & Context Engineering"
+      },
+      "summary": {
+        "zh": "从“写好一句话”升级到“管理整个上下文窗口”：辨析固定工作流与自主智能体的适用边界。",
+        "en": "Move from prompt engineering to context engineering, and know when to use simple workflows vs autonomous agents."
+      },
+      "tags": {
+        "zh": [
+          "智能体",
+          "上下文工程",
+          "架构模式"
+        ],
+        "en": [
+          "AI Agents",
+          "Context Engineering",
+          "Architecture"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Anthropic 官方研究：Building effective AI agents",
+            "en": "Anthropic Research: Building effective AI agents"
+          },
+          "url": "https://www.anthropic.com/research/building-effective-agents"
+        },
+        {
+          "label": {
+            "zh": "Anthropic 官方研究：Effective context engineering",
+            "en": "Anthropic Research: Effective context engineering"
+          },
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+        }
+      ]
+    },
+    {
+      "id": "zhipu-skills-memory",
+      "moduleId": "agents-safety",
+      "labId": "zhipu",
+      "level": "practical",
+      "readMinutes": 8,
+      "title": {
+        "zh": "智谱 GLM：智能体技能（Skill）与分层记忆机制",
+        "en": "Zhipu GLM: Agent Skills & Layered Memory Mechanism"
+      },
+      "summary": {
+        "zh": "把反复使用的提示词沉淀为可复用 Skill，并用“组织/项目/用户/本地/子代理”五层记忆避免上下文污染。",
+        "en": "Turn repeated prompts into reusable Skills and prevent context pollution with a 5-layer agent memory hierarchy."
+      },
+      "tags": {
+        "zh": [
+          "Skill技能",
+          "记忆机制",
+          "多智能体"
+        ],
+        "en": [
+          "Agent Skills",
+          "Memory",
+          "Multi-Agent"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "智谱开放文档：记忆机制",
+            "en": "Zhipu BigModel Docs: Memory Mechanism"
+          },
+          "url": "https://docs.bigmodel.cn/cn/coding-plan/learning-resources/memory-mechanism"
+        },
+        {
+          "label": {
+            "zh": "智谱开放文档：最佳实践",
+            "en": "Zhipu BigModel Docs: Best Practices"
+          },
+          "url": "https://docs.bigmodel.cn/cn/coding-plan/learning-resources/best-practice"
+        }
+      ]
+    },
+    {
+      "id": "bytedance-ark-safety",
+      "moduleId": "agents-safety",
+      "labId": "bytedance",
+      "level": "practical",
+      "readMinutes": 7,
+      "title": {
+        "zh": "字节跳动火山方舟：安全护栏、隐式水印与企业级落地",
+        "en": "ByteDance ModelArk: Safety Guardrails, Watermarking & Deployment"
+      },
+      "summary": {
+        "zh": "AI 走向真实业务必须守住哪些底线？梳理内容安全护栏、互信计算加密、隐式水印与合规备案全貌。",
+        "en": "What does production AI safety require? Explore content guardrails, confidential computing, implicit watermarking, and auditing."
+      },
+      "tags": {
+        "zh": [
+          "安全护栏",
+          "隐式水印",
+          "企业落地"
+        ],
+        "en": [
+          "Safety Guardrails",
+          "Watermarking",
+          "Enterprise AI"
+        ]
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "火山引擎官方文档：安全管理--火山方舟",
+            "en": "Volcengine Docs: ModelArk Security Management"
+          },
+          "url": "https://www.volcengine.com/docs/82379/1099321"
+        },
+        {
+          "label": {
+            "zh": "火山引擎：火山方舟平台介绍",
+            "en": "Volcengine: ModelArk Platform Overview"
+          },
+          "url": "https://www.volcengine.com/product/ark"
+        }
+      ]
+    }
+  ]
+}
